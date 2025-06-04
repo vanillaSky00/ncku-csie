@@ -1,0 +1,8 @@
+{
+    "files.associations": {
+        "string.h": "c",
+        "pthread.h": "c",
+        "signal.h": "c",
+        "time.h": "c"
+    }
+}

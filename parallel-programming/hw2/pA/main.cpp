@@ -1,9 +1,10 @@
 #include <iostream>
 #include <fstream>
 #include <mpi.h>
+#include <cmath>
 
 const long long MOD = 1000000007;
-const long long moduler_inserve2 = 500000004; // Math.pow(2, MOD - 2) % MOD
+const long long MOD_INV2 = 500000004; // Math.pow(2, MOD - 2) % MOD
 
 int main(int argc, char *argv[]) {
     std::ios_base::sync_with_stdio(false);
@@ -15,33 +16,61 @@ int main(int argc, char *argv[]) {
     MPI_Comm_size(MPI_COMM_WORLD, &world_size);
     MPI_Comm_rank(MPI_COMM_WORLD, &world_rank);
 
-    long long n;
-    
+    long long n = 0;
+
     if (world_rank == 0) {
         std::string file_name;
         std::cin >> file_name;
         std::ifstream file(file_name);
-        
         file >> n;
+    }
 
-        long long ans = 0;
-        long long last = 0;
-        for (long long i = 1; i * i <= n; i++) {
+    // broadcast n from rank 0 to all the other processes
+    MPI_Bcast(&n, 1, MPI_LONG_LONG, 0, MPI_COMM_WORLD);
+
+    // split to 4 cores, rank 0, 1, 2, 3
+    int group = world_rank / 2;    // 0 for first half, 1 for second half
+    int local_id = world_rank % 2; // 0 or 1 within each group
+
+    long long sqrt_n = floor(sqrt( (long double) n )); // 1 -> sqrt_n
+    long long local_sum = 0;
+
+    // group 0: handle first loop sqrt(n) to 1/2 sqt(n) + 1/2 sqt(n)
+    if (group == 0) {
+        long long chunk = (sqrt_n + 1) / 2;
+        long long start = (local_id == 0) ? 1 : chunk + 1;
+        long long end = (local_id == 0) ? chunk : sqrt_n;
+
+        for (long long i = start; i <= end; i++) {
             long long temp = (n / i) * i % MOD;
-            ans = (ans + temp) % MOD;
-            last = n / i;
+            local_sum = (local_sum + temp) % MOD;
         }
+    }
 
-        for (long long i = last - 1; i >= 1; i--) {
+    // group 1 : handle second loop
+    if (group == 1) {
+        long long last = n / sqrt_n;
+        long long chunk = (last - 1) / 2;
+        long long start  = (local_id == 0) ? 1 : chunk + 1;
+        long long end = (local_id == 0) ? chunk : last - 1;
+
+        for (long long i = start; i <= end; i++) {
             long long l = n / (i + 1) + 1;
             long long r = n / i;
-
+            
             long long temp = (( (l + r) % MOD ) * ( (r - l + 1) % MOD )) % MOD;
-            temp = (temp * moduler_inserve2) % MOD;
-            ans = (ans + (temp * i) % MOD) % MOD;
+            temp = (temp * MOD_INV2) % MOD;
+            local_sum = (local_sum + (temp * i) % MOD) % MOD;
         }
-        
-        std::cout << ans << "\n"; 
     }
+
+    long long total = 0;
+    MPI_Reduce(&local_sum, &total, 1, MPI_LONG_LONG, MPI_SUM, 0, MPI_COMM_WORLD);
+
+    if (world_rank == 0) {
+        total %= MOD;
+        std::cout << total << "\n"; 
+    }
+
     MPI_Finalize();
 }

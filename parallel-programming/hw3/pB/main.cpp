@@ -11,10 +11,33 @@ using namespace std;
 
 #define UPPER_BOUND 1e6
 
-static constexpr double EPS = 1e-12; 
 static constexpr int TAG_PIVOT = 42;
 
+long long solver(vector<vector<int>>& prev, int n, int t) {
 
+    long long res = 0;
+    vector<vector<int>> curr(n+2, vector<int>(n+2, 0));
+
+    while(t-- > 0) {
+
+        for (int i = 1; i <= n; i++) {
+            for (int j = 1; j <= n; j++) {
+                int v = prev[i][j] / 2 + (prev[i+1][j] + prev[i-1][j] + prev[i][j+1] + prev[i][j-1]) / 4;
+                if (v > UPPER_BOUND) v = UPPER_BOUND;
+                curr[i][j] = v;
+            }
+        }
+        swap(prev, curr);
+    }
+
+    for (int i = 1; i <= n; i++) {
+        for (int j = 1; j <= n; j++) {
+            res += (long long)prev[i][j];
+        }
+    }
+
+    return res;
+}
 
 int main(int argc, char *argv[]) {
     std::ios_base::sync_with_stdio(false);
@@ -26,31 +49,19 @@ int main(int argc, char *argv[]) {
     MPI_Comm_rank(MPI_COMM_WORLD, &world_rank);
 
     int n = 0, t = 0;
-    vector<vector<double>> A;
+    vector<vector<int>> A;
 
     if (world_rank == 0) {
-        std::string file_name;
-        if (argc < 2) {
-            cerr << "Usage: " << argv[0] << " <input_file>" << endl;
-            n = 0; 
-        } 
-        else {
-            file_name = argv[1];
-            std::ifstream file(file_name);
-            
-            if (!file.is_open()) {
-                cerr << "Error: Could not open file " << file_name << endl;
-                n = 0;
-            } 
-            else {
-                file >> n;
-                file >> t;
-                A.assign(n+2, vector<double>(n+2));
-                for (int i = 1; i <= n; i++) {
-                    for (int j = 1; j <= n; j++) {
-                        file >> A[i][j];
-                    }
-                }
+        string file_name;
+        cin >> file_name;
+        ifstream file(file_name);
+
+        file >> n >> t;
+        A.assign(n + 2, vector<int>(n + 2, 0));  
+
+        for (int i = 1; i <= n; ++i) {
+            for (int j = 1; j <= n; ++j) {
+                file >> A[i][j];
             }
         }
     }
@@ -64,10 +75,10 @@ int main(int argc, char *argv[]) {
     }
 
     if (world_rank != 0) {
-        A.assign(n+2, vector<double>(n+2));
+        A.assign(n+2, vector<int>(n+2));
     }
 
-    vector<double> flat((n+2)*(n+2));
+    vector<int> flat((n+2)*(n+2));
     if (world_rank == 0) {
         for (int i = 1; i <= n; i++) {
             for (int j = 1; j <= n; j++) {
@@ -75,7 +86,7 @@ int main(int argc, char *argv[]) {
             }
         }
     }
-    MPI_Bcast(flat.data(), (n+2)*(n+2), MPI_DOUBLE, 0, MPI_COMM_WORLD);
+    MPI_Bcast(flat.data(), (n+2)*(n+2), MPI_INT, 0, MPI_COMM_WORLD);
 
     if (world_rank != 0) {
         for (int i = 1; i <= n; i++) {
@@ -85,12 +96,10 @@ int main(int argc, char *argv[]) {
         }
     }
 
+    long long res = solver(A, n, t);
+
     if (world_rank == 0) {
-        // cout << n << " " << t << "\n";
-        // for (int i = 0; i < n+2; i++) {
-        //     for (int j = 0; j < n+2; j++) cout << A[i][j] << " ";
-        //     cout << "\n";
-        // }
+        cout << res << "\n"; 
     }
 
     MPI_Finalize();

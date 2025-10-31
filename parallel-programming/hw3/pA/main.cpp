@@ -16,7 +16,8 @@ using namespace std;
 #define NO_SOLUTION 2
 
 static constexpr double EPS = 1e-12; 
-static constexpr int TAG_PIVOT = 42;
+static constexpr int TAG_PIVOT_DATA = 42; // Tag for sending/receiving pivot row data
+static constexpr int TAG_ROW_K_DATA = 43; // Tag for sending/receiving row k data
 
 static inline pair<int, double> local_pivot_candidate(const vector<vector<double>>& A, int k, int n, int world_size, int me); 
 static inline void swap_rows(vector<vector<double>>& A, vector<double>& b, int r1, int r2); 
@@ -25,123 +26,138 @@ static inline void unpack_pivot_tail(vector<vector<double>>& A, vector<double>& 
 static long double parse_token(string tok);
 
 
-vector<double> gauss_cyclic(vector<vector<double>>& A, vector<double>& b, int n, MPI_Comm comm, unsigned char& state) { 
-    int world_size, me; 
-    MPI_Comm_size(comm, &world_size); 
-    MPI_Comm_rank(comm, &me); 
-    
-    // buf is for the pivot row tail (A[k..n-1], b[n]), tmp is for communication
-    vector<double> x(n), buf(n+1), tmp(n+1); 
+vector<double> gauss_cyclic(vector<vector<double>>& A, vector<double>& b, int n, MPI_Comm comm, unsigned char& state) {
+    int world_size, me;
+    MPI_Comm_size(comm, &world_size);
+    MPI_Comm_rank(comm, &me);
 
-    // 1. Forward elimination 
+    vector<double> x(n);
+    // Buffer to hold the pivot row for broadcast to all processes
+    vector<double> pivot_row_buf(n + 1);
+
+    // Forward elimination
     for (int k = 0; k < n - 1; k++) {
-        
-        auto [loc_piv, loc_val] = local_pivot_candidate(A, k, n, world_size, me); 
-        
-        // b. Global pivot selection 
-        struct { double val; int idx; } in { loc_val, loc_piv } , out {}; 
-        MPI_Allreduce(&in, &out, 1, MPI_DOUBLE_INT, MPI_MAXLOC, comm); 
-        
+
+        auto [loc_piv, loc_val] = local_pivot_candidate(A, k, n, world_size, me);
+
+        // Global pivot selection 
+        struct { double val; int idx; } in { loc_val, loc_piv } , out {};
+        MPI_Allreduce(&in, &out, 1, MPI_DOUBLE_INT, MPI_MAXLOC, comm);
+
         const int pivot_row     = out.idx; 
-        const bool singular_col = (out.val < EPS) || (pivot_row < 0); 
-        const int pivot_owner   = pivot_row < 0 ? 0 : pivot_row % world_size; 
-        const int k_owner = k % world_size;
+        const bool singular_col = (out.val < EPS) || (pivot_row < 0);         // Check for singular column
+        const int pivot_owner   = pivot_row < 0 ? 0 : pivot_row % world_size; // Rank that owns the pivot row
+        const int k_owner       = k % world_size;                             // Rank that owns the current working row 'k'
 
         if (!singular_col) {
-            // c. Pivot Row Exchange and Broadcast Preparation
-            if (pivot_owner == me && k_owner == me) {
-                //case 1: pivot and k on same rank → do local swap → copy to buffer
-                if (pivot_row != k) swap_rows(A, b, pivot_row, k);
-                pack_pivot_tail(A, b, k, n, buf); // Row k (the pivot row) goes into buf
-            }
-            else {
-                // case 2a: I am k-owner → send my row k, receive pivot → overwrite my k
-                if (k_owner == me) {
-                    
-                    pack_pivot_tail(A, b, k, n, tmp); // tmp contains row k data (to send)
-                    
-                    MPI_Sendrecv(tmp.data() + k, n - k + 1, MPI_DOUBLE, pivot_owner, TAG_PIVOT,
-                                buf.data() + k, n - k + 1, MPI_DOUBLE, pivot_owner, TAG_PIVOT,
-                                comm, MPI_STATUS_IGNORE);
+            // This block handles the exchange and preparation of the pivot row for broadcast.
+            // Only 'k_owner' and 'pivot_owner' need to actively participate in Sendrecv.
+            // All other ranks will simply wait for the Bcast.
 
-                    // buf now holds the data for the new row k (the old pivot_row), ready for Bcast
-                    unpack_pivot_tail(A, b, k, n, buf); 
-                }
-                else if (pivot_owner == me) {
-                    // case 2b: I am pivot-owner → send pivot, receive row k → overwrite pivot-row
-                    pack_pivot_tail(A, b, pivot_row, n, buf); // buf contains pivot_row data (to send)
-                    
-                    MPI_Sendrecv(buf.data() + k, n - k + 1, MPI_DOUBLE, k_owner, TAG_PIVOT,
-                                tmp.data() + k, n - k + 1, MPI_DOUBLE, k_owner, TAG_PIVOT,
-                                comm, MPI_STATUS_IGNORE);
-                    
-                    // Update local pivot_row with received row k (now in tmp)
-                    // buf already holds the old pivot_row data, which is the new row k data, ready for Bcast
-                    unpack_pivot_tail(A, b, pivot_row, n, tmp);
+            if (k_owner == me) { 
+                if (pivot_owner == me) { 
+                    if (pivot_row != k) swap_rows(A, b, pivot_row, k);
+                    pack_pivot_tail(A, b, k, n, pivot_row_buf);
+                } else { // I own row 'k', but the pivot row is on a different process ('pivot_owner')
+                    // Send my current row 'k' data to 'pivot_owner'.
+                    // Receive the actual pivot row data from 'pivot_owner' into my 'pivot_row_buf'.
+                    vector<double> my_k_row_data(n + 1);
+                    pack_pivot_tail(A, b, k, n, my_k_row_data);
 
+                    MPI_Sendrecv(my_k_row_data.data() + k, n - k + 1, MPI_DOUBLE, pivot_owner, TAG_ROW_K_DATA,
+                                 pivot_row_buf.data() + k, n - k + 1, MPI_DOUBLE, pivot_owner, TAG_PIVOT_DATA,
+                                 comm, MPI_STATUS_IGNORE);
+
+                    // 'pivot_row_buf' now contains the actual pivot row. Update my local row 'k' with this data.
+                    unpack_pivot_tail(A, b, k, n, pivot_row_buf);
                 }
+            } else if (pivot_owner == me) { // I own the pivot row, but not row 'k' (k_owner is different)
+                // Pack my pivot row data into 'pivot_row_buf' (to send to k_owner).
+                // Receive k_owner's original row 'k' data into a temporary buffer.
+                vector<double> received_k_row_data(n + 1);
+                pack_pivot_tail(A, b, pivot_row, n, pivot_row_buf);
+
+                MPI_Sendrecv(pivot_row_buf.data() + k, n - k + 1, MPI_DOUBLE, k_owner, TAG_PIVOT_DATA,
+                                 received_k_row_data.data() + k, n - k + 1, MPI_DOUBLE, k_owner, TAG_ROW_K_DATA,
+                                 comm, MPI_STATUS_IGNORE);
+
+                // Update my local 'pivot_row' (which was originally the pivot_row) with the data received from k_owner.
+                unpack_pivot_tail(A, b, pivot_row, n, received_k_row_data);
+                // 'pivot_row_buf' still holds the actual pivot row data from *before* the Sendrecv,
+                // which is correct for the upcoming broadcast.
             }
-        } 
-        else {
-            // Singular column: root must zero the buf for consistency before Bcast
-            if (me == (k_owner)) std::fill(buf.begin() + k, buf.end(), 0.0);
+            // Processes that are neither k_owner nor pivot_owner do nothing in this conditional block.
+            // Their 'pivot_row_buf' will be filled by the Bcast.
+        }
+        else { // Singular column: The pivot element is essentially zero.
+            // The process designated as the root for the upcoming Bcast (pivot_owner)
+            // must ensure its 'pivot_row_buf' is zeroed out for consistency.
+            if (me == pivot_owner) {
+                std::fill(pivot_row_buf.begin() + k, pivot_row_buf.end(), 0.0);
+            }
         }
 
-        MPI_Bcast(buf.data() + k, n - k + 1, MPI_DOUBLE, pivot_owner, comm);
+        // c. Broadcast the pivot row to all processes.
+        // All processes will receive the pivot row (or zeroed data if singular) into their 'pivot_row_buf'.
+        MPI_Bcast(pivot_row_buf.data() + k, n - k + 1, MPI_DOUBLE, pivot_owner, comm);
 
-        if ((k_owner != pivot_owner) && (me == k_owner))
-            unpack_pivot_tail(A, b, k, n, buf);
 
-        // f. Elimination on my rows i = k+1, k+1+p, ... 
         int i = k + 1;
-        while (i < n && (i % world_size) != me) i++;
-        if (fabs(buf[k]) >= EPS) {
-            for (; i < n; i+= world_size) {
-                double l = A[i][k] / buf[k];
-                A[i][k] = 0.0; // Implicitly zeroed
-                for (int j = k + 1; j < n; ++j) A[i][j] -= l * buf[j];
-                b[i] -= l * buf[n];
+        while (i < n && (i % world_size) != me) i++; 
+        if (fabs(pivot_row_buf[k]) >= EPS) { 
+            for (; i < n; i+= world_size) { // Loop through all rows this process owns
+                double l = A[i][k] / pivot_row_buf[k]; 
+                A[i][k] = 0.0; // The element A[i][k] is implicitly zeroed
+                for (int j = k + 1; j < n; ++j) {
+                    A[i][j] -= l * pivot_row_buf[j];
+                }
+                b[i] -= l * pivot_row_buf[n]; 
             }
         }
     } 
-    
+
     // 2. Check for singularity/rank
-    state = UNIQUE_SOLUTION; 
-    if (me == 0) { 
-        int rankA = 0, rankAb = 0; 
-        for (int i = 0; i < n; i++) { 
-            bool zeroA = true; 
-            for (int j = 0; j < n; j++) { 
-                if (fabs(A[i][j]) > EPS) { 
-                    zeroA = false; 
-                    break; 
-                } 
-            } 
+    state = UNIQUE_SOLUTION;
+    if (me == 0) {
+        int rankA = 0, rankAb = 0;
+        for (int i = 0; i < n; i++) {
+            bool zeroA = true;
+            for (int j = 0; j < n; j++) {
+                if (fabs(A[i][j]) > EPS) {
+                    zeroA = false;
+                    break;
+                }
+            }
             if (!zeroA) rankA++; 
             else if (fabs(b[i]) > EPS) rankAb++; 
-        } 
-        
-        if (rankAb > 0) state = NO_SOLUTION; 
-        else if (rankA < n) state = INFINITY_SOLUTION; 
-        else state = UNIQUE_SOLUTION; 
-    } 
-    MPI_Bcast(&state, 1, MPI_UNSIGNED_CHAR, 0, comm); 
-    
-    if (state != UNIQUE_SOLUTION) return vector<double>(n, 0.0); 
-    
-    // 3. Backward substitution 
-    for (int k = n - 1; k >= 0; k--) { 
-        double xk = 0.0; 
-        if (k % world_size == me) { 
-            double sum = 0.0; 
-            for (int j = k + 1; j < n; j++) sum += A[k][j] * x[j]; 
-            xk = (fabs(A[k][k]) < EPS) ? 0.0 : (b[k] - sum) / A[k][k]; 
-        } 
-        MPI_Bcast(&xk, 1, MPI_DOUBLE, k % world_size, comm); 
-        x[k] = xk; 
-    } 
+        }
 
-    return x; 
+        if (rankAb > 0) state = NO_SOLUTION;
+        else if (rankA < n) state = INFINITY_SOLUTION;
+        else state = UNIQUE_SOLUTION;
+    }
+    MPI_Bcast(&state, 1, MPI_UNSIGNED_CHAR, 0, comm); // Broadcast the system state
+
+    if (state != UNIQUE_SOLUTION) {
+        return vector<double>(n, 0.0); // If no unique solution, return a zero vector
+    }
+
+    // 3. Backward substitution
+    for (int k = n - 1; k >= 0; k--) {
+        double xk = 0.0;
+        if (k % world_size == me) { // If I own this row 'k'
+            double sum = 0.0;
+            for (int j = k + 1; j < n; j++) {
+                sum += A[k][j] * x[j]; // Use previously calculated x values
+            }
+            xk = (fabs(A[k][k]) < EPS) ? 0.0 : (b[k] - sum) / A[k][k];
+        }
+        // Broadcast x[k] to all processes, so everyone has the updated solution vector
+        MPI_Bcast(&xk, 1, MPI_DOUBLE, k % world_size, comm);
+        x[k] = xk;
+    }
+
+    return x;
 }
 
 
@@ -218,7 +234,6 @@ static long double parse_token(std::string tok) {
 }
 
 
-
 int main(int argc, char *argv[]) {
     std::ios_base::sync_with_stdio(false);
     std::cin.tie(0);
@@ -252,7 +267,6 @@ int main(int argc, char *argv[]) {
         }
     }
 
-
     // Broadcast n, matrix A (flated), and vector b
     MPI_Bcast(&n, 1, MPI_INT, 0, MPI_COMM_WORLD);
     
@@ -260,7 +274,7 @@ int main(int argc, char *argv[]) {
 
     if (n == 0) {
         MPI_Finalize();
-        return 0; // Exit if file reading failed
+        return 0; 
     }
 
     if (world_rank != 0) {

@@ -2,6 +2,7 @@
 #include <string>
 #include <fstream>
 #include <vector>
+#include <cmath>
 #include <mpi.h>
 using namespace std;
 
@@ -34,10 +35,10 @@ int main(int argc, char* argv[]) {
     for (int i = 1; i <= sqrt_n; i++) {
         res += n / i;
     }
-    for (int i = sqrt_n - 1; i >= 1; i--) {
+    for (int i = n / (sqrt_n + 1); i >= 1; i--) {
         int l = n / (i + 1);
         int r = n / i;
-        res += i * (r - l);
+        res += (long long)i * (r - l);
     }
     
     if (world_rank == 0) {

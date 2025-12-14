@@ -55,6 +55,7 @@ https://github.com/ANSSI-FR/bmc-tools
 **Goal:** Identify the name of the workstation from a raw memory dump file.
 <br>
 [root-me.org: Command-Control-level-2](https://www.root-me.org/en/Challenges/Forensic/Command-Control-level-2)
+
 **🧩 Concept**
 * **Memory Forensics:** Analyzing a snapshot of RAM (`.dmp`) to find running processes, network connections, or system configurations that aren't on the hard drive.
 * **Volatility:** The standard open-source framework for memory analysis.
@@ -83,6 +84,7 @@ https://exp-blog.com/safe/ctf/rootme/forensic/command-control-level-2/
 **Goal:** Recover the plain-text password for the user "John" from the memory dump.
 <br>
 [root-me.org: Command-Control-level-5](https://www.root-me.org/en/Challenges/Forensic/Command-Control-level-5)
+
 **🧩 Concept**
 * **SAM Database:** Windows stores user credentials in the Security Account Manager (SAM) registry hive. This hive is loaded into memory while the system is running.
 * **NTLM Hashing:** Windows does not store passwords in plain text; it stores them as **NTLM hashes**. To get the password, we must extract this hash and "crack" it (reverse it).
@@ -109,6 +111,8 @@ https://var3d.tistory.com/entry/Root-me-Command-Control-level-5
 
 ### 🧠 5. **Challenge: Active Directory - GPO**
 **Goal:** Recover the Administrator's password from a network capture (`.pcap`) of a workstation boot sequence.
+<br>
+[root-me.org: Active-Directory-GPO](https://www.root-me.org/en/Challenges/Forensic/Active-Directory-GPO)
 
 **🧩 Concept**
 * **GPO & SMB:** When a workstation joins a domain, it downloads Group Policy Objects (GPOs) from the Domain Controller via the **SMB Protocol**. These policies control settings, including local user passwords.

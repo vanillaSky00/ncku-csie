@@ -84,6 +84,18 @@ public:
 
     void solve() {
 
+        for (int iter = 0; iter < NUM_ITERATIONS; iter++) {
+            for (int antIdx = 0; antIdx < NUM_ANTS; antIdx++) {
+                constructSolution(antIdx);
+            }
+            daemonActions();
+            pheromoneUpdate();
+        }
+
+        cout << globalBestAnt.tourLength << "\n";
+        for (int i = 0; i < n; i++) {
+            cout << globalBestAnt.path[i] << " ";
+        }
     }
 private:
     void calculateDistances(){
@@ -139,14 +151,14 @@ private:
 
         for (int i = 0; i < n; i++) {
             if (!visited[i]) {
-                double eta = 1 / (distMatrix[currentCity][i] + 1e-10);
                 double tau = pheromones[currentCity][i];
-                probs[i] = pow(eta, ALPHA) + pow(tau, BETA);
+                double eta = 1 / (distMatrix[currentCity][i] + 1e-10);
+                probs[i] = pow(tau, ALPHA) * pow(eta, BETA);
                 sum += probs[i];
             }            
         }
 
-        uniform_int_distribution<double> dist(0.0, sum);
+        uniform_real_distribution<double> dist(0.0, sum);
         double r = dist(rng);
         double partialSum = 0.0;
 
@@ -176,10 +188,31 @@ private:
     }
 
     /**
-     * 
+     * 1. Evaperation
+     * 2. Deposit
      */
     void pheromoneUpdate() {
+        for (int i = 0; i < n; i++) {
+            for (int j = 0; j < n; j++) {
+                pheromones[i][j] *= (1.0 - EVAPERATION);
+            }
+        }
 
+        // add new
+        for (const auto& ant : ants) {
+            double contribution = Q / ant.tourLength;
+            for (int i = 0; i < ant.path.size() - 1; i++) {
+                int u = ant.path[i];
+                int v = ant.path[i+1];
+                pheromones[u][v] += contribution;
+                pheromones[v][u] += contribution;
+            }
+
+            int u = ant.path.back();
+            int v = ant.path[0];
+            pheromones[u][v] += contribution;
+            pheromones[v][u] += contribution;
+        }        
     }
 
     static void* threadEntry() {

@@ -5,6 +5,16 @@ description: Render content.md plus entry Markdown files into a modern Pinterest
 
 # Skill: Render a Pinterest-Style Modern Gallery Diary with Astro, React, and CSS
 
+## Document Role
+
+This `README.md` functions as the project’s skill/specification file for AI-assisted rendering.
+
+It defines:
+- the input files
+- the rendering workflow
+- the visual and interaction requirements
+- the expected final output
+
 ## Purpose
 
 Render a structured Markdown content set into a polished, modern, Pinterest-style gallery website using open-source tools only.
@@ -97,11 +107,11 @@ Do not use MkDocs-style documentation theming for this skill.
 The project is expected to use this structure:
 
 * `content.md`
+* `README.md`
 * `entries/`
 * `assets/images/`
 * `output/`
-* `package.json`
-* `skill.md`
+
 
 The renderer may internally create and use:
 

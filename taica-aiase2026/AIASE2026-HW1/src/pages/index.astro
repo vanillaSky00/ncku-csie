@@ -1,0 +1,56 @@
+---
+import fs from 'node:fs';
+import path from 'node:path';
+import matter from 'gray-matter';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import GalleryGrid from '../components/GalleryGrid';
+
+// Read master gallery manifest
+const contentPath = path.join(process.cwd(), 'content.md');
+const contentRaw = fs.readFileSync(contentPath, 'utf-8');
+
+// Extract gallery title (first # heading)
+const titleMatch = contentRaw.match(/^# (.+)$/m);
+const galleryTitle = titleMatch ? titleMatch[1].trim() : 'Visual Diary';
+
+// Extract gallery description (first non-heading paragraph after the title)
+const descMatch = contentRaw.match(/^# .+\n\n([^#\n][^\n]+)/m);
+const galleryDesc = descMatch ? descMatch[1].trim() : '';
+
+// Extract ordered entry file paths from bullet list
+const entryPathMatches = [...contentRaw.matchAll(/^[-*] (entries\/[^\n]+\.md)$/gm)];
+const entryPaths = entryPathMatches.map((m) => m[1].trim());
+
+// Load and parse each entry
+const entries = entryPaths
+  .map((relPath) => {
+    const fullPath = path.join(process.cwd(), relPath);
+    if (!fs.existsSync(fullPath)) {
+      console.warn(`[gallery] Warning: entry file not found: ${relPath}`);
+      return null;
+    }
+    const raw = fs.readFileSync(fullPath, 'utf-8');
+    const { data } = matter(raw);
+    // Validate cover image
+    if (data.cover) {
+      const coverFull = path.join(process.cwd(), data.cover);
+      if (!fs.existsSync(coverFull)) {
+        console.warn(`[gallery] Warning: cover image not found: ${data.cover} (entry: ${relPath})`);
+      }
+    }
+    return data;
+  })
+  .filter(Boolean)
+  .sort((a: any, b: any) => (a.order ?? 0) - (b.order ?? 0));
+---
+
+<BaseLayout title={galleryTitle} description={galleryDesc}>
+  <header class="site-header">
+    <h1 class="site-title">{galleryTitle}</h1>
+    {galleryDesc && <p class="site-description">{galleryDesc}</p>}
+  </header>
+
+  <main>
+    <GalleryGrid entries={entries as any[]} />
+  </main>
+</BaseLayout>

@@ -3,6 +3,6 @@ import react from '@astrojs/react';
 
 export default defineConfig({
   integrations: [react()],
-  outDir: './output',
-  publicDir: './assets',
+  publicDir: 'assets',
+  outDir: 'dist',
 });

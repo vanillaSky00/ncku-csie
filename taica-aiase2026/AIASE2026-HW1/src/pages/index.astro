@@ -1,56 +1,55 @@
 ---
-import fs from 'node:fs';
-import path from 'node:path';
-import matter from 'gray-matter';
-import BaseLayout from '../layouts/BaseLayout.astro';
-import GalleryGrid from '../components/GalleryGrid';
+import Layout from '../layouts/Layout.astro';
+import GalleryCard from '../components/GalleryCard.jsx';
 
-// Read master gallery manifest
-const contentPath = path.join(process.cwd(), 'content.md');
-const contentRaw = fs.readFileSync(contentPath, 'utf-8');
+// Load all entries
+const rawEntries = await Astro.glob('../../entries/*.md');
 
-// Extract gallery title (first # heading)
-const titleMatch = contentRaw.match(/^# (.+)$/m);
-const galleryTitle = titleMatch ? titleMatch[1].trim() : 'Visual Diary';
+// Sort by order field
+const entries = rawEntries
+  .map(e => e.frontmatter)
+  .sort((a, b) => (a.order ?? 99) - (b.order ?? 99));
 
-// Extract gallery description (first non-heading paragraph after the title)
-const descMatch = contentRaw.match(/^# .+\n\n([^#\n][^\n]+)/m);
-const galleryDesc = descMatch ? descMatch[1].trim() : '';
+// Convert asset paths (assets/images/foo.jpg → /images/foo.jpg)
+function pub(path) {
+  if (!path) return path;
+  return path.replace(/^assets\//, '/');
+}
 
-// Extract ordered entry file paths from bullet list
-const entryPathMatches = [...contentRaw.matchAll(/^[-*] (entries\/[^\n]+\.md)$/gm)];
-const entryPaths = entryPathMatches.map((m) => m[1].trim());
-
-// Load and parse each entry
-const entries = entryPaths
-  .map((relPath) => {
-    const fullPath = path.join(process.cwd(), relPath);
-    if (!fs.existsSync(fullPath)) {
-      console.warn(`[gallery] Warning: entry file not found: ${relPath}`);
-      return null;
-    }
-    const raw = fs.readFileSync(fullPath, 'utf-8');
-    const { data } = matter(raw);
-    // Validate cover image
-    if (data.cover) {
-      const coverFull = path.join(process.cwd(), data.cover);
-      if (!fs.existsSync(coverFull)) {
-        console.warn(`[gallery] Warning: cover image not found: ${data.cover} (entry: ${relPath})`);
-      }
-    }
-    return data;
-  })
-  .filter(Boolean)
-  .sort((a: any, b: any) => (a.order ?? 0) - (b.order ?? 0));
+const cards = entries.map(fm => ({
+  ...fm,
+  cover:        pub(fm.cover),
+  previewVideo: pub(fm.previewVideo),
+  previewPoster: pub(fm.previewPoster),
+  images:       (fm.images || []).map(pub),
+}));
 ---
 
-<BaseLayout title={galleryTitle} description={galleryDesc}>
+<Layout title="Yuzuru Hanyu — Visual Diary">
+
   <header class="site-header">
-    <h1 class="site-title">{galleryTitle}</h1>
-    {galleryDesc && <p class="site-description">{galleryDesc}</p>}
+    <h1>Yuzuru Hanyu</h1>
+    <p class="site-subtitle">A Visual Diary</p>
   </header>
 
   <main>
-    <GalleryGrid entries={entries as any[]} />
+    <div class="gallery-grid">
+      {cards.map(card => (
+        <GalleryCard
+          client:visible
+          title={card.title}
+          year={card.year}
+          slug={card.slug}
+          cover={card.cover}
+          coverPosition={card.coverPosition}
+          intro={card.intro}
+          tags={card.tags}
+          size={card.size}
+          previewVideo={card.previewVideo}
+          previewPoster={card.previewPoster}
+        />
+      ))}
+    </div>
   </main>
-</BaseLayout>
+
+</Layout>

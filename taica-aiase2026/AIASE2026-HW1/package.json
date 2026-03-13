@@ -1,7 +1,6 @@
 {
-  "name": "yuzuru-hanyu-gallery",
+  "name": "yuzuru-hanyu-visual-diary",
   "version": "1.0.0",
-  "private": true,
   "type": "module",
   "scripts": {
     "dev": "astro dev",
@@ -9,16 +8,9 @@
     "preview": "astro preview"
   },
   "dependencies": {
-    "astro": "^4.16.0",
     "@astrojs/react": "^3.6.0",
-    "react": "^18.3.0",
-    "react-dom": "^18.3.0",
-    "gray-matter": "^4.0.3",
-    "marked": "^11.0.0"
-  },
-  "devDependencies": {
-    "typescript": "^5.6.0",
-    "@types/react": "^18.3.0",
-    "@types/react-dom": "^18.3.0"
+    "astro": "^4.16.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
   }
 }

@@ -1,511 +1,490 @@
 ---
 name: render-pinterest-gallery-diary
-description: Render content.md plus entry Markdown files into a modern Pinterest-style gallery website using Astro, React, and CSS. The site should display elegant rounded cards of mixed sizes in an artistic masonry layout, flip cards on hover to reveal a short intro, and navigate on click to detailed diary pages with related photos.
+description: Render content.md + entries/*.md into a modern Pinterest-style masonry gallery using Astro + React + CSS. Hover opens a Netflix-style preview popover (text left, media right). Clicking navigates to diary detail page with related photos. Includes tag chips; optional tag filtering.
 ---
 
-# Skill: Render a Pinterest-Style Modern Gallery Diary with Astro, React, and CSS
+# Yuzuru Hanyu Visual Diary — Markdown → Modern HTML Render
 
-## Document Role
+## 1) Project Summary
+This repository demonstrates **Decouple Content and Rendering** by keeping content in Markdown (`content.md`, `entries/*.md`) and rendering it into a modern gallery website (HTML) using open-source tooling.
 
-This `README.md` functions as the project’s skill/specification file for AI-assisted rendering.
+- **Content source**: `content.md` + `entries/*.md`
+- **Assets**: `assets/images/*` + optional `assets/previews/*`
+- **Rendered output**: `output/` (committed)
 
-It defines:
-- the input files
-- the rendering workflow
-- the visual and interaction requirements
-- the expected final output
+## 2) Tool Choice (Open Source) + Why
+- **Astro**: static site generation + routing; great for content-driven sites
+- **React islands**: hover preview popover behavior (video play/pause, positioning)
+- **CSS**: masonry collage layout, rounded cards, elegant typography, chips
 
-## Purpose
+This combination keeps content separate from presentation, and produces a professional-looking HTML output.
 
-Render a structured Markdown content set into a polished, modern, Pinterest-style gallery website using open-source tools only.
+## 3) Environment Requirements
+- OS: Linux / macOS recommended
+- Node.js: 18+ (or 20+)
+- npm available
 
-This skill is intended for gallery-like, image-forward, diary-based, or scrapbook-style experiences rather than documentation-style websites.
+## 4) Install
+```bash
+npm install
+````
 
-## Goal
+If dependencies are missing:
 
-Given:
+```bash
+npm install astro @astrojs/react react react-dom
+```
 
-* `content.md` as the master gallery manifest
-* `entries/*.md` as one diary entry per card
-* `assets/images/*` as image assets
+## 5) Run / Render
 
-generate a responsive static HTML website that:
+### Dev preview
 
-* presents diary entries as elegant, rounded cards in a Pinterest-style masonry layout
-* uses varied card sizes for visual rhythm
-* flips cards on hover to reveal a short intro or teaser
-* navigates on click to a dedicated diary detail page
-* groups related photos under the same diary page
-* preserves separation between content and rendering
-* uses Astro for static generation and routing
-* uses React only for isolated interactive card behavior
-* uses CSS for layout, spacing, motion, and visual styling
+```bash
+npm run dev
+```
 
-## Recommended Visual Direction
+### Build
 
-Target an elegant, premium, image-led visual language inspired by modern gallery, fashion, and editorial portfolio sites.
+```bash
+npm run build
+```
 
-Preferred mood:
+### Export to output/
 
-* dark or muted background
-* soft contrast
-* large refined typography
-* generous spacing
-* rounded cards
-* subtle borders or overlays
-* gentle hover motion
-* artistic but controlled asymmetry
+If Astro outputs to `dist/`, export like this:
 
-The overall result should feel cinematic, modern, and curated rather than loud, cluttered, or playful.
+```bash
+rm -rf output/*
+cp -r dist/* output/
+# Make a single-file entry for graders (safe):
+cp output/index.html output/output.html
+```
 
-## Inputs
+## 6) Expected Output
 
-### Required files
+At minimum, `output/` must contain at least one directly viewable artifact:
 
-* `content.md`: master gallery file
-* `entries/`: one Markdown file per diary card
-* `assets/images/`: all image assets
+* `output/output.html` (main entry for grading)
+* plus the full site folder/files (e.g., `output/index.html`, `output/<slug>/index.html`, assets)
 
-### Entry file expectations
+## 7) References
 
-Each entry Markdown file should contain frontmatter like:
+- Astro Docs: https://docs.astro.build/
+- Astro Routing: https://docs.astro.build/en/core-concepts/routing/
+- Astro + React Integration: https://docs.astro.build/en/guides/integrations-guide/react/
+- React Docs: https://react.dev/
+- MDN `<video>` element (autoplay/muted/loop behavior): https://developer.mozilla.org/en-US/docs/Web/HTML/Element/video
+- MDN `object-fit` / `object-position` (cropping control): https://developer.mozilla.org/en-US/docs/Web/CSS/object-fit
 
-* `title`
-* `slug`
-* `cover`
-* `images`
-* `intro`
-* `size`
-* `order`
+---
 
-and a Markdown body containing the full diary content for the detail page.
+# Skill Spec (Modular SDD for the AI Agent)
 
-## Output
+## 0) Document Role
 
-The rendered website must include:
+This `README.md` is the **single source of rendering truth** (skill/spec for the agent).
+It defines how to transform Markdown + assets into a modern gallery website while keeping content and presentation decoupled.
 
-* a gallery landing page at `output/index.html`
-* one detail page per diary entry
-* static assets copied correctly so all images render
+---
 
-## Required Toolchain
+# MODULE A — Feature Switchboard (Edit here to add/remove features)
 
-Use the following open-source stack:
+## A1) Feature Flags
 
-* `astro`
-* `typescript`
-* `@astrojs/react`
-* `react`
-* `react-dom`
-* CSS modules or scoped CSS
-* optional utility CSS only if already configured
+* Gallery layout: `masonry_collage` (ON)
+* Hover interaction: `popover_preview` (ON)
+* Flip-card: `OFF`
+* Detail pages: `ON`
+* Tag chips: `ON`
+* Tag filters / search: `OFF` (optional future)
+* Music embed on detail pages: `OPTIONAL` (future)
 
-Do not use MkDocs-style documentation theming for this skill.
+## A2) Hover Preview Requirements (popover_preview)
 
-## Directory Contract
+Desktop hover:
 
-The project is expected to use this structure:
+* show floating preview popover anchored near hovered card
+* left: title + year + short intro + (optional tag chips) + CTA
+* right: preview media (video preferred, else poster, else cover)
+* card remains clickable; popover click also navigates to detail page
+
+Mobile/touch:
+
+* disable popover preview
+* clicking navigates normally
+
+---
+
+# MODULE B — Repository Contract (Inputs/Outputs)
+
+## B1) Inputs
+
+Required:
 
 * `content.md`
-* `README.md`
-* `entries/`
-* `assets/images/`
-* `output/`
+* `entries/*.md`
+* `assets/images/*`
 
+Optional:
 
-The renderer may internally create and use:
+* `assets/previews/*` (short videos)
 
-* `src/pages/index.astro`
-* `src/pages/[slug].astro`
-* `src/layouts/BaseLayout.astro`
-* `src/components/GalleryGrid.tsx`
-* `src/components/GalleryCard.tsx`
-* `src/components/DiaryDetail.astro`
-* `src/styles/`
+## B2) Output
 
-These implementation files control presentation only and must not become the main source of truth for the written content.
+* `output/index.html` (site entry)
+* `output/<slug>/index.html` (detail pages)
+* `output/output.html` (single-file entry for grading)
+* all assets copied so images/videos load
 
-## Content Contract
+---
 
-### 1. Master File Role
+# MODULE C — Content Schema (Frontmatter contract)
 
-Treat `content.md` as the required master gallery file.
+## C1) `content.md` (Manifest)
 
-It should define:
+`content.md` contains:
 
-* gallery title
-* gallery description
-* ordering or listing of entry files
+* gallery title/description
+* list of entry paths under `## Gallery Entries`
+  Agent must read `content.md` first.
 
-The renderer must read `content.md` first.
+## C2) Entry File Contract (`entries/*.md`)
 
-### 2. Entry File Role
+Required:
 
-Treat each file in `entries/` as one diary entry, one gallery card, and one detail page.
+* `title`, `slug`, `year`, `cover`, `images`, `intro`, `size`, `order`
 
-Each entry may include:
+Optional:
 
-* one `cover` image for the gallery card
-* one or more `images` for the detail page
-* one `intro` used for hover reveal
-* one Markdown body used as the full diary text
+* `previewVideo` (assets/previews)
+* `previewPoster` (defaults to cover)
+* `coverPosition` (CSS object-position)
+* `tags` (1–6)
 
-### 3. Image Grouping Rule
+Body = full diary content for detail page.
 
-If multiple photos belong to the same story, performance, or diary theme, they must remain grouped under the same entry file.
+---
 
-Do not split one diary story into multiple detail pages only because multiple photos exist.
+# MODULE D — Input Discovery & Validation
 
-### 4. Preservation Rule
+## D1) Discovery Order
 
-The renderer must:
+1. Read `content.md`
+2. Parse `## Gallery Entries`
+3. Load each entry md
+4. Extract frontmatter + body
+5. Validate:
 
-* preserve the meaning and tone of the content
-* preserve entry ordering unless the frontmatter explicitly changes it
-* not invent large new prose
-* not hardcode full diary text into React components
+   * entry exists
+   * cover exists
+   * images[] exist
+   * if previewVideo exists → file exists
+   * if previewPoster exists → file exists
+   * tags, if present, is list of strings
 
-## Input Discovery Rules
+Do not fail if `previewPoster` is missing (fallback to cover).
 
-The renderer must process files in this order:
+## D2) Asset Mapping Rule
 
-1. read `content.md`
-2. locate the list of referenced entry Markdown files
-3. load each file from `entries/`
-4. extract frontmatter and body content
-5. resolve each referenced image path in `assets/images/`
-6. validate that all referenced files exist before rendering
+Source:
 
-If an image is missing, report the issue clearly instead of silently skipping it.
+* `assets/images` → public `/images`
+* `assets/previews` → public `/previews`
 
-## Page Model
+---
 
-The site must contain two page types:
+# MODULE E — Page Model
 
-### A. Gallery Index Page
+## E1) Gallery Index (`/`)
 
-This page presents all diary entries as cards in a Pinterest-style gallery.
-
-Each card should show:
-
-* cover image
-* title
-* optional year or category
-* hover flip state with short intro text
-
-Clicking a card must navigate to the corresponding diary detail page.
-
-### B. Diary Detail Page
-
-Each detail page should display:
-
-* entry title
-* intro or subtitle
-* related photo gallery from the `images` list
-* full diary body content
-* optional back link to the gallery page
-
-The detail page should feel immersive and elegant, not like a generic blog template.
-
-## Layout Rules
-
-### 1. Gallery Layout
-
-The gallery landing page must use a masonry-like or collage-like layout.
-
-Requirements:
-
-* mixed card heights and widths
-* artistic staggered arrangement
+* masonry collage
+* mixed card sizes (`size`)
 * rounded corners
-* strong spacing rhythm
-* responsive behavior across desktop, tablet, and mobile
-* support approximately 10–30 cards on a page
+* title/year overlay
+* hover popover preview
+* click navigates
 
-Avoid a rigid equal-height grid unless no masonry implementation is possible.
+## E2) Detail Page (`/<slug>/`) — Editorial Article Layout
 
-### 2. Card Size System
+Each entry renders as an **artistic editorial article**, not a slideshow, image stack, or generic blog post.
+Apply the Composition Grammar defined in MODULE L strictly.
 
-Use entry frontmatter field `size` to influence visual layout.
+### Fixed Section Order
+
+**1. Title Block**
+- H1 title (large serif display font)
+- Year + category line
+- Tag chips row (if tags exist)
+- Intro teaser (frontmatter `intro`) as short lead paragraph — styled as a lede, not a caption
+
+**2. Lead Media Section** (choose ONE — never both)
+- If `previewVideo` exists: render video player
+  - autoplay: OFF
+  - muted: OFF
+  - controls: ON
+  - poster: `previewPoster` fallback to `cover`
+  - Width: max 70% of page width, centered — NOT full-bleed
+- Else: render `cover` as editorial lead image
+  - Width: max 70%, centered or editorially offset
+  - Treat as a composed image, not a banner
 
-Suggested supported values:
+> **CRITICAL:** After the lead media, the NEXT section must be text. Do NOT place another image or video immediately after the lead media. Transition to prose first.
 
-* `small`
-* `medium`
-* `tall`
-* `wide`
-* `featured`
+**3. Article Body** (text-led, images integrated into prose)
+- Render the full entry markdown body
+- Preserve all headings, blockquotes, lists, tables
+- Distribute `images[]` throughout the body using the inline/wrapped/inset patterns from MODULE L
+- Do NOT collect images into a separate gallery section
+- Do NOT render a standalone "photo grid" at any point
 
-The renderer should translate these values into different card spans, heights, or aspect ratios.
+**4. Navigation Widget**
+- Prev / Next entry links (with title + small cover thumbnail)
+- Back to gallery index link
+- Style: subtle, editorial footer widget — not a full nav bar
 
-### 3. Card Styling
+---
 
-Each gallery card should feel premium and elegant.
+# MODULE L — Detail Page Composition Grammar
 
-Preferred characteristics:
+## L1) Allowed Composition Patterns
 
-* rounded corners
-* image-first design
-* subtle overlay or gradient for readability
-* restrained shadow or border treatment
-* hover lift or image zoom only if subtle
+Use these patterns to arrange content inside the Article Body (Section 3 of E2):
 
-Do not use harsh neon effects, heavy glassmorphism, or cluttered visual decoration.
+| Pattern | Description |
+|---|---|
+| Inset image left/right | Image floated left or right, ~35–45% width; text wraps around it |
+| Prose-width image | Image centered at max 65% width; text above and below |
+| Pull quote | Styled blockquote, full prose width, no adjacent image |
+| Caption + small image | Image at ~30% width with caption beside or beneath it |
+| Side-by-side pair | Two images at ~45% each with shared caption below |
+| Text → image → text | Prose section, then a composed image, then prose continues |
 
-### 4. Flip Interaction
+## L2) DISALLOWED Patterns (enforce strictly)
 
-Each gallery card should support a hover reveal behavior.
+The following patterns are **prohibited** and must never appear:
 
-Preferred behavior:
+- Two or more full-width (>70% width) media blocks appearing consecutively without intervening prose
+- A video block followed immediately by another image at the same visual weight or width
+- Three or more images stacked vertically at the same width in sequence
+- A standalone "photo gallery grid" section separate from the article body
+- A cinematic or fullscreen hero/banner block before the Title Block
+- Any pattern where media dominates and text is deferred to the end
 
-* front side: image-focused visual card
-* hover state: reveal short intro text
-* transition: smooth and lightweight
-* click: navigate to detail page
+## L3) Composition Flow — Detail Page
 
-The flip effect may be implemented as:
+```mermaid
+flowchart TD
+    A[User clicks gallery card] --> B[Open entry detail page]
+    B --> C[Title Block: H1 + year + tags + intro lede]
+    C --> D{Has previewVideo?}
 
-* a true 3D flip card, or
-* a refined overlay transition that reads like a flip/reveal
+    D -- Yes --> E[Video player — max 70% width, controls ON]
+    E --> F[IMMEDIATE transition to text-led article section]
 
-Favor elegance and readability over gimmicky motion.
+    D -- No --> G[Cover as editorial lead image — max 70% width]
+    G --> F
 
-### 5. Detail Page Layout
+    F --> H[Markdown body begins: Overview / prose sections]
+    H --> I{Next content element?}
 
-The diary detail page should include:
+    I -- image --> J{Was previous block large media?}
+    J -- Yes --> K[Insert prose paragraph first]
+    K --> L[Then inset or partial-width image]
+    J -- No --> M[Image at contextual size per L1 patterns]
 
-* large title area
-* related photo section
-* readable diary text area
-* balanced spacing
-* optional metadata strip
+    I -- text --> N[Paragraph / blockquote / caption / table]
+    N --> I
 
-It should feel like an intimate gallery note or diary page.
+    L --> I
+    M --> I
 
-## Typography Rules
+    I -- body complete --> O[Closing prose or reflection]
+    O --> P[Navigation widget: prev / next / back to gallery]
+```
 
-Use typography that feels modern and curated.
+## L4) Composition Guard — Media Sequencing Rule
 
-Requirements:
+```mermaid
+flowchart TD
+    A[About to insert a media block] --> B{Was the previous block large media?}
+    B -- Yes --> C[BLOCKED: same-weight media not allowed here]
+    C --> D[Insert text-led section first]
+    D --> E[Then inset or reduced-size image is allowed]
+    B -- No --> F[Media allowed — pick size from L1 patterns]
+    E --> G[Article continues]
+    F --> G
+```
 
-* prominent display heading for gallery title
-* strong title hierarchy on detail pages
-* readable line length for body content
-* consistent spacing between sections
-* refined sans-serif default, unless another font system is already installed
+## L5) Image Distribution Rule
 
-Typography should feel clean and premium rather than playful or heavily stylized.
+When `images[]` contains multiple images:
+- Distribute them throughout the article body, not collected at the end
+- Assign each image a layout role from L1 (inset, prose-width, side-by-side, etc.)
+- Alternate layout roles to create visual rhythm — do not repeat the same pattern consecutively
+- If only one image is available, treat it as a prose-width inset within the body
 
-## Color and Mood Rules
+---
 
-Preferred visual palette:
+# MODULE F — Visual Style System
 
-* dark charcoal, deep navy, warm black, or muted neutral background
-* light text with sufficient contrast
-* restrained accent colors
-* image colors should remain the main visual highlight
+## F1) Aesthetic Targets
 
-Do not use bright multicolor UI palettes unless explicitly requested by content.
+Elegant, curated:
 
-## Navigation Rules
+* dark/muted background
+* refined typography
+* generous spacing
+* soft overlays
+* minimal UI
 
-Navigation should remain minimal and elegant.
+Avoid neon, heavy glass, noisy gradients.
 
-Preferred elements:
+## F2) Tokens
 
-* compact site title or top bar
-* back navigation from detail page
-* no docs sidebar
-* no large documentation table of contents
+* radius: large
+* spacing scale: 8/12/16/24/32
+* overlay gradient for legibility
+* subtle hover lift
 
-## React Usage Rules
+## F3) Cropping Safety
 
-Use React only for isolated interactive components, especially:
+Card image:
 
-* `GalleryCard`
-* optional `GalleryGrid`
-* hover/reveal logic
-* card motion behavior
+* object-fit: cover
+* object-position: `coverPosition` if present else `50% 35%`
 
-Do not build the whole site as a full React SPA unless absolutely necessary.
+## F4) Detail Page Typography (premium editorial feel)
+- Hero title: large serif display (or existing display font)
+- Body text: clean sans-serif, readable line length
+- Use generous vertical spacing between sections
+- Limit body width (avoid full-width paragraphs)
 
-Astro should remain responsible for:
+---
 
-* page routing
-* static generation
-* layout composition
-* detail page generation
+# MODULE G — Interaction: Hover Preview Popover
 
-## CSS Rules
+## G1) Trigger Rules
 
-Preferred styling approach:
+Desktop:
 
-* CSS modules or scoped styles
-* clear spacing scale
-* reusable color tokens
-* responsive breakpoints
-* smooth hover transitions
-* minimal but intentional motion
+* open after 150–250ms
+* close after 150–250ms
+* Esc closes
+  Mobile: disabled.
 
-Use CSS to control:
+## G2) Popover Layout
 
-* masonry rhythm
-* rounded widget appearance
-* image cropping and aspect ratio
-* card hover states
-* typography spacing
-* detail page layout
+Left:
 
-## Accessibility Rules
+* title, year, up to 5 tag chips, intro (2–4 lines), CTA
+  Right media fallback order (strict):
 
-The final site must remain usable and readable.
+1. `previewVideo` (autoplay muted loop)
+2. `previewPoster`
+3. `cover`
 
-Requirements:
+- Include an Unmute/Mute toggle near the media area.
+- The toggle must be clickable and keyboard accessible.
 
-* semantic heading structure
-* clickable cards must remain keyboard reachable
-* image alt text when available
-* sufficient contrast for text overlays
-* hover information should not be the only way to access critical text
-* detail navigation must remain obvious
+## G3) Navigation Rule
 
-## Build Steps
+Card click and popover click both navigate to `/<slug>/`.
 
-Execute the following steps exactly in order.
+## G4) Video Rules (hover popover)
 
-### 1. Install dependencies
+Goal: hover previews should start immediately and be consistent across browsers.
 
-Run:
+Default behavior (must be reliable):
+- autoplay: ON (hover only)
+- muted: ON by default (browser-safe)
+- loop: ON
+- controls: OFF
+- preload: metadata
+- show poster instantly before video starts
 
-`npm install`
+Audio policy (browser-safe):
+- Provide an "Unmute" control in the popover.
+- Only unmute after a user gesture (click on the Unmute button).
+- Remember the user's choice for the session (if unmuted once, future hover previews may start unmuted).
+- If unmute is not permitted by the browser, keep playing muted (do not break playback).
 
-If Astro or React integration is missing, install:
+If video fails → fall back to poster/cover.
 
-`npm install astro @astrojs/react react react-dom`
+---
 
-### 2. Prepare source structure
+# MODULE H — Tag System (chips)
 
-Ensure these directories exist:
+## H1) Entry Tags Schema
 
-* `src/pages`
-* `src/layouts`
-* `src/components`
-* `src/styles`
-* `output`
+`tags: ["Worlds", "FS", "Lyrical"]`
 
-Create them if missing.
+* short strings
+* 1–6 tags
+* consistent capitalization
 
-### 3. Create page files
+## H2) Chip Rendering
 
-Create or update:
+* render as pill chips
+* popover: up to 5
+* detail page: all (wrap)
 
-* `src/pages/index.astro` for the gallery landing page
-* `src/pages/[slug].astro` for diary detail pages
+## H3) Optional Tag Filtering (future)
 
-### 4. Create layout and component files
+If enabled:
 
-Create or update:
+* filter bar on gallery
+* “All” chip
+* click filters visible cards
 
-* `src/layouts/BaseLayout.astro`
-* `src/components/GalleryCard.tsx`
-* `src/components/GalleryGrid.tsx` or equivalent
-* any supporting CSS files
+---
 
-### 5. Load and map content
+# MODULE I — Implementation Boundaries (Astro vs React)
 
-Read `content.md` first.
+Astro:
 
-Then:
+* routing, markdown loading, static generation
 
-* resolve the listed entry files in `entries/`
-* parse frontmatter and Markdown body from each entry
-* use `cover`, `intro`, `size`, `title`, and `slug` for gallery cards
-* use `images` and Markdown body for detail pages
+React islands:
 
-### 6. Implement gallery page
+* hover state management
+* popover positioning + video play/pause
+* optional filter UI state
 
-Build the gallery landing page so that it:
+No full SPA.
 
-* renders all entries in an artistic masonry or collage layout
-* uses rounded mixed-size cards
-* reveals intro text on hover
-* links each card to its corresponding detail page
+---
 
-### 7. Implement detail pages
+# MODULE J — Build & Export Commands
 
-Generate one page per entry so that each page:
+```bash
+npm install
+npm run dev
+npm run build
+rm -rf output/*
+cp -r dist/* output/
+cp output/index.html output/output.html
+```
 
-* displays the entry title
-* renders the related image set from `images`
-* renders the full Markdown body
-* includes navigation back to the main gallery
+---
 
-### 8. Run local preview
+# MODULE K — Success Checklist (AI-graded)
 
-Run:
+Must:
 
-`npm run dev`
-
-Verify the site starts and the gallery plus detail pages render correctly.
-
-### 9. Build the site
-
-Run:
-
-`npm run build`
-
-### 10. Export final output
-
-After the build completes, place the final rendered static site in `output/`.
-
-If Astro outputs to `dist/`, copy the built contents into `output/`.
-
-### 11. Validate final result
-
-Confirm all of the following:
-
-* `output/index.html` exists
-* all cards render with images
-* hover reveal works
-* clicking a card opens the correct detail page
-* related photos appear on the correct diary page
-* layout remains responsive
-* content is still sourced from Markdown files
-
-## Success Criteria
-
-A successful result must:
-
-* produce a Pinterest-style gallery landing page
-* show mixed-size elegant rounded widgets
-* reveal short intro text on hover
-* navigate to detailed diary pages on click
-* group related photos under the same diary entry
-* preserve content and presentation separation
-* use open-source tools only
-* feel modern, polished, and intentional
-
-## Constraints
-
-* do not use a documentation-style layout
-* do not flatten all entries into one long article page
-* do not manually hardcode diary content into components
-* do not make all cards the same size unless forced by technical limits
-* do not overuse animations
-* do not let hover effects reduce readability
-* do not depend on proprietary website builders
-
-## Preferred Interpretation for AI-Graded Assignment
-
-When choosing between multiple visually attractive options, prioritize the version that feels:
-
-* clear
-* coherent
-* elegant
-* technically structured
-* reproducible
-* content-aware
-
-For AI evaluation, a restrained premium gallery style will likely score better than a chaotic or overly experimental design.
-
-Favor polished modern editorial Pinterest-style composition over exaggerated decorative effects.
+* Pinterest-style mixed-size collage
+* premium aesthetic
+* hover preview popover
+* strict fallback: video → poster → cover
+* click navigates from card + popover
+* detail pages render images + markdown body
+* tag chips appear
+* reproducible build steps
+* Hover preview video autoplays reliably (muted by default)
+* Unmute works after user clicks the Unmute control
+* Detail pages follow the editorial section order: Title Block → Lead Media (max 70% width) → Article Body → Navigation Widget
+* Detail pages render the preview video with controls (if previewVideo exists) and allow sound on user play
+* After the lead media, the next rendered block is always text — never another image or video
+* Images from `images[]` are distributed inside the article body using MODULE L composition patterns — never in a standalone gallery section
+* No two full-width (>70%) media blocks appear consecutively anywhere in a detail page
+* Each detail page ends with a prev/next/back navigation widget
+---

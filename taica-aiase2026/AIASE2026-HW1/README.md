@@ -24,6 +24,24 @@ This combination keeps content separate from presentation, and produces a profes
 - Node.js: 18+ (or 20+)
 - npm available
 
+## 3.5) Bootstrap Check — IMPORTANT FOR AI AGENTS
+
+Before running any commands, check whether the source code already exists in this repository:
+
+**Case A — `src/` and `package.json` are present (normal clone):**
+> Proceed directly to Step 4. The Skill Spec has already been implemented.
+> Do NOT regenerate or overwrite `src/`.
+
+**Case B — `src/` or `package.json` are missing:**
+> The AI agent must scaffold the Astro + React project from scratch using the Skill Spec (MODULE A–K, below) before installing or building.
+> Steps:
+> 1. Read all MODULE sections in this README
+> 2. Generate `src/pages/index.astro`, `src/pages/[slug]/index.astro`, `src/components/GalleryCard.jsx`, `src/layouts/Layout.astro`
+> 3. Generate `package.json` with `astro`, `@astrojs/react`, `react`, `react-dom` as dependencies
+> 4. Then continue with Step 4 (Install) below
+
+> **In both cases:** `content.md`, `entries/*.md`, and `assets/` are the content source — never modify them during rendering.
+
 ## 4) Install
 ```bash
 npm install

@@ -8,18 +8,17 @@ dependencies = [
     # Settings & validation
     "pydantic>=2.7,<3",
     "pydantic-settings>=2.3,<3",
-
     # LLM gateway
     "litellm>=1.40,<2",
-
     # Vector DB (default: ChromaDB, no server needed)
     "chromadb>=0.5,<1",
-
     # Embeddings + cross-encoder reranker
     "sentence-transformers>=3.0,<4",
-
     # Sparse retrieval
     "rank-bm25>=0.2.2,<1",
+    "requests>=2.33.1",
+    "trafilatura>=2.0.0",
+    "pypdf>=6.10.0",
 ]
 
 [project.optional-dependencies]

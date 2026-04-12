@@ -35,8 +35,17 @@ docker-compose up -d
 ## Running the System
 
 ```bash
-# Index / update the knowledge base
+# Index from default directory (data/raw/)
 python data_update.py
+
+# Index specific sources (URL, local path, or arXiv ID — repeatable)
+python data_update.py --locator path/to/doc.pdf --locator https://arxiv.org/abs/2301.00001
+
+# Index all supported files (.pdf, .md, .txt) in a directory
+python data_update.py --dir data/raw
+
+# Force reprocess everything (ignore hash cache)
+python data_update.py --rebuild
 
 # Interactive RAG query CLI
 python rag_query.py
@@ -46,6 +55,9 @@ python rag_query.py --query "your question here" --verbose
 
 # Generate skill.md from the RAG system
 python skill_builder.py
+
+# Generate skill.md with a specific model override
+python skill_builder.py --model gemini-2.5-flash --output skill.md
 ```
 
 ## Architecture
@@ -71,15 +83,24 @@ The codebase enforces strict layer separation:
 - **[session.py](session/session.py)** — Owns the query loop. Knows only `BrainProtocol` and `HandProtocol` — no vendor imports. Each `turn()` runs: plan → retrieve → generate → critic loop. Uses RRF (Reciprocal Rank Fusion) to merge chunks from multiple hands.
 - **[exceptions.py](session/exceptions.py)** — `BrainFailure(retryable)` and `HandFailure(hand_name, retryable)`.
 
+### `ingestion/`
+- **[source_interface.py](ingestion/source_interface.py)** — `SourceProtocol` and `RawDocument` dataclass. All source adapters return `RawDocument`; downstream pipeline never sees source-specific types.
+- **[adapters/](ingestion/adapters/)** — `arxiv_source.py`, `pdf_source.py`, `markdown_source.py`, `web_source.py`. Same adapter pattern as `hands/`: add a new file + `elif` in `registry.build_sources()`, set `INGEST_SOURCES` in `.env`.
+- **[adapters/pipeline.py](ingestion/adapters/pipeline.py)** — `IngestionPipeline`: routes locators → source adapter → `cleaner.clean()` → `chunker.chunk()` → `hand.index()`. Implements hash-based incremental updates (skips unchanged files); `--rebuild` clears the cache. Hash store lives at `data/.file_hashes`.
+- **[chunker.py](ingestion/chunker.py)** / **[cleaner.py](ingestion/cleaner.py)** — pure text transforms, no vendor imports.
+- To add a new source: create `ingestion/adapters/<name>_source.py`, add an `elif` in `registry.build_sources()`, and set `INGEST_SOURCES` in `.env`.
+
 ### `observability/`
 - **[tracer.py](observability/tracer.py)** — `trace_brain()` and `trace_hand()` decorators. Applied in `registry.py`, never inside adapters. LangSmith integration is opt-in via `OBS_LANGSMITH_ENABLED=true`.
 
 ## Key Design Rules
 
-- **No vendor imports in `session/` or `core/`** — vendor code lives only in `brain/adapters/` and `hands/adapters/`.
-- **Swap hands/brain via env vars** — `HANDS_ORDER=pgvector,bm25` or `BRAIN_MODEL=gpt-4o`, zero code change.
-- **`BRAIN_PROVIDER=litellm` requires `BRAIN_API_BASE`** — this is validated at startup by `Settings.cross_validate()`.
+- **No vendor imports in `session/`, `core/`, or `ingestion/pipeline.py`** — vendor code lives only in `brain/adapters/`, `hands/adapters/`, and `ingestion/adapters/`.
+- **Swap hands/brain/sources via env vars** — `HANDS_ORDER=pgvector,bm25`, `BRAIN_MODEL=gpt-4o`, or `INGEST_SOURCES=pdf,web`, zero code change.
+- **`BRAIN_PROVIDER=litellm` requires `BRAIN_API_BASE`** — validated at startup by `Settings.cross_validate()`.
 - **Tracing is applied in `registry.py`**, not inside adapters — adapters stay clean.
+- **Reranker is a special hand** — always appended last by `build_hands()`; `IngestionPipeline` identifies it by `hand.name != "cross_encoder_reranker"` to pick the index hand.
+- **`IngestionSettings`** is defined in [config.py](core/config.py) but must be added to the root `Settings` class as `ingestion: IngestionSettings = Field(default_factory=IngestionSettings)` to take effect.
 - All settings are read from `.env` (local) or real env vars (Docker/CI). `get_settings()` is an `lru_cache` singleton; use `override_settings()` in tests.
 
 ## Testing Config Override

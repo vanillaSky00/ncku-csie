@@ -56,14 +56,27 @@ class ChromaHand:
         except Exception as e:
             raise HandFailure(self.name, str(e), retryable=True) from e
 
+    @staticmethod
+    def _safe_meta(meta: dict) -> dict:
+        """ChromaDB only accepts str/int/float/bool metadata values."""
+        out = {}
+        for k, v in meta.items():
+            if isinstance(v, (str, int, float, bool)):
+                out[k] = v
+            elif isinstance(v, list):
+                out[k] = ", ".join(str(x) for x in v)
+            else:
+                out[k] = str(v)
+        return out
+
     def index(self, chunks: list[Chunk]) -> None:
         try:
             col    = self._get_col()
             texts  = [c.text for c in chunks]
             vecs   = self._embedder.encode(texts, show_progress_bar=True).tolist()
             ids    = [f"{c.source}_p{c.page}_{i}" for i, c in enumerate(chunks)]
-            metas  = [{"source": c.source, "page": c.page,
-                       "type": c.ctype, **c.meta} for c in chunks]
+            metas  = [self._safe_meta({"source": c.source, "page": c.page,
+                       "type": c.ctype, **c.meta}) for c in chunks]
             col.upsert(documents=texts, embeddings=vecs, ids=ids, metadatas=metas)
         except Exception as e:
             raise HandFailure(self.name, str(e), retryable=False) from e

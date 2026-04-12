@@ -3,9 +3,20 @@ from core.registry import build_brain, build_fallback_brain, build_hands
 from session.session import Session, SessionConfig
 
 def main():
-    parser = argparse.ArgumentParser(description="RAG query CLI")
-    parser.add_argument("--query", "-q", type=str)
-    parser.add_argument("--verbose", "-v", action="store_true")
+    parser = argparse.ArgumentParser(
+        description="Query the RAG knowledge base. Omit --query for interactive mode.",
+        formatter_class=argparse.RawDescriptionHelpFormatter,
+        epilog=(
+            "examples:\n"
+            "  uv run rag_query.py\n"
+            "  uv run rag_query.py --query \"What is explainable AI?\"\n"
+            "  uv run rag_query.py -q \"Summarise key trends\" --verbose"
+        ),
+    )
+    parser.add_argument("--query", "-q", type=str, metavar="TEXT",
+                        help="run a single query and exit")
+    parser.add_argument("--verbose", "-v", action="store_true",
+                        help="print retrieved chunks alongside the answer")
     args = parser.parse_args()
 
     session = Session(

@@ -1,0 +1,1976 @@
+International Journal of Human-ComputerStudies
+
+From explainable to interactive AI: A literature review oncurrent trends in hum an-AI interaction
+Muhammad Raees , Inge Meijerink , Ioanna Lykourentzou , Vassilis-Javed Khan , Konstantinos
+Papangelis 
+Show more
+Outline
+
+Get rights and content
+Full text access
+Highlights
+• Critical analysis of hum an-AI interaction approaches extending beyond
+explanations.
+• Evaluation of AI literature from users, im plementations, and goals
+perspectives.
+• Synthesis of challenges and research gaps in balancing autonom y and
+user agency.
+• Guidelines for future system design for efficient interaction of hum ans
+with AI.
+Abstract
+AI systems are increasingly being adopted across various dom ains and application areas. With this surge, there is a
+growing research focus and societal concern for actively involving hum ans in developing, operating, and adopting
+these systems. Despite this concern, most existing literature on AI and Hum an–Com puter Interaction (HCI)
+prim arily focuses on explaining how AI systems operate and, at tim es, allowing users to contest AI decisions.
+Existing studies often overlook more im pactful forms of user interaction with AI system s, such as giving users
+agency beyond contestability and enabling them to adapt and even co-design the AI’s internal mechanics. In this
+survey, we aim to bridge this gap by reviewing the state-of-the-art in Hum an-Centered AI literature, the dom ain
+where AI and HCI studies converge, extending past Explainable and Contestable AI, delving into the Interactive AI
+and beyond. Our analysis contributes to shaping the trajectory of future Interactive AI design and advocates for a
+a1 b1 b c
+a
+Share Cite
+4/13/26, 2:55 AM From explainable to interactive AI: A literature review on current trends in human-AI interaction - ScienceDirect
+https://www.sciencedirect.com/science/article/pii/S1071581924000855?via%3Dihub 1/43
+Previous Next
+m ore user-centric approach that provides users with greater agency, fostering not only their understanding of AI’s
+workings but also their active engagement in its development and evolution.
+Keywords
+Hum an-centered AI; Interactivity; Collaboration; Explainability
+1. Introduction
+Artificial Intelligence (AI) is being incorporated in alm ost all aspects of professional and personal spheres, including
+healthcare, education, leisure, and business (Belic et al., 2019, Poola, 2017, Raaijm akers, 2019, Roll and Wylie, 2016),
+partially owing to the growing accessibility of com puting resources and the abundance of available data (Fradkov,
+2020). Modern AI tools (e.g., ChatGPT, 2024, DALLE-3, 2024, Stable Diffusion, 2024) shape public opinion towards
+the benefits, rather than the drawback s, of these technologies, by being accessible and allowing not only experts
+but also end-users to experim ent directly with their capabilities. At the sam e tim e, the reliance on AI system s for
+autom atic and autonom ous decision-m aking raises critical concerns on issues such as copyrights, plagiarism ,
+m isconduct, and the spread of fake information (Nolan, 2023, Zhong et al., 2023), as well as the repercussion of AI’s
+incorrect decision-m aking on hum an lives, including agency loss, privacy loss, bias, and discrim ination (McCorm ack
+et al., 2020, Teo, 2023, Collier, 2023). AI is still technology-centered—with its efficiency largely being measured
+based on system perform ance metrics rather than the quality of its interaction with hum ans, especially in practical
+applications (Xu, 2019). On the research front, recent studies have explored methods to make AI system s more
+adaptable by users and to gain their trust, exam ining human satisfaction, traceability, or collaboration (Honeycutt
+et al., 2020, Dzindolet et al., 2003, Fügener et al., 2021, Puntoni et al., 2021). Efforts are also underway for
+contestability—the ability to oppose and contest AI decision-making (Alfrink et al., 2020). However, the application
+of these methods in practice is still limited.
+When it com es to literature evaluation aimed at identifying trends and gaps in future hum an-AI interactions, the
+m ajority of research is concentrated on the explainable AI—to make system s understandable by users (Vereschak et
+al., 2021, Dwivedi et al., 2023, Došilovi ć et al., 2018). While this mark s progress com pared to early studies that solely
+assessed AI by (m odel) perform ance, these studies adopt the lens of a rather “passive” hum an role in decision-
+m aking, which typically stops at the level of receiving explanations for AI decisions or, occasionally, at the ability to
+contest them. Beyond that, current im plementations provide limited agency to users to control and adapt AI
+systems to their needs. Active hum an-AI interaction involves continuous collaboration between users and AI
+systems, ultim ately advocating for more hum an-centered (a.k .a. true “human-in-the-loop”) approaches for system
+design (Xu, 2019, Shneiderm an, 2020b, Xu et al., 2023). However, having an overarching human agency with AI
+systems also becom es challenging to handle without adhering to hum an-centered approaches. For instance, the
+explainability of a system may interfere with its perform ance/com plexity, and having more interactions may make
+the system susceptible to user fallibility. Therefore, a balanced hum an-AI interaction em powers users to take
+actions, separates user and AI task s, and establishes a shared responsibility between the user and the AI system
+(Shneiderm an, 2020b). Research has emphasized the need for hum an-centered approaches from different
+perspectives such as transparency, trust, or interaction guidelines (Xu, 2019, Shneiderm an, 2020b, Am ershi et al.,
+2019, Vereschak et al., 2021, Li et al., 2021, Mohseni et al., 2021, Am ershi et al., 2014). However, the majority of
+explorations still prim arily focus on explanations as the main assessm ent criteria of hum an-AI
+approaches/interactions. To the best of our knowledge, no systematic literature review study has exam ined
+contemporary developm ents in user interaction that are focused on fostering a more active role for the user in their
+interaction with the AI system beyond explanations.
+4/13/26, 2:55 AM From explainable to interactive AI: A literature review on current trends in human-AI interaction - ScienceDirect
+https://www.sciencedirect.com/science/article/pii/S1071581924000855?via%3Dihub 2/43
+Our literature review aim s to address this gap by consolidating and critically analyzing com plem entary state-of-
+the-art approaches in hum an-AI interaction, including studies from the Hum an-Centered AI, Explainable AI, and
+Interactive AI fields, am ong others, which extend beyond explanations and involve “explicit”, “intentional”, and
+“informed” user interactions with AI systems.
+Our systematic analysis, guided by the above-stated research agenda, identifies key research trajectories, patterns,
+and gaps, focusing on the active user interaction with AI system s. Am ong our key findings, we uncover that a wide
+range of studies fail to include end-users in the co-design of AI system s or even in sim pler form s of interaction with
+them. In term s of applications, we find that recent research predominantly explores active interaction in low-risk
+areas such as education, leisure, and sports, evaluating trivial task s, while neglecting high-risk dom ains such as
+healthcare and security. Regarding the goals of AI systems in their interactions with users, we observe that most
+systems concentrate on enhancing user experience to ultim ately support user acceptance. Our analysis also reveals
+that only a handful of studies perm it active modification of AI mechanics, particularly in the Interactive Machine
+Learning (IML) dom ain. IML explorations present an opportunity for designing system s that provide a higher degree
+of agency and user control, extending beyond system understandability. Finally, across all identified dim ensions of
+analysis (users, im plementations, goals), spanning different fields per dim ension, we note that a significant portion
+of related literature proposes theoretical rather than practical solutions. This suggests an opportunity for the
+growth of Interactive AI towards more practical experimentation to understand and shape the em erging field of
+active AI interaction.
+Overall, the contributions of this work are summ arized as follows:
+• We present a systematic literature analysis of the current state and bottleneck s in research and
+practice regarding explicit, intentional, and informed human-AI interaction. Our analysis
+incorporates contributions from various fields, including Hum an-Centered AI, Collaborative AI,
+Contestable AI, Interactive AI, Interactive Machine Learning, and Hybrid Intelligence.
+• We critically evaluate relevant literature, from the perspective of users, im plem entations, and
+goals of AI systems. We then exam ine practical interconnections, providing an overview of AI’s
+im pact on user trust, acceptance, and utilization.
+• We synthesize challenges and research gaps, focusing on balancing system autonom y, user agency,
+and user needs across various aspects, such as user experience, transparency, interaction, and
+augm entation.
+• We provide guidelines for future system design to overcome the identified challenges and gaps
+towards a more efficient and balanced interaction of hum ans with AI system s and vice versa.
+These guidelines advocate for participatory hum an-AI interaction design and, for reflective
+evaluation by the relevant stakeholders.
+The rest of this paper is structured as follows. Section 2 presents a brief background of this work , providing an
+overview of the fields of explainable AI and hum an-AI interaction. Section 3 explains our methodology, covering
+the inclusion/exclusion criteria, search, data collection, study evaluation protocols, and definitions/term inologies.
+Section 4 delves into our analysis across three main dimensions: (1) AI Users, (2) AI Im plem entations, and (3) AI
+Goals, with each discussing further sub-dimensions. We accom pany the analysis of each of those dim ensions with a
+sum m ary of our findings to help the reader easily grasp observed nuances in the state-of-the-art. Section 5
+discusses our findings synthetically, including the extent to which current literature fulfills the challenges and
+needs for achieving user-centered interactivity in practice, as well as two com m on perspectives of interaction
+discussed in the literature, nam ely collaboration and augm entation. Furtherm ore, we discuss the critical issue of
+agency in hum an-AI interaction research, highlighting a nascent but mostly unexplored trend for user inclusion in
+the developm ent and evolution of AI systems. Finally, we discuss issues related to interfacing and outline what is
+needed for current research to effectively address interaction challenges. We also discuss the lim itations and
+suggest future directions for this work . Section 6 concludes with the key findings of this work .
+4/13/26, 2:55 AM From explainable to interactive AI: A literature review on current trends in human-AI interaction - ScienceDirect
+https://www.sciencedirect.com/science/article/pii/S1071581924000855?via%3Dihub 3/43
+2. Background
+AI witnessed strong perform ance growth in the past few decades, transitioning from the phase of mim icking
+hum an intelligence to algorithm ic dom inance (McCarthy et al., 2006, Buchanan, 2005, Epstein, 2015). Hum an
+im itation, such as learning, adapting, predicting, and interacting, has rem ained fundam ental to AI (Annoni et al.,
+2018, Dotov and Froese, 2020). However, with the growth in data-intensive com puting, newer techniques such as
+m achine learning (deep neural network s) and learning everything directly from data em phasize predictive accuracy
+over the hum an agency (Copeland, 2000, Fradkov, 2020). Such developm ents emphasize measuring the success of a
+system by its superior predictive accuracy over others. For instance, many research studies state the suprem acy of
+their method by outperform ing others in contention, piling up on com plexity, and focusing less on hum an
+influence, factors, or needs (Xu et al., 2023). However, with widespread AI applications in user dom ains, the
+accuracy-oriented metric is exposed to challenges of AI adoption and acceptance in various stakeholder contexts,
+for instance, in cases where users need to understand or contest the decision made by the system .
+Growing demand for intelligent systems (those fed on huge data or com putation) in num erous dom ains leads to
+com plex AI systems (such as deep neural network s with billions of param eters). Com plex AI system s are referred to
+as “black boxes” that obfuscate the transparency of their decisions, concealing their internal working from the user
+(Guidotti et al., 2018). Tracing how a system learns and makes decisions becomes challenging with rising
+com plexity (Arrieta et al., 2020). Oftentim es, it is difficult to trace how a gigantic deep neural network work s,
+inhibiting the overall understanding of how it makes decisions. Consequently, such system s have raised many
+ethical questions, making it difficult to apply algorithm ic decisions to the high-stake fields in real-world scenarios,
+where tracing is im perative (Guidotti et al., 2018). For exam ple, this could happen in various contestable AI
+applications such as medicine, law, finance, security, etc., where the rationale for decisions made by the system is
+im portant for end-users. Traceability and contestability approaches try to curb a lack of understanding about
+decisions for their users. For instance, in medical dom ains, experts often make decisions with causal inference, thus
+requiring far more inform ation to support their diagnosis (Tjoa and Guan, 2020, Plass et al., 2022). As described in
+Plass et al. (2022), understanding and rationalizing decision-making in m edical diagnosis (Holzinger and Müller,
+2021) necessitates utilizing additional information. For instance, a clinician with years of experience and
+knowledge considers several factors before diagnosing a medical case. These factors may include initial
+assessm ents derived from patient data, medical history, and/or physical exam inations. Incorporating such
+com plementary inform ation enables clinicians to causally support or refute the decision path for the diagnosis
+(Plass et al., 2022, Holzinger and Müller, 2021). Consequently, the demand for methods that render AI system s more
+transparent and interpretable, thereby justifying their decisions with com plem entary or explanatory inform ation,
+grows.
+2.1. Explainable AI (XAI)
+Explainable AI (XAI) (Xu et al., 2019), in a nutshell, helps users understand how an AI system makes a decision
+(Montavon et al., 2018). XAI encounters opaque AI systems with explanations and traceability for the decisions
+m ade by those. Explainability of AI system s has been explored in several dim ensions, however, there are two
+widely accepted strategies across studies (Xu et al., 2019, Dwivedi et al., 2023). The bifurcation between these two
+strategies is obvious where one advocates using transparent/traceable models (i.e., direct interpretations, like rule-
+based models) while the other focuses on enhancing the interpretations of opaque models (Liao and Varshney,
+2021). The form er leads to sim pler and more acceptable models, however, the perform ance of such models also
+degrades in com plex settings. Opaque models have com plex learning architectures, leading to better perform ance
+com pared to sim pler models, yet their interpretation is always a concern (Liao and Varshney, 2021, Arrieta et al.,
+2020, Došilovi ć et al., 2018). Therefore, the latter strategy (i.e., Post-hoc explainability) aim s to enhance
+explanations of such opaque AI models (Liao and Varshney, 2021). Such models often utilize output tracing, for
+instance, by input perturbation to observe how the models’ outcomes change or to understand the internal working
+of models by their stakeholders (Koh and Liang, 2017). However, for an end-user, such explanations or traces are
+still very com plicated to understand concretely.
+4/13/26, 2:55 AM From explainable to interactive AI: A literature review on current trends in human-AI interaction - ScienceDirect
+https://www.sciencedirect.com/science/article/pii/S1071581924000855?via%3Dihub 4/43
+XAI, being at the forefront of making com plex AI systems more acceptable, has made substantial developm ents to
+augm ent the user understanding of how AI systems make decisions (Dwivedi et al., 2023). Although there are
+countless calls for XAI, there is still a substantial lacuna in research for studying the efficacy of the users in
+understanding and interacting with AI systems (Došilovi ć et al., 2018, Abdul et al., 2018). XAI has made many
+inroads in making AI systems more acceptable, however, with AI system s having increased real-world im plications
+and user integration, XAI does not suffice every purpose. In addition, evaluating XAI approaches with different
+usage contexts is still in its infancy with several attem pts to make user involvem ent effective and adaptive,
+addressing hum an factors ranging from expertise to cognitive understanding (Suresh et al., 2021, Liao et al., 2022,
+Kim et al., 2023, Stefik , 2023). Evidence from several com prehensive studies (Dwivedi et al., 2023, Lai et al., 2023,
+Liao and Varshney, 2021) corroborates that transparency and understanding of AI system s are fundam ental to
+users. However, many of these studies only enhance the interpretation behind the decision-m aking of AI system s
+rather than focusing on how users interact with such explanations. Recent work highlights the significance of
+varying stakeholders’ contexts, including for the end-users, in XAI application deploym ents (Dwivedi et al., 2023,
+Liao and Varshney, 2021). Also, different stakeholders will have different goals and might have significantly
+different explainability needs altogether from the sam e system (Suresh et al., 2021). Stakeholder involvement in
+system design (e.g., debugging, evaluation, com pliance, or experience) is im portant for effective usage (Liao et al.,
+2022). This involvement varies according to the stakeholders’ needs for the system explanation. Therefore, the
+explanation mechanism should be adaptive to usage contexts necessitating more active user involvem ent in the
+process. Studies have utilized established fram ework s (interview studies, surveys, etc.) for eliciting users’ XAI needs
+(Suresh et al., 2021, Liao et al., 2022, Kim et al., 2023, Lai et al., 2023). However, the current research focus still
+neglects to exam ine how these systems integrate into established processes thoroughly, and how these are adapted
+to varying contexts, yet offering limited opportunities for interaction to end-users (Yam polskiy, 2019).
+2.2. Hum an-AI beyond explainability
+With the ever-increasing integration of AI into num erous dom ains, hum an involvem ent and interaction with AI
+systems increase proportionally. This necessitates an active user role with AI system s fostering better collaboration
+and acceptance (Shneiderm an, 2020b, Shneiderm an, 2020a). Hum an-AI interaction is an area of development to
+bridge the gap between AI and hum ans, stepping on the intersection of AI and Hum an-Com puter Interaction (HCI)
+(Xu, 2019). The intersection, being highly elastic, is an umbrella covering the sole hum an involvem ent in the
+process of AI developm ent (a.k .a. “humans-in-the-loop”) to empowering end-users as co-creators of (“Interactive AI”)
+systems. Enhancing the role of hum ans is a core principle in interactive AI, which is often mediated through som e
+form of collaboration (Epstein, 2015). However, the existing focus on AI performance often overlook s the
+collaboration with users (Renz and Vladova, 2021). Utopian collaboration, although challenging to achieve,
+strengthens the expertise of both hum ans and AI and overcom es their lim itations (Shneiderm an, 2020b). For
+instance, users com plement the AI where it falls short and vice versa. However, several factors (such as hum an
+expertise, fallibility, and socio-technical issues) inhibit the ideal collaboration (Heer, 2019, Xu, 2019). Therefore,
+m ost collaborations, generally, restrict hum ans as data providers and feedback agents to merely act as consum ers of
+AI systems (Newlands, 2021, Chignell et al., 2021, Allen, 1994).
+Im proper integration and collaboration may also underm ine the benefits of hum an-AI interaction (Strauch, 2017,
+Honeycutt et al., 2020), necessitating the developm ent of a well-balanced interaction fram ework . Nevertheless, the
+inclusion of hum ans in the loop has shown prom ising results towards im proving decision-making, trust, and
+acceptance of AI systems (van der Aalst, 2021, Agrawal et al., 2022). Hum an-AI collaboration is always influenced by
+factors such as user expertise, their trust in the system, and the ability to have control over it (Inkpen et al., 2023),
+for instance when utilizing it to assist decision-making (Kuang et al., 2023). Interaction can support assisting users
+rather than replacing them (Annoni et al., 2018, Dotov and Froese, 2020). Hence, instead of making AI better than
+hum ans, goals translate to expanding and supporting human creativity (McCorm ack et al., 2020). To conceptualize
+interactivity, the essence of the hum an-centered approach positions hum ans not merely as participants in the loop
+but places them at its very core, for instance, by constructing AI system s with a central focus on users, and inverting
+the conventional paradigm of hum ans adapting to the technology (Shneiderm an, 2020b). This narrative is
+incontrovertible with the widespread penetration of AI systems within hum an lives, calling for approaches and
+4/13/26, 2:55 AM From explainable to interactive AI: A literature review on current trends in human-AI interaction - ScienceDirect
+https://www.sciencedirect.com/science/article/pii/S1071581924000855?via%3Dihub 5/43
+guidelines for AI developm ent and making hum ans the center of the design process (Auernham m er, 2020).
+Pioneering work with sim ilar aspirations by Am ershi et al. (2014) and Xu et al. (2023) highlight the need for
+empowering end-users in AI systems. Big technology com panies such as Google, Microsoft, and IBM (Google, 2023,
+Am ershi et al., 2019, IBM, 2023) have also defined guidelines for building AI systems from a user-centered
+perspective. However, to what extent the current human-AI research and developm ent approaches can cater to this
+shift is still under-explored. Hence, more interactive explorations are needed to better understand hum an
+participation in AI decision-m aking.
+Summary. A critical research focus lies in identifying methods for explanations and im proving the adoption of
+opaque AI systems with different stakeholders. We highlighted the lim itations of user interaction and current
+issues with the opaqueness (lim ited interpretation) of AI system s. XAI has been the central pillar in making AI more
+transparent and interpretable for users. XAI has made strides towards achieving this goal to an extent, many
+dom ains have far more integration of expert and non-expert users with the AI system s, bringing countless hum an
+factors into play. XAI prim arily deals with the passive role of hum ans in the loop merely going beyond explanations.
+Hence, the problem transcends beyond explainability, from contesting decisions to adaptations, requiring effective
+hum an-AI interaction. The hum an-AI interaction, beyond explainability, advocates for agency and an active role in
+the co-creation of AI systems. Hence, it is critical to exam ine to what extent the state-of-the-art has progressed in
+this aspect. Whether current HCI practices sufficiently support developing interactive hum an-AI system s and
+whether other practical interpretations are being explored. Hence, a system atic literature evaluation (Mulrow,
+1994), from the lens of hum an-AI interaction is essential to establish state-of-the-art for current practices that
+foster user agency and interactive adaptation/control of AI system s.
+3. Methodology
+In this section, we elaborate on the scope and evaluation criteria of our literature review. We use a method-based
+developm ental literature evaluation (Palm atier et al., 2018, Templier and Paré, 2015) to investigate the interactivity
+in AI systems. Fundam ental to systematic reviews, we utilize protocols for the assessment of the research studies
+(Keele et al., 2007). Protocols, being highly encouraged in literature research, enhance the quality of the evaluation
+process (e.g., to docum ent the analysis and ensure consistency). Preferred Reporting Item s for System atic Reviews
+and Meta-Analyses (PRISMA) (Page et al., 2021) is an effective methodological protocol for document analysis and
+assessm ent. Therefore, with the PRISMA, we followed a systematic and structured procedure to collect and evaluate
+research papers for our study. With initial evaluation, we identified the relevant keywords for search engine
+querying. Then, based on those keywords, we collected a data set of prim ary studies (Meade and Richardson, 1997,
+Bartels, 2013) and followed a snowballing (Wohlin, 2014) procedure to enhance the data set. The following sections
+explain the processes of protocol execution.
+3.1. Inclusion and exclusion criteria
+Before selecting our keywords, we ensured to collect as many relevant articles as possible by form ulating very open
+inclusion and exclusion criteria encom passing studies in the human-AI interaction dom ain. As interaction was the
+core focus of this research, we did not focus on purely technical or algorithm ic AI studies. Instead, our focus was to
+identify studies openly featuring interaction between hum ans and machines and analyze how those interactions
+are perceived. Studies dealing with machine-to-machine interactions were excluded, as our context rem ains only
+on the interactions between machines and hum ans.
+At a later stage, we enforced stricter inclusion and exclusion criteria, only considering hum an-AI interaction studies
+if the interaction with the user is explicit, intentional, and informed. By explicit we mean that the interaction is
+obvious to the user and it will im pact system functions. By intentional we mean the user initiates the interaction
+(i.e., by exercising agency) and remains in control of it, including the notion that the user also understands the
+im pact of their interaction and the functionality of the system . By informed we mean that the user is aware of the
+interaction and does not sim ply act passively as a data provider in the loop. In the scope of our study, a system is
+not considered to have an effective interaction if it lack s any one of these three aspects. For instance, if the system
+4/13/26, 2:55 AM From explainable to interactive AI: A literature review on current trends in human-AI interaction - ScienceDirect
+https://www.sciencedirect.com/science/article/pii/S1071581924000855?via%3Dihub 6/43
+considers users passively to infer their intent (e.g., inferring their interest in a given product based on user activity)
+without explicit interaction and dialogue with the user, the interaction is not considered to be explicit, intentional,
+and inform ed. In another exam ple, if a system does not allow the user to understand its functionality, either
+intuitively or through explanations, the interaction is not explicit or inform ed. Studies that only provide the user
+with explanations without affording them the possibility of further interaction are also put out of scope, since, in
+this case, the interaction is inform ed, but neither explicit nor intentional.
+To gather the literature on the subject, we perform ed an explanatory search to select keywords from renowned
+libraries such as ACM, Springer, Elsevier, and Science Direct. By screening venues closer to hum an-AI interaction, we
+identified and finalized our search strings to query the search engines. The following popular search term s are
+included in our representative search strategy.
+• Explainable Artificial Intelligence, Explainable AI, XAI
+• Contestable Artificial Intelligence, Contestable AI, ContestAI
+• Collaborative Artificial Intelligence, Collaborative AI, CollabAI
+• Hybrid Intelligence, Hybrid AI
+• Interactive Artificial Intelligence, Interactive AI
+• Hum an-centered Artificial Intelligence, Hum an-centered AI, HCAI
+• Interactive Machine Learning, Interactive ML, IML
+Each search term identifies a different type of interactivity with the user. Well-accom plished abbreviations such as
+XAI, AI, or ML were also embedded where necessary. XAI, with a strong recent interest, grasps the current
+m ainstream level of explanations for users. Contestable AI allows the user to object to a decision made by the
+system. Collaborative AI focuses on integrating task s between hum ans and AI by form ing team s. Hybrid AI is more
+of a mixed interaction and is close to collaborative AI. The next three term s scout for the level of interactivity we
+truly want. Interactive AI/ML was expected to help us retrieve work with a sim ilar focus. Finally, hum an-centered AI
+link s to work s purely on user-centered AI design.
+3.2. Search and data collection
+For more unbiased results, we did not focus on any specific library to search for our desired results. Based on search
+term s and the inclusion criteria, we utilized Google Scholar (Scholar, 2024) and Scopus (Scopus, 2024) to identify
+research material, as well as to ensure search diversity. Google Scholar, a widely used scientific search engine, offers
+various search and filter options to get unbiased and a wider range of articles. We scanned titles from thousands of
+initial results to identify the prim ary collection. With a focus on finding research papers, we excluded book s,
+chapters, editorials, notes, erratum , and letters. We included articles, conference papers, reviews, and short surveys
+as they all include som e level of detailed work and/or are peer-reviewed. Also, we focused on recent studies and
+m ainly identified/filtered (initial) research studies after 2003 (only 6 known studies before that). Search results
+were then collected from renowned libraries such as ACM Digital Library, Springer Link , ScienceDirect, Taylor, and
+Francis, am ong other lesser-known sources to reduce bias towards specific venues.
+3.3. Study eligibility evaluation
+We com m enced the review process with an initial extraction of 268 relevant studies. We rem oved a total of 13
+articles that were not written in English or were not retrievable. After the initial identification and selection of
+studies, three authors perform ed an eligibility criteria assessm ent on the rem aining 255 articles to choose
+representative studies, enforcing inclusion/exclusion criteria. The process followed a two-step approach: (1)
+evaluating studies based on title, venue, and abstract and (2) using full-text versions of the papers that were closer
+to selection in Step 1. Initially, we used a Google Sheet to code studies into different levels to specify how the paper
+4/13/26, 2:55 AM From explainable to interactive AI: A literature review on current trends in human-AI interaction - ScienceDirect
+https://www.sciencedirect.com/science/article/pii/S1071581924000855?via%3Dihub 7/43
+relates to hum an-AI interactions. To ensure the trustworthiness and quality of the coding process, the third author
+then analyzed the coding of the other two authors and solved issues of conflicts on classification. With an intraclass
+correlation coefficient (Koo and Li, 2016) of 0.94, there was a high agreement rate and excellent reliability of the
+categorization between the authors. Pending issues were discussed collectively to reach a consensus on the final
+classification. This phase also ensured that we only considered papers where hum an involvem ent is considered or
+anticipated.
+We employed five categories (levels 0 to 4), classifying studies into “Duplicate or unusable”, “Purely (algorithmic)”,
+“Including user testing”, “Human-in-the-loop (as data provider)”, and “User interaction” based on their relevance to
+interactivity. Through this rigorous process, we elim inated most of the studies that did not meet the inclusion
+criteria (i.e., user interaction) and derived 39 prim ary studies for further analysis. The rem aining articles lacked at
+least one of the inclusion criteria as interaction being explicit, inform ed, and intentional. The levels are explained as
+follows:
+Download: Download high-res image (409KB)
+Download: Download full-size image
+Fig. 1. Outline of the step-by-step process followed to find, review, and assess studies. We adapted the procedure
+from PRISMA (Page et al., 2021), a widely recognized set of guidelines for system atic reviews.
+Table 1. Unique publications identified per search term and engine. After applying the inclusion and exclusion
+criteria, we retained 39 prim ary studies out of 268. From these, we retrieved an additional 15 unique studies using
+snowballing, resulting in 54 studies in total selected for the survey. Most of the retained studies are from the
+Hum an-centered and Collaborative AI fields, while all examined studies from the XAI were excluded as those only
+focus on explainability without further interaction of the user with the AI system .
+
+
+
+
+
+
+
+Search term Identified studies Retained studies
+Scholar
+(Scholar, 2024)
+Scopus
+(Scopus, 2024)
+Total Primary Snowballing Total
+4/13/26, 2:55 AM From explainable to interactive AI: A literature review on current trends in human-AI interaction - ScienceDirect
+https://www.sciencedirect.com/science/article/pii/S1071581924000855?via%3Dihub 8/43
+
+• Level 0: Any remaining duplicates or being off-topic from interactions.
+• Level 1: Purely algorithm ic AI. Lack of user inclusion with a focus on the technical system aspects.
+• Level 2: User merely as a receiver of information, e.g., which method work s best for the user
+without actively including the user.
+• Level 3: User as a hum an-in-the-loop and (passive) data provider, e.g., human labor is used for
+data preparation task s.
+• Level 4: Active and explicit interaction by the user beyond merely providing data, e.g., providing
+feedback or modification to the system.
+For the snowballing procedure, we were only interested in the articles categorized as level 4. We com pleted a single
+iteration of both forward and backward snowballing. We used Google Scholar to perform forward snowballing to
+identify papers that cited prim ary studies meeting the inclusion criteria. The snowballing ensured that scattered
+interactive AI literature was searched again with a different approach to reduce the risk of missing relevant work .
+Snowballing iterations were subjected to the same eligibility screening process, adding 15 studies to the existing
+39. Fig. 1 shows the overview of the protocol for eligibility evaluation, while Table 1 shows descriptive statistics of
+representative studies identified and retained for each term. XAI and Contestable AI contribute little due to the lack
+of studies that directly measure interactivity with users (i.e., lacking explicit, inform ed, and intentional
+interactions). Collaborative AI, Hum an-centered AI, and Interactive ML with 15, 10, and 16 articles, respectively, are
+the main focus of the study. Interactive and Hybrid AI contribute equally, with 6 studies each. Table 2 shows the
+source description (i.e., libraries databases) of selected studies. Fig. 2 shows the trend of included studies over the
+years, with only two studies included in the survey before 2014. In alm ost all categories, around 75% of the papers
+have been published in the last five years. The surge shows a growing interest in interactivity, the user experience,
+and understanding perspectives of AI systems for user contexts.
+Table 2. Representation of libraries and publishers to the included studies in the survey. The majority of included
+studies are published and retrieved from ACM, Springer, and AAAI. The selection also shows diversity and inclusion
+from other libraries.
+ACM 20 37.0%
+SPRINGER 6 11.1%
+AAAI 4 7.4%
+TandF 3 5.6%
+ELSEVIER 3 5.6%
+IEEE explore 2 3.7%
+Others 16 29.6%
+Total 54 100.0%
+Search term Identified studies Retained studies
+Scholar
+(Scholar, 2024)
+Scopus
+(Scopus, 2024)
+Total Primary Snowballing Total
+Publication venue Number of papers Total percentage
+4/13/26, 2:55 AM From explainable to interactive AI: A literature review on current trends in human-AI interaction - ScienceDirect
+https://www.sciencedirect.com/science/article/pii/S1071581924000855?via%3Dihub 9/43
+Download: Download high-res image (158KB)
+Download: Download full-size image
+Fig. 2. Num ber of included studies per year fulfilling inclusion criteria. The increase in hum an-AI publications in
+recent years is evident with a higher num ber of studies included in the survey that were published after 2018.
+3.4. Definitions and term inology
+Before analyzing the identified literature in detail, we review the existing definitions and term inologies around the
+referenced concepts in the hum an-AI literature (Weld and Bansal, 2019, Guidotti et al., 2018, Mohseni et al., 2021).
+Hum an-AI is defined as an integrated perspective of technology, people, and policies (Auernham m er, 2020). The
+definition describes an intersection of HCI and AI, putting more focus on hum ans, such as through user-centered
+design that considers hum an factors rather than being technology-centered (Shneiderm an, 2020b, Xu, 2019). To
+focus on interactivity, approaches must strive for user-centered aspects including agency, augm entation, and
+collaboration built into the design. These term s are often used in conjunction with interactive AI/ML, or in general,
+with hum an-centered AI. Explainability—as discussed in Section 2, also closely link s with the hum an-centered
+approach.
+3.4.1. Interactivity and agency
+An AI system should form a suitable form of interaction with the target stakeholders it directly affects. User
+interactions with AI can be classified through the scale of interactivity they have with the system . For instance, we
+need to ask how a user can interact with the AI system? what is the interaction method? or what is the purpose of
+interaction? to scale interactivity. Interactivity can take several form s, such as explicit or im plicit, leading to
+consum ing (passive) explanations, actively providing input/feedback on decisions, and contesting or correcting
+system decisions altogether (agency). The interaction with AI allows users to achieve goals in various ways. For
+exam ple, som e systems allow interaction for feedback (Ram os et al., 2020) while others allow the agency to correct
+decisions (Teso and Kersting, 2019). Som e systems allow im plicit interaction through gestures, natural language, or
+experience feedback (Patel and Bhalodiya, 2019, Nicholls et al., 2018). Through explicit interaction, the user can
+directly feed the input or response to the AI system. It can be achieved through interfaces or controls, for exam ple,
+by visually interacting with interface elements (Ram os et al., 2020).
+3.4.2. Augm entation and control
+Augm entation, often a paradox with automation (Raisch and Krakowski, 2021), is the enhancement of abilities to
+perceive or achieve a desired task using AI system s. Autom ation, including the one using AI, strives to achieve
+autonom y to do the task on behalf of hum ans, taking control out of their hands. Hum an-AI approaches advocate for
+building augm entative approaches that facilitate users rather than replacing them . Therefore, the control must
+remain with the user to exercise it and the user is always inform ed or aware of it. Augm entation can work both
+ways: (1) AI enables users to enhance their understanding of the problem , and (2) hum an expertise im proves the
+system’s perform ance. Augm entation is also defined as how the collaboration is carried out in hum an-AI design to
+reach the respective goals.
+3.4.3. Hum an-centered design
+4/13/26, 2:55 AM From explainable to interactive AI: A literature review on current trends in human-AI interaction - ScienceDirect
+https://www.sciencedirect.com/science/article/pii/S1071581924000855?via%3Dihub 10/43
+Hum an–com puter interaction advocates for designing system s that match hum an cognition and m ental models.
+The hum an-centered design focuses on making system s more acceptable and benevolent. The design of AI system s
+that cater to hum an factors such as their mental models, satisfaction, and expertise is considered hum an-centered,
+prioritizing user needs over algorithmic proficiency. Various guidelines are proposed that can be em ployed in
+building hum an-centered design (i.e., by prioritizing user needs) (Am ershi et al., 2019, Google, 2023). For instance,
+design should include an explicit and informed understanding of the AI system s, their functionalities, and their
+lim itations to end-users. Hum an-centered design can be attributed to an understanding of who the users are, the
+task s they perform , and the objectives they want to achieve. For instance, many AI system s achieve this task by
+creating a better experience for the users to match their needs with expectations (Feng and McDonald, 2023).
+4. Analysis of dimensions
+Building on the methodology, we utilized selective coding to capture research attributes from the shortlisted
+studies. We iteratively connected interrelated emerging patterns and analysis insights using a design thinking
+approach (Design Presentations, 2023). The details of captured attributes and analysis insights (dim ensions) are
+listed in Table 3. Attributes were grouped in term s of users (AI, domain, novice users), data modality (text, im age,
+A/V, sensors), im plementation (solution, prototype, theory), application area (health, business, education, leisure),
+and study goals (user experience, transparency, interactivity, adaptation). Attributes such as interactivity, hum an
+involvement, adaptations, and agency were reviewed cohesively. Fig. 3 shows an overall sum m ary of analysis
+dim ensions and their sub-categorizations. Next, we evaluated the identified dim ensions against stated objectives
+and contributions related to interactive AI. We acknowledge the limitations of analysis as being based on the
+inform ation available in publications’ content.
+Download: Download high-res image (520KB)
+Download: Download full-size image
+Fig. 3. Categorization and overview of dim ensions identified for the analysis. The major dim ensions include users,
+im plementations (im plementation details, application dom ains, and data modalities), and goals (user experience,
+explainability, interaction, and active modification) of AI. Dimensions are further granulated to evaluate studies in
+detail.
+Table 3. Description of unique publications along with dimensions and sub-categories for analysis of identified
+literature.
+4/13/26, 2:55 AM From explainable to interactive AI: A literature review on current trends in human-AI interaction - ScienceDirect
+https://www.sciencedirect.com/science/article/pii/S1071581924000855?via%3Dihub 11/43
+4.1. AI users
+Interaction is a driving factor in transforming traditional AI into user-centered AI making the user dim ension an
+essential param eter to gauge the applicability of system s for a target audience. However, isolated AI applications
+that restrain user participation affect interactivity and user perception about being part of the process. In
+interactivity studies, user testing and participation is the central them e, however, it varies depending on the
+recruitm ent methods, type of task , and the expertise of users. AI system s are targeted at diverse user groups
+ranging from AI experts to novices. Various factors, such as the type of application, participants’ availability,
+resources to recruit, and the com plexity of AI systems, affect the selection of user groups. Hence, a clear profiling of
+target users is essential for hum an–m achine interactions before developing AI system s. Generally, users are
+grouped into three categories, nam ely, practitioners, dom ain experts, and novices, based on their skills and
+knowledge. Practitioners are people who are experts in building and using AI/ML system s, dom ain experts are the
+people who are experts in the problem domain, and novices are users without much knowledge about the AI
+concepts or problem dom ain.
+Participants’ expertise is a concrete indicator of interactivity as it directly shows the stake of task s involved. For
+exam ple, a com plex medical application would require a skilled domain expert for effective system use.
+Alternatively, a chatbot can have less knowledgeable users to test its efficacy and prowess. The boundary to classify
+the targeted users interm ixes often with varying task s/needs, for instance, by com bining user groups based on the
+proxim ity of their usage personas, e.g., experts and dom ain users put in the sam e group or dom ain experts and
+novices being in the sam e group. Personas are an effective tool in hum an-AI interaction to identify and differentiate
+4/13/26, 2:55 AM From explainable to interactive AI: A literature review on current trends in human-AI interaction - ScienceDirect
+https://www.sciencedirect.com/science/article/pii/S1071581924000855?via%3Dihub 12/43
+between user groups and their needs (e.g., abilities and preferences) to build unique experiences com plem enting
+stakeholders’ contexts (Holzinger et al., 2022). Personas are designed for specific user groups and their needs to
+influence interactions with systems. Fig. 4 shows a distribution of studies included in this survey according to
+reported user groups. Across categories, 29 (53%) studies provide generic adaptations of AI interactions for all user
+groups. This also includes the studies where specifics of target users are not reported. Excluding the studies with all
+types of users, 14 studies are targeted at dom ain-expert users, while only 6 are specific to AI/ML experts.
+Evaluating these patterns, we can assum e that user testing is essential for effective user integration with AI
+systems. We observe that user testing with actual (targeted) users is not widely practiced and often only involves AI
+experts (Miller et al., 2017, Koch, 2017, Kaluarachchi et al., 2021). End-user involvement mediated by expert users
+does not always portray how actual users might behave with the AI system . This could be acceptable for an XAI
+system alluded to facilitate AI experts but not for most stakeholders (end-users) (Xu et al., 2023, Am ershi et al.,
+2014). Dom ain experts or novices often lack AI expertise and may require more interpretations. For instance, Kuang
+et al. (2023) and Ottoboni et al. (2022) show that dom ain experts are novices to AI while using it for their
+professional work . Som etim es, it is necessary to understand how the AI work s before putting it into practice for
+task facilitation. Som e work has focused on educating solely the novice users who lack both dom ain and AI
+knowledge (Yang et al., 2020, Agostinelli et al., 2021, Andersen et al., 2022). For exam ple, Mishra and Rzeszotarski
+(2021) teach non-experts about AI and enable them to reuse it for their work . However, studies largely focus on
+assisting users in their task s interactively without making them understand how the AI work s.
+Download: Download high-res image (289KB)
+Download: Download full-size image
+Fig. 4. Selected studies target diverse user groups. Most interactive studies are targeted towards expert (AI and
+dom ain) users while many studies published under collaborative and hum an-centered AI do not specifically
+identify the target user group.
+Oppositely, user exclusion is a significant concern as it reduces human control over system s. Nakao et al. (2022)
+highlight user exclusion might lead to monopolies of AI system s. They urge giving control back to users to bring
+fairness and agency over AI for decision-m aking. Balancing user control and system autonom y is pivotal, as hum an-
+in-the-loop learning is as good as the end user input (Chignell et al., 2021). Yet, with knowledgeable users, the
+degree of control can be enhanced to balance how the system s affect the users (Ram os et al., 2020). A more
+practical exam ple is depicted in a novice-user educational case study, Teachable Machine (Carney et al., 2020),
+which allows users to build and learn AI experim entally. But as the dom ain gets com plex, or end-users becom e less
+expert in AI, the degree of interactivity gets lower. For instance, Cai et al. (2019) showed that providing more
+control to pathologists directly im pacts acceptance, debating for more accessible AI system s for end-users. Feng and
+McDonald (2023) underline this sentim ent in finding the challenges for practitioners while designing ML
+applications. It is also an issue for domain-expert users, as they lack significant knowledge about changing AI
+paradigm s and developm ents.
+Summary. We see num erous studies fail to properly include/test end-users with AI system s. Som e studies
+counteract it by including AI professionals as end-users, shifting the goal to largely achieving the task rather than
+m aking users aware of AI work . However, this limits the agency and control of the end-users who are being affected
+by the AI system in action. Recently, studies have em phasized user inclusion in the loop weighing the benefits of
+4/13/26, 2:55 AM From explainable to interactive AI: A literature review on current trends in human-AI interaction - ScienceDirect
+https://www.sciencedirect.com/science/article/pii/S1071581924000855?via%3Dihub 13/43
+m aking AI more accessible. Yet, these studies (HCAI and collaborative) are often too generic for user inclusiveness
+and spread out for diverse and targeted user groups. Despite som e evidence of em powering users, the overall trend
+shows resistance towards making AI more open to end-users.
+4.2. AI im plem entations
+Systems with concrete im plementation details affect the end user behavior and can be evaluated through the type
+of study, i.e., how it is designed to show interactivity (i.e., the solution), the application area it targets, and types of
+data it handles during the interaction. The study type usually but not always affects other param eters such as
+interface types, learning methods, user goals, and experiences. The following subsections sum m arize the them es
+and directions in literature targeted at different AI im plementations and data modalities that affect interactivity
+with systems.
+4.2.1. Im plem entation of the solution
+The level of (proposed) im plementation is proportional to interactivity in the system . The objective of evaluating
+the im plementation of solutions provides key insights to differentiate practical AI system s for specific contexts and
+proposals for general acceptability. For this purpose, we include studies presenting an actual working system ,
+theoretical solution, or proposal (e.g., prototype) for user interactions in AI/ML system s. Fig. 5 provides an overview
+and distribution of studies according to the level of the active solution im plem ented. We observed that 23 (43%)
+studies present som e form of system im plementation or model for direct interaction with users (Wexler et al., 2019,
+Fails and Olsen, 2003, Carney et al., 2020, Patel and Bhalodiya, 2019, Liu et al., 2019). While som e studies do not
+explicitly define a system to interact directly with users but rather im plicitly assum e interactions in theoretical
+im plementation (Fügener et al., 2021, Dotov and Froese, 2020, Am ershi et al., 2014, Shneiderm an, 2020a, Teso and
+Kersting, 2019) or provide proposals such as creating prototypes for testing out hypothesis (Kuang et al., 2023,
+Agostinelli et al., 2021, Mruthyunjaya and Jankowski, 2020, Mishra and Rzeszotarski, 2021, Heer, 2019, Nakao et al.,
+2022, Ram os et al., 2020, Raees et al., 2023, Chen et al., 2023). Interactive AI/ML applications substantiate their
+work by building prototypes or interactive system s. However, many studies that advocate for collaborations still lag
+in actual system im plementation.
+Influential work s, such as those by Shneiderm an (Shneiderm an, 2020b, Shneiderm an, 2020a), highlight idealized
+fram ework s having high levels of human control and com puter autom ation. The main direction of his work make
+use of hum an knowledge without negating autonom y. Such solutions propose an idealized human-AI collaboration,
+empowering people and prom oting trustworthiness. Likewise, a pure collaboration would rely heavily on users to
+teach the learners and correct their decisions. However, overly relying on users to im prove learning can also
+backfire as it can lim it the trust of the users in the system’s capabilities (Honeycutt et al., 2020). Hence a more
+balanced or hybrid fram ework is desirable e.g., to balance the AI com putational lim itations through hum an
+intelligence (Morteza et al., 2019). However, these all are protean concepts when it comes to human-AI interaction
+that require a substantial im plementation to achieve it, which is lacking. For instance, Huang and Rust (2022)
+hypothesize classifying AI based on the type of functions it performs and focus on high-level AI task s. Their work
+draws aspirations from the biological spectrum, while the current AI is data-focused. Therefore, idealized goals are
+not translated into real systems in most cases.
+Download: Download high-res image (253KB)
+4/13/26, 2:55 AM From explainable to interactive AI: A literature review on current trends in human-AI interaction - ScienceDirect
+https://www.sciencedirect.com/science/article/pii/S1071581924000855?via%3Dihub 14/43
+Download: Download full-size image
+Fig. 5. A major portion of collaborative, hum an-centered, and hybrid AI studies still lies in theoretical proposals of
+intended systems. Interactive im plementations (IML, IAI) are more developed in term s of the practical
+im plementations of their solutions.
+With more practical systems, collaborative expeditions have shown prom ising results. Agostinelli et al. (2021) and
+Mruthyunjaya and Jankowski (2020) provide practical exam ples of achieving hum an-AI interaction through
+collaboration and achieving better user satisfaction. Modes of interaction also play a role in defining the level of
+interaction. For instance, Kuang et al. (2023) show that users ask more questions through text-based input than
+voice-based input. However, the im plem entation of this work is still perform ed through a Wizard-of-Oz method to
+im personate an AI agent. Alternatively, Lee et al. (2022) exam ined the role of textual input in exam ining Language
+Models to inform interaction design. In term s of im plementation, Google’s Teachable Machine (Carney et al., 2020,
+Teachable Machine, 2023) and What-If (Tool, 2023, Wexler et al., 2019) are far more developed interactive ML/AI
+tools practically empowering users to interact with AI systems, test their solutions, and use them subsequently. In
+term s of other applications, a few exam ples explored virtual reality interactions, allowing users to create designs
+with interactive hum an-AI agents (Ruttkay et al., 2006, Urban Davis et al., 2021). Linking interactivity with XAI, Teso
+and Kersting (2019) highlight explanatory interactions, allowing users to constantly provide feedback on those and
+explain the reasons behind making a decision.
+4.2.2. Application dom ain
+User inclusion for target dom ains can provide indications and trends of efforts in the type of task s explored.
+Interactive AI application areas are very diverse, hence, we combine those into major categories such as health,
+education, business, and leisure. Fig. 6 shows a collective overview of broader application domains, with the
+m ajority being in educational or leisure categories. Around 33% of the studies show no specificity in applications,
+coincidentally, around the sam e percentage of studies have theoretical solutions. Observing the them es in the
+application dom ain, we postulate that hum an interactivity is more tolerated in som e areas than others. For
+instance, playing around an insignificant decision (e.g., leisure activity) is not equivalent to a consequential one
+(e.g., medicine, fairness). This signifies limitations in the capacity of current interactivity in handling uncertainties
+that users can bring in high-stake task s. In our evaluation, only a handful of studies (4 out of 54) are applied in a
+high-im pact application area (e.g., medicine). Out of the studies explicitly providing the target application dom ain,
+around 33% (10 out of 30) were found in education/training while around 23% (7 out of 30) in leisure activities
+(sports, arts, design), respectively corroborating the tolerance effect.
+We see the main motives of the applications are establishing interaction and providing open-ended suggestions to
+users to make inform ed decisions (Chignell et al., 2021, Mruthyunjaya and Jankowski, 2020, Doncieux et al., 2022,
+Sanfeliu Cortés et al., 2020, Kam bham pati, 2020). Looking into high-stake applications such as health, Cai et al.
+(2019) focused on empowering pathologists to search existing im ages, a com m on practice in medicine, to aid in the
+diagnosis of diseases. Ottoboni et al. (2022) defined a more interactive approach to investigating patients with brain
+injuries. Despite being applications of the sam e field, one focuses on im proving diagnostic perform ance while the
+other focuses on interactivity to im prove the quality of life for both patient and caregiver. Chiang et al. (2023) tested
+their work in a high-stake dom ain (fairness), but users were recruited from online platform s, not sim ulating the
+real-world scenario, which is a widespread concern. Their work com pares groups and individuals in hum an-AI
+collaborative recidivism risk assessment. They conclude that groups relying on AI models are more confident when
+overturning incorrect AI recom m endations, making fairer decisions, and giving AI more credit for correct decisions.
+Overall, the high-stake dom ains are highly under-explored in interactive AI endeavors.
+4/13/26, 2:55 AM From explainable to interactive AI: A literature review on current trends in human-AI interaction - ScienceDirect
+https://www.sciencedirect.com/science/article/pii/S1071581924000855?via%3Dihub 15/43
+Download: Download high-res image (307KB)
+Download: Download full-size image
+Fig. 6. A substantial num ber of studies do not specify the target application dom ain (lacking im plem entation also
+does not convey much about the application domain). Im plem entations are also scarce in high-stakes dom ains such
+as healthcare, with most im plemented solutions targeting education, leisure, and other low-stake dom ains.
+4.2.3. Modalities of data
+Data modalities im pact interaction types (e.g., prom pt vs. graphical) and user satisfaction with AI system s. For this
+purpose, we analyzed studies based on the inclusion of data types to evaluate their characteristics. Following data
+classifications from the literature, we categorized studies based on data modalities (e.g., text, im age, audio/video,
+and AR/VR/sensory) as shown in Fig. 7. Textual data is a com m on interaction mode in the majority of studies
+(around 33%) for task s such as in natural language processing systems. This is prevalent across AI categories
+including collaborative or interactive work s. Im age and audio/video (tim e-based sequential data) data are also
+com m only used in signal processing or vision systems with the main them e of recognition and classification. Som e
+studies employ a com bination of these data types or embed other types as well.
+Com bined with the applications, textual data is com monly used in conversational interfaces such as in chatbots e.g.,
+in educational/ training settings (Agostinelli et al., 2021, Andersen et al., 2022, Maiden et al., 2023). These
+interactions mainly facilitate student learning through exploration rather than directly providing solutions to the
+questions. Conversational approaches are also seen in robotic applications such as in voice-based interactive
+educational robots (Yang et al., 2020) designed to perform hum an-centered interactions (Mruthyunjaya and
+Jankowski, 2020, Pandey et al., 2018, Patel and Bhalodiya, 2019, Sanfeliu Cortés et al., 2020, Ruttkay et al., 2006).
+Som e of these explorations require gestures and AR/VR systems. For exam ple, such interactions support building
+systems for the musicians facilitating them in creating and writing their music through hum an-AI collaboration
+(d’Inverno and McCorm ack , 2015, Nicholls et al., 2018). Rising com plexity, Cabitza et al. (2023) investigated hum an-
+AI collaboration in m edical diagnosis, and their participants provided diagnoses to the system in a written form at.
+The positive effects of com bining various data modalities are highlighted in the literature. For instance, Kuang et al.
+(2023) com pared the im pact of textual and audio prom pts with AI assistants. Explanatory debugging by Kulesza et
+al. (2015) is another exam ple of exploring approaches with data to show users how the system makes the decision,
+and subsequently, users correct the system to im prove its learning process. We observed that interactive machine-
+learning studies, being more practical, provide more specifics on the type of data being handled. Fails and Olsen
+(2003) set the foundational work of interactive machine learning, highlighting its dire need for end-users. With
+collaborative AI expeditions, there are more opportunities to experim ent with different data modalities together.
+For instance, im m ersive experiences explored by Xie et al. (2019) and Urban Davis et al. (2021) tackle com plex
+form s of data modalities. However, there are still lim ited explorations of multi-m odal data types other than text
+and im age data for different applications.
+4/13/26, 2:55 AM From explainable to interactive AI: A literature review on current trends in human-AI interaction - ScienceDirect
+https://www.sciencedirect.com/science/article/pii/S1071581924000855?via%3Dihub 16/43
+Download: Download high-res image (284KB)
+Download: Download full-size image
+Fig. 7. Lacking im plementation, many studies also lack insight into the data being handled across categories except
+interactive machine learning. Text data is prevalent across categories, with many applications targeted at
+conversational systems.
+Summary. Interactive AI has a range of theoretical to practical im plem entations in various low-to-high-stake
+application areas. Most collaborative and hybrid AI applications are generic, focusing on broader perspectives of
+interaction and AI integration in society rather than im plem enting solutions to test. Practical solutions mainly focus
+either on interactive teaching of the underlying algorithm or im proving user perform ance. Wherever the
+interactivity is put into focus, studies aim to em power users in the decision-m aking process facilitating their task s.
+Likewise, diversity can also be observed in the application domains. However, recent research focused more on the
+low-risk areas (education, leisure, sports, etc.) than the higher-risk areas (healthcare, fairness, security, etc.). In
+addition, many interactive AI studies lack an explicit explanation of the types of data being handled/used. Most
+studies are under-explored from the multi-modal data perspective which is a fundam ental challenge in practical
+user contexts. Considering the lack of concrete im plementations, there lies a potential to grow interactive AI
+towards more practical experim entation in high-risk areas. Across dom ains, HCAI and IML offer more possibilities
+for concrete interactions. Within IML, several approaches include the user in the machine learning process and
+various methods (conversational, im mersive, and param eter-based) focus on enhancing AI perform ance in the user
+dom ain.
+Download: Download high-res image (261KB)
+Download: Download full-size image
+Fig. 8. User experience is central to Hum an-centered studies across categories. A large proportion of studies tackle
+user experience as their main or major quest.
+4.3. AI goals
+AI studies are targeted at diverse baseline and secondary goals. To contextualize AI system s’ goals to our work , we
+consider user inclusion as a way forward for being “human-centered”. Goals either involve users to im prove the user
+experience or allow active modifications to the system. On broader levels, goals range from explainability to
+interactivity. Goals can be identified from various types of AI functions such as providing predictions, statistics, or
+4/13/26, 2:55 AM From explainable to interactive AI: A literature review on current trends in human-AI interaction - ScienceDirect
+https://www.sciencedirect.com/science/article/pii/S1071581924000855?via%3Dihub 17/43
+guiding users. In practical studies, the goals are defined and measured quantitatively by specifying details about
+participants, recruitm ent methods, and other descriptive factors. Goal definition also depends upon the target
+audience and task com plexity. For instance, studies that em ploy sim ple task s that do not require significant dom ain
+knowledge often have more users com pared to studies with com plex and dom ain-specific task s, as it gets difficult
+to acquire many people with dom ain-specific skills and AI expertise. The recruitm ent methods also vary, as the
+nature of the task is less com plex, more studies use crowdsourcing or other online recruitm ent methods to test
+their applications. However, not all studies in our analysis include users directly for testing their solutions, which is
+a substantial barrier to making interactivity prevalent. The following sections will dig more into the goals of AI
+systems ranging from im proving user experience to user-led system m odifications.
+4.3.1. User experience
+Despite not all papers tackling user testing or experience in their research, user interaction is a central goal.
+However, som e studies focus prim arily on enhancing user experience with specific or generic AI system s, for
+instance, to evaluate the user behavior with the system or to provide better interaction against a defined set of
+usability guidelines, heuristics, and models. Fig. 8 shows the goals of the systems in terms of focusing on the user
+experience. Com prehensively, 39 (72%) studies (im plicitly) advocate for im proving user experience with AI system s
+with underlying goals. The majority of the studies treat user experience as an essential elem ent for system
+acceptability. As we highlighted earlier, users are the core of the human-AI loop that enhances interaction
+(Shneiderm an, 2020a). Fundam entally, this concept revolves around enhancing collaboration and striving for a
+m ore supportive and tool-like architecture. Despite the obvious benefits, im proving user experience com es
+secondary to creating a collaborative experience firsthand for both hum an and AI agents. For exam ple, Stefik (2023)
+discussed cognitive roots and requirem ents for collaborative AI, going through rigorous evaluation to build effective
+collaboration. This work highlights principles for generating smooth experiences between AI and hum ans by
+m inim izing mental gaps. Som e studies (Xu et al., 2023, Patel and Bhalodiya, 2019) provide guidelines on im proving
+user interaction, highlighting underlying goals such as im proving user experience. Guidelines often explicitly focus
+on im proving experience while the user interacts with the system (Am ershi et al., 2019).
+User experience has been itself in a broad spectrum of HCI studies and is widely studied across technologies.
+Im proving user experience makes AI system s more accessible to end users and aligns system s with hum an
+cognitive abilities. Im proving user experience with new technologies that encom pass AI is even more im portant.
+These technologies can include im plementations in different realities, experiences, and interaction methods. For
+instance, an im m ersive application (Xie et al., 2019) is a typical exam ple that falls under this um brella. Despite
+focusing on other task s, user interaction should also im prove the users’ im m ersive experiences. Likewise, with an
+increased infusion of AI into different technologies, exploring user experience is becom ing more relevant, for
+instance, to support AI design (e.g., even to understand user needs), or to guide users to achieve their task s with AI
+effectively. Guiding users and providing explanations is an effective guideline for user experience (Am ershi et al.,
+2019). Work from Teso and Kersting (2019) which prim arily focuses on explanatory system modification by users,
+shows im proving user experience can also help users build trust. The study also shows interactivity with
+explanations, allowing users to constantly provide feedback and explain the reasons behind making a decision.
+Understandably, user experience takes the central goal in such applications where AI is prom inently used in
+technologies in which users have lim ited experience. Therefore, im proving the understanding of such system s is a
+m ajor design guideline for user experience (Am ershi et al., 2019).
+4.3.2. Transparency and XAI
+Transparency is the ability of an AI system to be apparent and traceable in its functionality. Transparency
+underscores the system’s adoption and usage across many dom ains. However, many current im plem entations of AI
+systems are opaque to end-users. XAI efforts have increased the explainability of new im plem entations, however,
+m any still fail to replicate transparency in the end-user domain. XAI is central to supporting trust, acceptance, and
+satisfaction with the end users that directly im pact the system adoption (e.g., by helping users understand system
+m echanics) (Wang et al., 2019, Am ershi et al., 2014). Understanding mechanics facilitates the user’s m ental model
+4/13/26, 2:55 AM From explainable to interactive AI: A literature review on current trends in human-AI interaction - ScienceDirect
+https://www.sciencedirect.com/science/article/pii/S1071581924000855?via%3Dihub 18/43
+by alleviating algorithm ic com plexities. Oppositely, lack of transparency and control decreases trust and user
+satisfaction with the end-users (Cai et al., 2019, Botti and Iyengar, 2006). Fig. 9 shows the prevalence of opaque AI
+applications spread across all dom ains calling for a need for more transparent methods. Our analysis shows that
+around 11% of the studies seem to work with transparent AI, while the majority of the rem aining studies do not
+specify the transparency of systems. We saw considerable research into XAI, but in practice mainly system s
+contained black-box im plementations. Recently, various applications of more transparent and interpretable
+m ethods have been discussed (Agostinelli et al., 2021, Wang et al., 2019, Kulesza et al., 2015, Am ershi et al., 2014).
+However, the im plementation methods are still lagging in revealing the benefits of openness and increasing the
+transparency of AI systems.
+Som e studies (Koch and Oulasvirta, 2018, Agostinelli et al., 2021, Lipton, 2018) consider transparency as an inherent
+goal to achieve user trust and acceptance. Still, these are very limited explorations across the vast majority of
+opaque applications. As our background work shows, perturbing input to observe how the internal system work s is
+a com m on method in explaining AI behavior, which itself is not generalizable for different user groups (e.g., novices
+or dom ain experts) (Wexler et al., 2019). Som e applications specifically target transparency to showcase its benefits.
+For exam ple, explanatory tools provided by Wexler et al. (2019) and Cai et al. (2019) have a central goal of
+discovering the workings of algorithms without providing an explicit explanation. Teso and Kersting (2019)
+highlighted that greater interactivity is one key approach being explored to prom ote transparency and hum an
+oversight over AI systems. Patel and Bhalodiya (2019) sufficed to build explanation specifications but failed to
+provide an interaction method such as using a natural language to experim ent with the system .
+Download: Download high-res image (236KB)
+Download: Download full-size image
+Fig. 9. Despite the calls for transparency and explainability for AI models. Opaque AI is widespread across all
+categories, including interactive and collaborative AI. Only a sm all num ber of studies on interactive machine
+learning and collaborative AI provide explainability built into interactions.
+Regardless of the goal, transparency needs highly vary from one use case to another (e..g, varying stakeholders’
+contexts). For instance, expert doctors often make a medical diagnosis without explicit rules, utilizing knowledge
+from im plicitly gained experience. The im plicit experience would be beneficial for making inferences, yet there
+would not be a need for over-explaining minor observations during the decision-m aking process. Likewise, the
+sam e approach can be applied to AI to make approxim ate solutions (or transparency) for com plex problem s rather
+than perfect solutions for sim ple problem s. However, while applying the sam e principle, applications may have to
+decide on defining com plexities and sim ple observations. Using sim pler models would not require defining
+processes for transparency, however, those do not perform well and com plex models are harder to interpret.
+However, sim pler models have more subjective control due to hand-engineered features that may becom e difficult
+to interpret (Koch, 2017). Therefore, the goal of transparency can be subjected to the com plexity of the problem
+(Holzinger et al., 2016, Gigerenzer, 2008). Also, there could be varying levels of transparency and openness
+depending on the needs of the users/stakeholders. For instance, having explanations of system behavior (e.g., how
+the system work s and how the decision is made) necessitates that the stakeholder is made aware of system
+capabilities and lim itations, which, to an extent, could also im prove the user trust (Ribeiro et al., 2016). We see that
+interactive machine-learning approaches allow more user integration to im prove transparency and trust. For
+4/13/26, 2:55 AM From explainable to interactive AI: A literature review on current trends in human-AI interaction - ScienceDirect
+https://www.sciencedirect.com/science/article/pii/S1071581924000855?via%3Dihub 19/43
+instance, by allowing direct interaction with the model, providing feedback , or by changing param eters to observe
+its perform ance. Feedback allows users to interact with the AI system s more openly and resonates closely with user
+expectations.
+4.3.3. Interactivity
+With the increased penetration of AI into user domains, our focus expands beyond explainability. However, lim ited
+studies exploit the true interactivity that considers users beyond explanations and experience with AI system s. Fig.
+10 shows interactivity is considered to be part of most AI system s when it com es to allowing users to interact with
+the system. Many studies specifically focus on increasing the interactivity for task com pletion and autom ating
+interactions. However, the num ber of studies that allow interactivity to interact with underlying system s is very
+lim ited. The main principle that interactivity tries to alleviate is the active integration of hum ans and AI to form
+team s com plementing each other for joint-action task s (Shneiderm an, 2020b). These concepts are earlier explored
+through a perspective of hybrid intelligence or collaborative AI (Kam ar, 2016, Morteza et al., 2019, Peeters et al.,
+2021, Wellsandt et al., 2022, Dellerm ann et al., 2019) to com bine efforts of both hum ans and com puters for better
+collaboration. Collaborative foundations equip AI system s with access to hum an intelligence and explore their
+reasoning capabilities. In term s of practical work s, most studies (Fügener et al., 2021, Maiden et al., 2023, Cabitza et
+al., 2023, Agostinelli et al., 2021, Feng and McDonald, 2023) designed assistive tools to autom ate user task s. For
+instance, Chiang et al. (2023) used a conversational collaborative tool to make decisions in crim inal applications.
+They show that users who interact more with AI are likely to make good decisions, use their intelligence, and give
+credit to AI where needed. A much more interactive exam ple is created by Maiden et al. (2023) to provide solutions
+to user-generated prom pts. However, beyond interactivity, these studies show lim ited functionality for users except
+for assisting in doing som e task s.
+Expanding on the sam e horizon, interactive AI’s prim ary objective is to maintain user interactions with the system.
+The secondary goal make users part of the process, thereby, im proving and adapting AI system s. Such exam ples are
+seen in the interactive ML dom ain where users lead the AI system s and make corrections when necessary (Fails and
+Olsen, 2003, Ram os et al., 2020, Carney et al., 2020, Raees et al., 2023). The interactivity allows rapid feedback ,
+param eter-based adaptation, and correction of underlying models. For instance, a viable tool developed by Google,
+Teachable Machine (Carney et al., 2020, Teachable Machine, 2023), empowers users to take interactive control of AI
+system developm ent. Beyond mere interactions with AI systems, only a handful of studies (Huang and Rust, 2022,
+Mruthyunjaya and Jankowski, 2020, Holzinger et al., 2016) allowed interactive adaptations underscoring the true
+essence of hum an-AI collaboration. Practically, Holzinger et al. (2016) allowed a more direct interaction for users,
+for instance, in a case, to adapt the Ant Colony Algorithm (Colorni et al., 1991) to use a desirable path (e.g., deemed
+by the user) in an attempt to solve the Traveling Salesperson Problem (MacGregor and Orm erod, 1996).
+Alternatively, an indirect approach by Mruthyunjaya and Jankowski (2020) considers interactivity with users when
+the AI is uncertain about its decision. These approaches report the positive influence of including the user in the
+process and allowing them to make alterations. However, the prevalence and com plexity of the dom ains these
+studies handle are not very diverse. To be a more active part of the loop, a user needs to interact with the AI
+m echanics.
+Download: Download high-res image (258KB)
+Download: Download full-size image
+4/13/26, 2:55 AM From explainable to interactive AI: A literature review on current trends in human-AI interaction - ScienceDirect
+https://www.sciencedirect.com/science/article/pii/S1071581924000855?via%3Dihub 20/43
+Fig. 10. Interactivity is considered central for most of the studies. However, some studies are lim ited to
+sim ple/restricted interactions. Interactivity is prevalent for IML, collaborative, interactive, and hum an-centered AI.
+4.3.4. Algorithm modification
+A critical goal of the interaction is the integration of AI around humans as highlighted in research (Shneiderm an,
+2020a, Ram os et al., 2020). However, the literature evaluation shows that there is little research that is user-
+centered or allows access to the underlying models. Fig. 11 shows a distribution of studies concerning the level of
+active modification with the AI systems. In this case, most studies lack active user involvem ent down to the
+m odel/algorithm level, with only marginal (5%) studies allowing active modification to users. One of the several
+factors that inhibit active modification is the lack of (or the level of) practical im plem entations. Other factors
+include but are not lim ited to a lack of user expertise, stake in the task involved, im plem entation hurdles, or hum an
+bias (Cai et al., 2019, Patel and Bhalodiya, 2019, Ottoboni et al., 2022, Lee et al., 2022). For instance, Cai et al. (2019)
+highlight subjective interpretation could lead to bias, and making the underlying model adaptable by end users
+could lead to incorrect decisions.
+The maturity of the im plementation is also attributed to some form of feedback or (passive) modification to the
+system. For instance, most interactive ML work s (Feng and McDonald, 2023, Ram os et al., 2020, Teso and Kersting,
+2019, Raees et al., 2023) have som e form of feedback mechanism and potentially some active modification. Overall,
+the majority of IML work s allow modification through param eter feedback . In term s of actual active algorithm
+m odification, Nakao et al. (2022) present a prototype for end-users to fix potential fairness through algorithm
+adjustm ents. Their prototype allows to make feedback to im prove the algorithm and make suggestions by changing
+the attribute weights. Doncieux et al. (2022) also allow active modification through verbal and non-verbal
+interaction. In a different approach for IML, users could train the algorithm on a param eter level through Interactive
+Machine Teaching (Ram os et al., 2020), Explanatory IML (Teso and Kersting, 2019), or experim ent with fairness
+(Nakao et al., 2022, Chiang et al., 2023). Explanatory IML (Teso and Kersting, 2019) shows an increase in system
+learning perform ance to correct mistakes twice as efficiently com pared to users using a traditional learning system .
+For interactive VR experiences, Xie et al. (2019) and Urban Davis et al. (2021), report positive effects with the ability
+they provided to their user to alter their surroundings. There are only a few exam ples (Liu et al., 2019, Huang and
+Rust, 2022, Doncieux et al., 2022) beyond param eters-based feedback and alterations. This is the point where the
+users actively engage in the process through explicit, intentional, and inform ed alterations and decisions.
+Download: Download high-res image (237KB)
+Download: Download full-size image
+Fig. 11. Interactivity has becom e central to practical AI im plementations. However, it is mostly restrained to either
+interactions or feedback , while only a sm all number of studies allow users to participate actively beyond feedback .
+Summary. There are diverse goals when it comes to interaction with the AI system . We classified these goals as
+im proving user experience, transparency, interactivity, and allowing active algorithm modification. User experience
+im provement is a central idea in current research with the majority of studies focusing on user acceptance through
+enhancing the experience of interaction. Likewise, transparency of the system s also im proves user confidence,
+satisfaction, and trust. However, we see that with current im plem entations, most of the studies present black box
+systems while only a few were concerned with adapting the AI mechanics, mostly from the IML dom ain. Hence, the
+4/13/26, 2:55 AM From explainable to interactive AI: A literature review on current trends in human-AI interaction - ScienceDirect
+https://www.sciencedirect.com/science/article/pii/S1071581924000855?via%3Dihub 21/43
+interaction landscape calls for more user-inclusive, transparent, user-controlled AI assistance. Even a
+sim ple/restricted user interaction is enough for a feeling of agency, but more work on active modification should be
+explored. With the growth in interactive AI applications, the possibilities for diverse interaction for users are likely
+to grow substantially. Therefore, the balance between autonom y and user control is critical for futuristic hum an AI
+research.
+5. Discussion and directions
+The literature exploration shows the breadth and depth of hum an-AI research, particularly focusing on the
+constraints of current approaches that go beyond explainability. Our work makes critical contributions guiding
+researchers to understand the state-of-the-art, find relevant work in hum an-AI interaction, and pursue further
+research. We detailed the measures and dimensions em ployed in the literature to support findings em pirically. The
+m ain objectives of current research are depicted through enhancing user experience, accom m odating non-AI
+experts, and creating interactive, and approachable mechanisms to reduce barriers between the AI and its users.
+The current state-of-the-art is slowly progressing towards a more user-centered and interactive approach
+overcom ing the traditional challenges of autonom y. Further, we discuss the current landscape in practical hum an-
+AI studies and provide key considerations in the form of questions to encourage researchers to ponder during their
+research and/or im plementation.
+5.1. Purpose of interactive AI
+A fundam ental goal of interactivity focuses on building AI around users to facilitate their needs and im prove
+autom ation. This goal has a profound im pact on end-users/stakeholders in the developm ent and integration of
+systems in any dom ain. For end-users, augm entation with the system could be the top priority to collaborate with
+the AI effectively, while the business stakeholders may value autom ation to minim ize human interruption to
+com plete task s, causing a paradox (Raisch and Krakowski, 2021). The user-centered approach necessitates
+providing significant control of the process to the user, and the AI does the heavy lifting of autom ating the process
+(Shneiderm an, 2020b, Shneiderm an, 2020a). But why does the AI system allow the user to interact with it, why the
+interaction has becom e consequential with the growth of the AI industry in hum an spheres, and what purpose the
+interaction can serve as com pared to com plete isolated automation? In a nutshell, the question boils down to
+asking, who is the ultim ate decision-m aker as AI technology advances? Hum an-AI interactivity advocates for user
+empowerm ent or user-centered design allowing to actively participate and contest in decision-m aking. From the
+developm ent perspective, it allows systems to capture real-time feedback and make adaptations. This is merely a
+starting agenda that the hum an-AI systems should consider to im prove hum an-AI collaboration and augm entation,
+and how these affect the interactivity in AI systems.
+5.1.1. Collaboration
+One purpose of interactivity is to take the benefits of expertise possessed by hum ans in dom ain-specific or even
+general intelligence task s. Hum an-AI collaboration forms interdependent relationships where AI or users com plete
+the task they are good at, and at the same tim e, com plem ent the other. The notion of AI replacing hum an task s is
+rife for many users and contexts. However, the majority of im plementations aim at im proving the user task s rather
+than doing task s by themselves. The interaction is crucial to im prove the perform ance of the AI system , which can
+in return im prove task perform ance for the user. Experience through evaluated studies depicts that collaboration is
+an effective approach moving forward (Kam ar, 2016, Peeters et al., 2021). Secondly, the problems that are caused by
+the com plexities of AI may not be solved by applying more AI. For instance, it could lead to more algorithm ic bias in
+already isolated algorithm ic experim ents. Rather, the role of AI with users should be more cooperative and
+collaborative to achieve better perform ance.
+The objective for AI systems to interact with humans is to gain more knowledge, gather feedback on their
+perform ance, and possibly correct wrong decisions (Mruthyunjaya and Jankowski, 2020, Fügener et al., 2021,
+Carney et al., 2020). However, how AI and users cooperate and what form s of interactions are achievable is a
+substantial challenge. With an increased AI em barking on personal and professional lives, the true spirit of
+4/13/26, 2:55 AM From explainable to interactive AI: A literature review on current trends in human-AI interaction - ScienceDirect
+https://www.sciencedirect.com/science/article/pii/S1071581924000855?via%3Dihub 22/43
+providing control to users favors the AI itself to be more acceptable and trustworthy. Research into establishing
+collaboration and cooperation to form psychological trust is crucial. Com m unication and interaction are generally
+considered effective for form ing connections between parties. Hence, the interactive elem ent is vital in gaining
+m ore acceptability, trust, and AI adoption in various domains (Feng and McDonald, 2023, Ram os et al., 2020, Cai et
+al., 2019). Therefore, rather than pursuing expert-level hum an perform ance, collaboration efforts should focus on
+how a system can support and enhance human activities (e.g., creativity) (McCorm ack et al., 2020). By doing so,
+both AI and hum ans can augm ent each other by im proving the capabilities of each other (Doncieux et al., 2022,
+Riedl, 1901, Heer, 2019). But, the focus should rely more on hum an augmentation rather than system dom inance.
+Having defined that goal, open questions revolve around identifying the correct context, the level, and the benefits
+of interactivity as being excessively interactive also inhibits acceptance (Honeycutt et al., 2020).
+5.1.2. Augm entation
+As we stated earlier, the focus of the development may lie in either augm enting the users or the com ponents of the
+AI systems, for instance, to im prove the system (through users) or facilitate the users (through AI). Facilitating users
+to achieve their task s i.e., augm enting the users to im prove task perform ance, is one of the main AI goals (Marshall
+et al., 2022, Cai et al., 2019, Huang and Rust, 2022, Strauch, 2017). The ideal objective of interactivity, at least with
+current advances, should be on alleviating human difficulties in achieving task s through AI, thereby, making it more
+like any other com puter tool (Shneiderm an, 2020b). In its essence, AI is not like any other tools we had before,
+therefore, studies should focus on a practical human-AI loop. Balancing the AI and hum an needs is essential to
+remove unwanted hum an feedback and perceptions (Honeycutt et al., 2020), for instance, through form al
+specifications to avoid hum an input errors to the best extent. Augmentative goals can also be identified from the
+theoretical solutions to put more effort into im plem entation to identify user intent. Users want more control,
+requiring more fine-grained interactive specification tools, cooperating in their preference to be the initiator of
+critical actions and avoid interruptions as they form ulate their intent (Heer, 2019).
+To reduce hum an errors, attempts can be made to minim ize their unwanted interference in the AI loop (Xu et al.,
+2023). For instance, Mruthyunjaya and Jankowski (2020) use a strongly system-centered approach, only allowing
+hum ans to intervene when according to the AI, it does not have confidence in its decision. Still, even narrowly, the
+augm entation relies on the hum an operator, and deciding that balance is more crucial than ever before (Huang and
+Rust, 2022). It is also essential for an AI system to augm ent itself through users. Without the feedback , it is
+challenging to im prove the efficacy of com plex AI systems in the user dom ain. For instance, if the AI system does
+not augm ent hum an task s, how would it be able to learn from it? Even if the training has taken place, do we
+consider that hum an knowledge has com e to stand still or is it a continuous phenom enon? This leads to
+fundam ental questions that are beyond the context of this study about the evolution of hum an intelligence to
+create new knowledge.
+5.2. Interactive AI in practice
+While the AI hegemony persists, human-centered approaches also need to adapt to map diverse and new endeavors
+of interactions. Research has focused on user involvement abstractly for general acceptability and adaptability with
+hum ans in utopian or futuristic scenarios. The current landscape, still minim ally, is directed towards hum an-
+centered AI by advocating for more open and transparent approaches. However, with widespread societal
+im plications, interaction is the ultim ate solution and explanations are merely a starting point. Even where the user
+aspects are considered, most work relies on the evaluation of the system curated by AI experts. The actual users are
+m ostly lim ited to providing feedback to the developed system with little degree of control. Mostly, the feedback
+does not affect the AI system but rather is stored som ewhere for the inform ation of AI experts for im proving the
+system in the next iteration. Interaction design should incorporate feedback to allow user-centered system
+im provement.
+5.2.1. Hum an-AI guidelines
+4/13/26, 2:55 AM From explainable to interactive AI: A literature review on current trends in human-AI interaction - ScienceDirect
+https://www.sciencedirect.com/science/article/pii/S1071581924000855?via%3Dihub 23/43
+Recent approaches advocate for building AI from a user perspective. For instance, various studies and tech giants
+have outlined guidelines for building AI system s that value user needs (Am ershi et al., 2019, Wohlin, 2014, Google,
+2023). Valuing AI needs necessitates identifying user needs first, yet most studies em phasize harnessing data rather
+than user expertise (Sandkuhl, 2019). In practice, interactive AI has shown a potential to alleviate acceptance
+barriers and augm ent users/AI systems (Teso and Kersting, 2019, Agostinelli et al., 2021). Therefore, it is essential to
+understand who the user is and whether it is beneficial for both the user and the AI to form an interaction. Not all
+users would require the interaction to be of im portance, and not all the users would be useful to be part of the
+interactivity due to the com plexity they bring (Chignell et al., 2021, Kam ar, 2016). An im portant question for
+designers is to conduct user evaluation for forming effective interactions with AI by defining/following guidelines.
+Analysis of users’ knowledge about AI is also critical for effective interaction. Our analysis corroborates that dom ain
+experts are more beneficial to be included in the loop as com pared to AI experts and novices for system
+im provement (Miller et al., 2017). However, our inclination towards this claim could be due to the prevalence of
+studies targeted to fit the needs of specific task s for dom ain experts. Hence, there is a constant need to explore the
+role of the users with specific/generic AI applications. Interactive ML applications have progressed more in
+contextual settings, allowing users to make direct interactions with system s. These im plem entations are merely
+existential tools that support user task s with ML integration underpinning broader objectives of AI. This is how we
+see the current AI research progressing, and perhaps, in practice, using AI may becom e any other autom ation tool in
+the future. Still, the broad questions rem ain unanswered about making AI (even as a tool) more acceptable and
+controllable by the users.
+5.2.2. Technical challenges
+Another im portant question is to examine the technologies and tools available to allow interaction in real
+im plementations. Whether the current im plementation methods capable of handling interactions at scale the
+com plexity of the models have gone? Our analysis showed a wide range of im plem entation endeavors, as som e are
+theoretical solutions and do not cater to the technicalities required to make the interaction possible. We observe
+that there is a trade-off between the stake of the task and the interactivity level (i.e., the high-stake task s have low
+interactions and vice versa). There are technical challenges currently that inhibit the direct adoption of AI system s
+to user contexts (Wellsandt et al., 2022). Research in interactive AI requires multi-disciplinary concepts and
+technicalities to be stitched together to form a cohesive user experience. Such interactions are hard to achieve and
+pose challenges to achieving more human-centered im plementations. Most applications are found in assistive task s
+such as training/assisting, and with the widespread em ergence of language models, a large section of work boiled
+down to interactive AI assistants. The general AI im plementation follows com plex training and optimizing cycles
+over a large am ount of data. It is inquisitive to investigate how to cater to the interactive integration of users into
+deployed AI systems and how technologies can support quick model adaptations with obvious challenges.
+5.3. AI and user agency
+Interactivity is essential for users to exercise agency with the AI system s in an otherwise stale influence. AI studies
+have been predom inantly focused on autonom ous control of system s for im proved efficiency and decision-m aking.
+Hum an input is considered to im prove AI systems through experience enhancem ent, task autom ation, feedback ,
+and prom pt correction, overall im proving user engagem ent. However, the prevalence of such agencies is minim al,
+as most traditional AI research focuses on building large and com plex system s in isolation and having autonom ous
+control. Additionally, the com plexity also creates barriers for user agency as com plex models are difficult to interact
+with. As com pared to applications of the recent past, trends show higher interaction, having extended agency for
+users to interact with the AI system, its output, and the means to reach the goals. With increasing possibilities of
+practical im plementations and the benefits of building AI through interactive ways, for instance, IML studies are
+slightly influencing the user agency for algorithm modification. User agency, contextually, means that the user is
+actively allowed to modify the mechanics of the AI system , which is often lacking. Hum an agency is desired in wide
+contexts, especially in high-stake dom ains such as health, legal, privacy, etc. However, as the dom ain gets com plex,
+studies rely more on autom ation than hum an agency, which is not ideal for futuristic hum an-AI interaction
+research. Enhancing agency is pivotal for the critical evaluation of AI system s by experts in the field. We see this as
+4/13/26, 2:55 AM From explainable to interactive AI: A literature review on current trends in human-AI interaction - ScienceDirect
+https://www.sciencedirect.com/science/article/pii/S1071581924000855?via%3Dihub 24/43
+a way forward for the enhancement of the interaction research where more interactive system s are built, allowing
+higher user agency. However, there are still many factors to consider for optim izing the balance between autonom y
+and user control.
+Research does demonstrate the benefits of active user alterations to algorithm s (Mark s, 2007, Puntoni et al., 2021,
+Dietvorst et al., 2018). As an exam ple, Auernham m er (2020) discusses the hum anistic design research for future AI
+in a theoretical manner. Even if it is being perceived in true essence, som e solutions are envisioned in more than
+theoretical proposals. Offering users the possibility to correct an algorithm ’s output, even if only slightly, could be
+enough to increase the likelihood of using the possibly im perfect algorithm . We could consider sim ply updating a
+param eter or correcting an output enough for the average end user. However, it is essential to investigate whether
+active modification of the algorithm is necessary. Also, does providing feedback suffice the purpose in most cases,
+or is it im perative for users to have control over the interactive experience? In the practical im plem entations, we
+see current practices at least allow users to interact and provide feedback even after the system is deployed. Again,
+a recent trend corroborates user inclusion in AI development and evolution, yet access to the underlying models is
+still a far-fetched goal.
+5.4. Interfacing AI
+Considering the sim ilar directions of solutions and im plementations, studies explored interactivity through various
+form s of interfaces such as textual (conversational), graphical (m anipulation, creation), sensory (robotic), and
+AR/VR interactions. The application interfaces in AI can be diverse ranging from sim ple text prom pts to automated
+AR/VR experiences requiring more practical contexts. Combining multiple types of interfaces to enhance user
+interactions and provide better experiences is also a choice. Active interaction with AI system s is still an under-
+explored area of research except for a few tools in the interactive ML dom ain. Research on user experience shows
+that AI im plementations are significantly different than the normal web or mobile applications from the past (Feng
+and McDonald, 2023). Even if the theoretical solutions are materialized, there is a large gap that does not cover how
+these systems will be used in practice for (actual) end users. Interfaces are generally designed to match the goals
+that users want to achieve. With new experiences such as AR/VR interfaces, which we categorize as a broad range of
+interactions captured through one or multiple sensors, user research becom es more im perative than ever. For
+exam ple, using sensors to capture body movem ents, robot instructions, etc. Xie et al., 2019, Mruthyunjaya and
+Jankowski, 2020, Doncieux et al., 2022 and Patel and Bhalodiya (2019) have different form s of interaction than the
+usual screen interface.
+Generally, interfaces are categorized into four dimensions, e.g., instructing (teaching), conversing, exploring
+(evaluating), and manipulating (insights). Conversing has been an established method of interaction with
+intelligent systems built upon a perception of comm unicating with others through conversations (Sponheim ,
+2023). Conversational interfaces give the perception of interactivity through various form s as discussed in our
+analysis, for instance, text assistants, interfacing with robots, and other sensory inputs. Conversing is a dom inant
+form of interaction throughout com puter and AI research. It is also prevalent in the current boom of Generative AI
+systems such as Large Language Models (e.g., ChatGPT, 2024). For conversational AI assistants, the work of Kuang et
+al. (2023) shows an abstract direction to be goal/task oriented from a user perception lens. Yang et al. (2020) show
+an exam ple that practically exhibits interaction with a large-language model. Conversational interfaces are
+powerful tools and can also be used to im personate experts. For instance, marketing com panies often em ploy
+chatbots to persuade people to think they are interacting with an expert (Luo et al., 2019). With more technical
+im plementations, we see the benefits of interactions through conversations with AI system s. However, richer
+interactions require a shift in conversations from text-based assistants to allow other form s of data.
+Instructing methods are another form of interfacing where users or AI system s take the role of instructor (Carney et
+al., 2020, Ram os et al., 2020). Therefore, more usable interfaces like Teachable Machines (Carney et al., 2020) are
+highly appreciated and utilized by the users. Exploring and manipulating interfaces are com paratively less explored
+as these are richer form s of interaction and require more im plementation effort. Interfaces allowing interaction
+through exploring and manipulating are more common in the interactive machine learning dom ain, allowing richer
+interactions with the users (Kulesza et al., 2015). These interfaces can enable users to explore AI systems about their
+4/13/26, 2:55 AM From explainable to interactive AI: A literature review on current trends in human-AI interaction - ScienceDirect
+https://www.sciencedirect.com/science/article/pii/S1071581924000855?via%3Dihub 25/43
+predictions or manipulate param eters for feedback or alterations. With interactive manipulation of the interface
+objects, users can adapt the param eters of models visually and interact with the underlying models with ease
+(Raees et al., 2023, Fails and Olsen, 2003). For exam ple, to make predictions for the given data and annotate images,
+subsequently providing details about these actions. In addition, a human-AI interface also helps users understand
+explanations to build causal inferences with the system (Holzinger and Müller, 2021). For instance, interactivity (or
+feedback), often captured through interfaces, is essential to fathom whether the user can understand AI output.
+This also serves as an indicator for continuing the interaction, thereby, building system trust and acceptance.
+Understandably, the interaction through some form of interface heavily relies on the level of im plem entation of the
+solution. Without practical im plementations, it would not be feasible to talk about the interfaces and their
+capabilities. However, this does not undermine the significance of theoretical contributions as they stand as
+foundations for experim entation.
+5.5. Addressing HCAI challenges: current trends and gaps
+The current research in AI strives to address the HCAI challenges by advocating more hum an involvem ent in AI
+developm ent. The current research em phasizes the significance of transparency and explainability for broader user
+acceptance of AI systems, for instance, through advancing methods of m aking models interpretable or focusing on
+traceable systems. Som e studies transcend beyond mere explanations as a medium of user trust and highlight the
+benefits of direct and rapid feedback to AI system s, adapting the AI mechanism s, and potentially correcting the AI
+systems. Users add value to the hum an-AI loop but also bring many uncertainties. The current research also focuses
+on im proving user interactions with AI systems through various methods to elim inate user errors. The idealized
+goal is envisioned through effective collaboration where the user is the ultim ate driver stepping out of the shadow
+of autonom ous AI and being the front and center of the hum an-AI loop. Newer developm ents must revolve around
+hum ans to be more adaptable and acceptable in personal and professional spheres, com plem enting hum an skills
+and expertise.
+To be more hum an-inclusive, research must mature enough to allow com prehensive hum an interaction with AI
+systems. This demands user-centric design to investigate how AI system s are designed with hum an factors in mind
+from the start. For instance, AI system feedback and adaptations have proved useful for general acceptability and
+trust. Som e studies have focused on the personalizing and custom ization of AI interactions. For exam ple, several
+recent IML studies have shown to alleviate user perception by sim plifying the AI system s through user-centered
+approaches (Kuang et al., 2023, Ram os et al., 2020, Raees et al., 2023). Xu et al. (2023) call for radical changes in the
+research agenda for HCAI to make user-centered AI design approaches prevalent and endorsed more often than
+before. HCI research objectives should be targeted in the direction of Hum an-Centered AI to ensure AI system s
+enhance hum an capabilities. The diversity and com plexity of AI systems warrant the designers of AI system s to
+m eet users’ needs (Feng and McDonald, 2023). AI systems have traditionally focused on specialized audiences (user
+groups), but with widespread penetration in hum an life, the psychologies of interaction design need to consider the
+socio-technical issues of users who are not experts with the AI system s. This can include designing interface
+m ethods and the creation of natural language-based AI systems that are easy for non-experts.
+Inspired by the HCI research, designing interaction is essential for im proving user experience with AI system s. Our
+analysis shows that studies have focused on interactivity from various perspectives, such as user experience, task
+facilitation, or user augm entation. Notably, research often does not fit neatly into the defined dim ensions and
+requires approxim ate mapping to the closest landscapes. Interactivity pendulum s between users’ understanding of
+the AI to control it, e.g., to contest decisions, provide feedback , or modify it. The most com m on form of interactivity
+allows users to com plete their task s while at the sam e time im proving the AI system . We have seen
+counterexam ples where over-interactivity threatens the user’s trust in AI system s. User studies are central to design
+interactivity to augm ent the user or the AI system . However, algorithmic transparency of the AI is another issue in
+interactions. The developm ent of AI system s first necessitates addressing issues around transparency and
+explanations. Overall, modification of underlying AI models is restrained to educational or experim ental
+applications with low-stakes task s. Additionally, designers need to em power users with the agency to control AI
+systems to align with their expectations. The research aspires to move beyond explainability to explore more
+4/13/26, 2:55 AM From explainable to interactive AI: A literature review on current trends in human-AI interaction - ScienceDirect
+https://www.sciencedirect.com/science/article/pii/S1071581924000855?via%3Dihub 26/43
+interactive form s of interaction with AI system s for general acceptance. For instance, to design system s that allow
+user engagement, collaborative decision-making, agency, and adaptations to user needs. The need is to im prove
+im plementation at a larger level for natural language understanding and integrate explainable AI through
+interaction. While not all systems need an explanation, purely deciding to make a system opaque as it is the current
+state of AI seems to be an odd choice. To make progress, radical changes are needed to move towards open system s
+that are more attuned to user needs and values. User em powerment and im proving the hum an-AI relationship are
+expected to be a central theme in future explorations.
+5.6. Lim itations and future directions
+Our analysis and evaluation are subjected to som e lim itations. First, the true essence of interactivity lies in “the
+involvement of users”. However, considering the theoretical solutions in our definition of interactivity includes
+studies that do not perform actual tests with user involvement. Hence, the results of this work should be
+interpreted with more caution when com pared or reported with user-centered studies with participants. Second,
+the scale could be a lim iting factor as the field of AI is so diverse and changing rapidly. Hence, extracting only
+studies related to hum an-AI interaction in the plethora of inform ation extravaganza is difficult despite em ploying
+com prehensive search and evaluation strategies. It rem ains plausible that our search strategy might have missed
+som e relevant studies, resulting in insights that may be overlooked or affect this review. We acknowledge that
+restrictive search queries found articles that only use the equivalent language. To reduce this effect, we perform ed
+extensive snowballing to identify the relevant studies through forward and backward searches. The search strategy
+could have been enhanced with more keywords. On the contrary, most papers showed an overlap in citations,
+which could indicate a proper saturation of interactive AI literature. Lastly, this research is also constrained to
+temporal scope (e.g., up to 2023), and the literature produced after that might affect our synthesis.
+Our objective lies in hum an-AI studies where users are allowed with intentional, explicit, and inform ed interactions
+with the AI system. Although this is an idealized case, current research merely proposes what is aspired as a
+hum an-centered world i.e., hum ans at the center of the AI loop. Technical advances in the interactive machine
+learning field operationalize this concept where users can make intentional, inform ed, and explicit interactions
+with the system. We argue that allowing balanced control on the adaptation of AI system s to users is essential and
+could benefit the AI systems in the long run. There is a high need to explore user agency to im prove interactions
+with the underlying mechanism s of AI. More research efforts can prove the im pact of balancing autonom y and user
+control (agency) in practice. Collaborative and hybrid approaches are targeted to balance out the best of both
+worlds by com bining intelligence from hum ans and AI, thereby, reporting user-centered results. Hybrid intelligence
+seems to have a prom ising outlook on the possibilities of hum an-centered AI and shared goals surrounding user
+interactivity.
+Transparency has been a core principle and many studies have been advocating for much-needed traceable and
+explainable systems. However, we still see that practical im plem entations are often opaque. Also, the
+interpretability needs vary depending upon the role of the users with the system . Limitations in practical
+applications also pose significant challenges for transparency/XAI in identifying suitable AI output evaluation
+m ethods. Without defined benchm ark s for XAI, user evaluation methods are prone to many knowledge gaps
+depending upon the varying explainability needs of different users. Despite the argum ents that not all AI system s
+require explanations, questions about the ethical accountability of AI still stand valid. For instance, establishing
+fram ework s to measure user challenges in anticipating the consequence of interactive AI modifications or tracing
+back the events leading to the decisions. Research in high-stake domains such as healthcare, justice, and security
+are prone to face the aforementioned risk s if explanations and transparent design are not built at their core. We see
+m ore efforts being made for explainability in practical settings, and the field can contribute significantly to the
+overall adoption of AI. Future work should continue to strive to loop AI around hum ans rather than the opposite.
+With the advent of Generative AI, the com plexity of models has exploded, making them more com plex than ever,
+thereby requiring more effort for interpretations behind generated content. Future work could consider the
+opportunity to include interactivity in Generative AI and explore the possibilities. With the growing popularity and
+4/13/26, 2:55 AM From explainable to interactive AI: A literature review on current trends in human-AI interaction - ScienceDirect
+https://www.sciencedirect.com/science/article/pii/S1071581924000855?via%3Dihub 27/43
+new creative ways of using AI methods, new possibilities for interactivity seem to arise. Therefore, future work can
+also explore the effectiveness of appropriate interaction types for AI system s in different user contexts.
+6. Conclusion
+AI systems are currently being applied across domains, resulting in increasingly com plex interactions between
+hum ans and AI. Fundam ental concerns arise among research, industrial, and societal stakeholders as a result of
+these interactions, related to explainability, trust, acceptability, and adoption of AI, am ong others. Despite these
+concerns, most current literature on human-AI interaction, including surveys, focuses on the topic of explainability,
+with the area of Explainable AI largely overshadowing other forms of interaction. In this study, we system atically
+review the hum an-AI interaction literature, shifting our focus to studies that extend beyond Explainable AI into the
+realm of Interactive AI, where user interaction with the AI system is defined as being explicit, intentional, and
+inform ed. Our analysis identifies key patterns, gaps, and opportunities, across three main dim ensions, com prising
+AI users, im plementations, and goals, each containing multiple sub-dimensions. Our prim ary research contribution
+lies in pinpointing the need for prioritizing the user’s role in the AI loop beyond explanations, advocating for active
+user interaction through feedback and/or co-creation (for exam ple, enabling the users to actively adapt and co-
+design the AI mechanics).
+Overall, our analysis reveals that recent work s in human-AI interaction beyond explanations partially consider
+hum an influence as part of the loop. User involvem ent is not, at the mom ent, considered an im pactful form of
+interaction, and most research focuses on im proving user experience in the interaction with AI system s rather than
+facilitating more active form s of user interaction and control. Indeed, addressing the challenges of inexperienced AI
+users and creating more approachable AI is highly visible in current research to make system s less intim idating for
+non-experts. Much of contemporary research also focuses on highlighting the need for increased interaction from a
+theoretical perspective, but practical evidence shows that user-centered approaches are still under-explored. Our
+results also highlight a nascent tendency, evident in a handful of studies, to create AI system s that adapt to user
+adjustm ents and feedback . These studies demonstrate that AI can be used as a tool rather than an autonom ous
+entity. Yet, due to a lack of practical solutions, this type of research also situates in aspiring for more user
+interaction, rather than proposing concrete solutions. Some research tendencies are also noted in the area of
+interactive machine-learning applications with more specialized (expert) users in highly contextual settings.
+Finally, we find that a large section of the relevant work boils down to interactive AI assistants focusing on teaching
+or sim plifying task s for hum ans.
+The issue of insufficient user control and agency remains largely untouched, even in the most interactive studies.
+Som e studies allow interactive feedback from users to AI system s and vice versa to make users more aware of the
+internal AI mechanism s. However, only a few studies go one step forward by allowing users to modify the algorithm
+design param eters to practice com plete agency over AI decision-m aking. Overall, our findings highlight that user
+agency over AI systems beyond explainability is still very limited, and this is a gap that we expect more studies to
+focus on in the years to com e.
+CRediT authorship contribution statem ent
+Muhammad Raees: Writing – review & editing, Writing – original draft, Visualization, Methodology, Investigation,
+Form al analysis, Data curation. Inge Meijerink: Investigation, Form al analysis, Data curation. Ioanna
+Lykourentzou: Writing – review & editing, Validation, Supervision, Project adm inistration, Conceptualization.
+Vassilis-Javed Khan: Writing – review & editing, Validation, Supervision, Project adm inistration, Funding
+acquisition, Form al analysis. Konstantinos Papangelis: Writing – review & editing, Validation, Supervision,
+Resources, Project adm inistration.
+Declaration of com peting interest
+4/13/26, 2:55 AM From explainable to interactive AI: A literature review on current trends in human-AI interaction - ScienceDirect
+https://www.sciencedirect.com/science/article/pii/S1071581924000855?via%3Dihub 28/43
+
+
+
+
+
+
+
+
+The authors declare that they have no known com peting financial interests or personal relationships that could
+have appeared to influence the work reported in this paper.
+Acknowledgm ents
+We would like to extend our gratitude to our colleagues at Sappi, Markie Janse van Rensburg, and Marjorie Boles for
+their continued support in the context of the Sappi-RIT Digital Innovation Lab at Golisano College of Com puting and
+Inform ation Sciences, RIT . Any explanations, findings, or conclusions expressed in this work are those of the
+authors and do not necessarily reflect the views of Sappi.
+Recommended articles
+Data availability
+Data will be made available on request.
+References
+Abdul, A., Verm eulen, J., Wang, D., Lim, B.Y., Kankanhalli, M., 2018. Trends and trajectories for
+explainable, accountable and intelligible system s: An hci research agenda. In: Proceedings of the 2018 CHI
+Conference on Hum an Factors in Com puting Systems. pp. 1–18.
+Agostinelli, F., Mavalankar, M., Khandelwal, V., Tang, H., Wu, D., Berry, B., Srivastava, B., Sheth,
+A., Irvin, M., 2021. Designing children’s new learning partner: collaborative artificial intelligence for learning
+to solve the Rubik’s cube. In: Interaction Design and Children. pp. 610–614.
+Agrawal A., Gans J., Goldfarb A.
+Power and Prediction: The Disruptive Econom ics of Artificial Intelligence
+Harvard Business Press (2022)
+Alfrink , K., Turel, T., Keller, A., Doorn, N., Kortuem , G., 2020. Contestable City Algorithm s. In:
+International Conference on Machine Learning Work shop.
+Allen, J.F., 1994. Mixed initiative planning: Position paper. In: ARPA/Rom e Labs Planning Initiative
+Work shop. Vol. 2.
+Amershi S., Cakmak M., Knox W.B., Kulesza T.
+Power to the people: The role of hum ans in interactive machine learning
+
+Am ershi, S., Weld, D., Vorvoreanu, M., Fourney, A., Nushi, B., Collisson, P., Suh, J., Iqbal, S.,
+Bennett, P.N., Inkpen, K., et al., 2019. Guidelines for human-AI interaction. In: Proceedings of the 2019 Chi
+Conference on Hum an Factors in Com puting Systems. pp. 1–13.
+Andersen R., Gjølstad E., Mørch A.
+Integrating hum an-centered artificial intelligence in program m ing practices to reduce teachers’
+workload
+Google Scholar
+Google Scholar
+Google Scholar
+Google Scholar
+Google Scholar
+Crossref View in Scopus Google Scholar
+Google Scholar
+4/13/26, 2:55 AM From explainable to interactive AI: A literature review on current trends in human-AI interaction - ScienceDirect
+https://www.sciencedirect.com/science/article/pii/S1071581924000855?via%3Dihub 29/43
+
+
+
+
+
+
+
+
+
+CEUR Workshop Proceedings, Vol. 3136, Technical University of Aachen (2022), pp. 30-35
+Annoni A., Benczur P., Bertoldi P., Delipetrev B., De Prato G., Feijoo C., Macias E.F., Gutierrez E.G., Portela
+M.I., Junklewitz H.
+Artificial intelligence: A european perspective
+(2018)
+Arrieta A.B., Díaz-Rodríguez N., Del Ser J., Bennetot A., Tabik S., Barbado A., García S., Gil-López S., Molina
+D., Benjamins R., et al.
+Explainable Artificial Intelligence (XAI): Concepts, taxonom ies, opportunities and challenges
+toward responsible AI
+
+Auernhammer J.
+Hum an-centered AI: The role of hum an-centered design research in the developm ent of AI
+(2020)
+Bartels E.M.
+How to perform a system atic search
+
+Belic M., Bobic V., Badza M., Solaja N., Djuric-Jovicic M., Kostic V.S.
+Artificial intelligence for assisting diagnostics and assessm ent of Parkinson’s disease—A review
+
+Botti S., Iyengar S.S.
+The dark side of choice: When choice im pairs social welfare
+
+Buchanan B.G.
+A (very) brief history of artificial intelligence
+
+Cabitza F., Campagner A., Ronzio L., Cameli M., Mandoli G.E., Pastore M.C., Sconﬁenza L.M., Folgado D.,
+Barandas M., Gamboa H.
+Ram s, hounds and white boxes: Investigating hum an–AI collaboration protocols in medical
+diagnosis
+
+Cai, C.J., Reif, E., Hegde, N., Hipp, J., Kim, B., Sm ilkov, D., Wattenberg, M., Viegas, F., Corrado, G.S.,
+Stum pe, M.C., et al., 2019. Hum an-centered tools for coping with im perfect algorithm s during medical
+decision-m aking. In: Proceedings of the 2019 Chi Conference on Hum an Factors in Com puting System s. pp.
+1–14.
+View in Scopus Google Scholar
+Google Scholar
+Google Scholar
+Google Scholar
+View PDF View article View in Scopus Google Scholar
+View PDF View article View in Scopus Google Scholar
+Crossref View in Scopus Google Scholar
+View in Scopus Google Scholar
+View PDF View article View in Scopus Google Scholar
+Google Scholar
+4/13/26, 2:55 AM From explainable to interactive AI: A literature review on current trends in human-AI interaction - ScienceDirect
+https://www.sciencedirect.com/science/article/pii/S1071581924000855?via%3Dihub 30/43
+
+
+
+
+
+
+
+
+
+
+Carney, M., Webster, B., Alvarado, I., Phillips, K., Howell, N., Griffith, J., Jongejan, J., Pitaru, A., Chen,
+A., 2020. Teachable machine: Approachable Web-based tool for exploring machine learning classification. In:
+Extended Abstracts of the 2020 CHI Conference on Hum an Factors in Com puting System s. pp. 1–8.
+ChatGPT
+(2024)
+URL https://openai.com /chatgpt
+Chen, F., Hong, M.K., Denoue, L., Glazko, K., Sumn er, E.S., Chen, Y.-Y., Klenk , M., 2023. CodeML: A
+Machine Learning-Assisted User Interface for Code Identification and Labeling. In: Extended Abstracts of the
+2023 CHI Conference on Hum an Factors in Com puting System s. pp. 1–7.
+Chiang, C.-W., Lu, Z., Li, Z., Yin, M., 2023. Are Two Heads Better Than One in AI-Assisted Decision
+Making? Com paring the Behavior and Performance of Groups and Individuals in Hum an-AI Collaborative
+Recidivism Risk Assessm ent. In: Proceedings of the 2023 CHI Conference on Hum an Factors in Com puting
+Systems. pp. 1–18.
+Chignell M.H., Chung M.-H., Yang Y., Cento G., Raman A.
+Hum an factors in interactive machine learning: a cybersecurity case study
+Proceedings of the Human Factors and Ergonomics Society Annual Meeting, Vol. 65, SAGE Publications Sage CA: Los
+
+Collier K.
+Actors vs. AI: Strike brings focus to em erging use of advanced tech
+(2023)
+URL https://www.nbcnews.com /tech/tech-news/hollywood-actor-sag-aftra-ai-artificial-intelligence-strike-
+
+Colorni A., Dorigo M., Maniezzo V., et al.
+Distributed optim ization by ant colonies
+Proceedings of the First European Conference on Artiﬁcial Life, Vol. 142, Paris, France (1991), pp. 134-142
+Copeland B.J.
+The modern history of com puting
+(2000)
+
+(2024)
+
+Dellermann D., Ebel P., Söllner M., Leimeister J.M.
+Hybrid intelligence
+
+Google Scholar
+Google Scholar
+Google Scholar
+Google Scholar
+Crossref View in Scopus Google Scholar
+Google Scholar
+Google Scholar
+Google Scholar
+Google Scholar
+Crossref View in Scopus Google Scholar
+4/13/26, 2:55 AM From explainable to interactive AI: A literature review on current trends in human-AI interaction - ScienceDirect
+https://www.sciencedirect.com/science/article/pii/S1071581924000855?via%3Dihub 31/43
+
+
+
+
+
+
+
+
+
+
+Design presentations
+(2023)
+URL https://www.ac4d.com /design-presentations
+Dietvorst B.J., Simmons J.P., Massey C.
+Overcom ing algorithm aversion: People will use im perfect algorithm s if they can (even slightly)
+m odify them
+
+d’Inverno M., McCormack J.
+Heroic versus collaborative AI for the arts
+(2015)
+Doncieux S., Chatila R., Straube S., Kirchner F.
+Hum an-centered AI and robotics
+
+Došilović F.K., Brčić M., Hlupić N.
+Explainable artificial intelligence: A survey
+2018 41st International Convention on Information and Communication Technology, Electronics and Microelectronics,
+
+Dotov D., Froese T.
+Dynam ic interactive artificial intelligence: Sketches for a future AI based on hum an-m achine
+interaction
+Artiﬁcial Life Conference Proceedings 32, MIT Press One Rogers Street, Cambridge, MA 02142-1209, USA journals-info …
+
+Dwivedi R., Dave D., Naik H., Singhal S., Omer R., Patel P., Qian B., Wen Z., Shah T., Morgan G., et al.
+Explainable AI (XAI): Core ideas, techniques, and solutions
+
+Dzindolet M.T., Peterson S.A., Pomranky R.A., Pierce L.G., Beck H.P.
+The role of trust in autom ation reliance
+
+Epstein S.L.
+Wanted: collaborative intelligence
+
+Fails, J.A., Olsen, D.R., 2003. Interactive machine learning. In: Proceedings of the 8th
+International Conference on Intelligent User Interfaces. pp. 39–45.
+Google Scholar
+Crossref View in Scopus Google Scholar
+Google Scholar
+Google Scholar
+Crossref Google Scholar
+View in Scopus Google Scholar
+Crossref Google Scholar
+View PDF View article View in Scopus Google Scholar
+View PDF View article View in Scopus Google Scholar
+Google Scholar
+4/13/26, 2:55 AM From explainable to interactive AI: A literature review on current trends in human-AI interaction - ScienceDirect
+https://www.sciencedirect.com/science/article/pii/S1071581924000855?via%3Dihub 32/43
+
+
+
+
+
+
+
+
+
+
+Feng, K.K., McDonald, D.W., 2023. Addressing UX Practitioners’ Challenges in Designing ML
+Applications: an Interactive Machine Learning Approach. In: Proceedings of the 28th International
+Conference on Intelligent User Interfaces. pp. 337–352.
+Fradkov A.L.
+Early history of machine learning
+
+Fügener A., Grahl J., Gupta A., Ketter W.
+Will hum ans-in-the-loop becom e borgs? Merits and pitfalls of working with AI
+Manage. Inf. Syst. Q. (MISQ), 45 (2021)
+Gigerenzer G.
+Gut Feelings: Short Cuts to Better Decision Making
+Penguin Uk (2008)
+Google G.
+People + AI guidebook
+(2023)
+URL https://pair.withgoogle.com /guidebook/
+Guidotti R., Monreale A., Ruggieri S., Turini F., Giannotti F., Pedreschi D.
+A survey of methods for explaining black box models
+
+Heer J.
+Agency plus autom ation: Designing artificial intelligence into interactive system s
+
+Holzinger A., Kargl M., Kipperer B., Regitnig P., Plass M., Müller H.
+Personas for artificial intelligence (AI) an open source toolbox
+
+Holzinger A., Müller H.
+Toward hum an–AI interfaces to support explainability and causability in medical AI
+
+Holzinger A., Plass M., Holzinger K., Crişan G.C., Pintea C.-M., Palade V.
+Towards interactive Machine Learning (iML): applying ant colony algorithm s to solve the
+traveling salesman problem with the hum an-in-the-loop approach
+Availability, Reliability, and Security in Information Systems: IFIP WG 8.4, 8.9, TC 5 International Cross-Domain
+Conference, CD-ARES 2016, and Workshop on Privacy Aware Machine Learning for Health Data Science, PAML 2016,
+Salzburg, Austria, August 31-September 2, 2016, Proceedings, Springer (2016), pp. 81-95
+Google Scholar
+View PDF View article View in Scopus Google Scholar
+Google Scholar
+Google Scholar
+Google Scholar
+Google Scholar
+Crossref View in Scopus Google Scholar
+Crossref View in Scopus Google Scholar
+Crossref View in Scopus Google Scholar
+Crossref View in Scopus Google Scholar
+4/13/26, 2:55 AM From explainable to interactive AI: A literature review on current trends in human-AI interaction - ScienceDirect
+https://www.sciencedirect.com/science/article/pii/S1071581924000855?via%3Dihub 33/43
+
+
+
+
+
+
+
+
+
+
+
+Honeycutt, D., Nourani, M., Ragan, E., 2020. Soliciting human-in-the-loop user feedback for
+interactive machine learning reduces user trust and im pressions of model accuracy. In: Proceedings of the
+AAAI Conference on Hum an Com putation and Crowdsourcing. Vol. 8, pp. 63–72.
+Huang M.-H., Rust R.T.
+A fram ework for collaborative artificial intelligence in marketing
+
+IBM M.-H.
+IBM design for AI
+(2023)
+URL https://www.ibm .com /design/ai/
+Inkpen K., Chappidi S., Mallari K., Nushi B., Ramesh D., Michelucci P., Mandava V., Vepřek L.H., Quinn G.
+Advancing hum an-AI com plem entarity: The im pact of user expertise and algorithm ic tuning on
+joint decision making
+
+Kaluarachchi T., Reis A., Nanayakkara S.
+A review of recent deep learning approaches in hum an-centered machine learning
+
+Kamar E.
+Directions in hybrid intelligence: Com plem enting AI system s with hum an intelligence
+
+Kambhampati S.
+Challenges of hum an-aware ai system s: Aaai presidential address
+
+Keele S., et al.
+Guidelines for perform ing system atic literature reviews in software engineering
+(2007)
+Kim , S.S., Watkins, E.A., Russakovsky, O., Fong, R., Monroy-Hernández, A., 2023. “Help Me Help the
+AI”: Understanding How Explainability Can Support Human-AI Interaction. In: Proceedings of the 2023 CHI
+Conference on Hum an Factors in Com puting Systems. pp. 1–17.
+Koch, J., 2017. Design im plications for Designing with a Collaborative AI. In: 2017 AAAI Spring
+Sym posium Series.
+Koch J., Oulasvirta A.
+Group cognition and collaborative ai
+Human and Machine Learning: Visible, Explainable, Trustworthy and Transparent, Springer (2018), pp. 293-312
+Google Scholar
+View PDF View article View in Scopus Google Scholar
+Google Scholar
+View at publisher Crossref Google Scholar
+Crossref View in Scopus Google Scholar
+View in Scopus Google Scholar
+Crossref View in Scopus Google Scholar
+Google Scholar
+Google Scholar
+Google Scholar
+4/13/26, 2:55 AM From explainable to interactive AI: A literature review on current trends in human-AI interaction - ScienceDirect
+https://www.sciencedirect.com/science/article/pii/S1071581924000855?via%3Dihub 34/43
+
+
+
+
+
+
+
+
+
+
+
+Koh P.W., Liang P.
+Understanding black-box predictions via influence functions
+
+Koo T.K., Li M.Y.
+A guideline of selecting and reporting intraclass correlation coefficients for reliability research
+
+Kuang, E., Jahangirzadeh Soure, E., Fan, M., Zhao, J., Shinohara, K., 2023. Collaboration with
+Conversational AI Assistants for UX Evaluation: Questions and How to Ask them (Voice vs. Text). In:
+Proceedings of the 2023 CHI Conference on Human Factors in Com puting System s. pp. 1–15.
+Kulesza, T., Burnett, M., Wong, W.-K., Stum pf, S., 2015. Principles of explanatory debugging to
+personalize interactive machine learning. In: Proceedings of the 20th International Conference on Intelligent
+User Interfaces. pp. 126–137.
+Lai V., Zhang Y., Chen C., Liao Q.V., Tan C.
+Selective explanations: Leveraging hum an input to align explainable ai
+
+Lee, M., Liang, P., Yang, Q., 2022. Coauthor: Designing a human-ai collaborative writing dataset for
+exploring language model capabilities. In: Proceedings of the 2022 CHI Conference on Hum an Factors in
+Com puting Systems. pp. 1–19.
+Li, Z., Shi, L., Cristea, A.I., Zhou, Y., 2021. A survey of collaborative reinforcem ent learning: interactive
+m ethods and design patterns. In: Designing Interactive System s Conference 2021. pp. 1579–1590.
+Liao Q.V., Varshney K.R.
+Hum an-centered explainable ai (xai): From algorithm s to user experiences
+(2021)
+
+Liao, Q.V., Zhang, Y., Luss, R., Doshi-Velez, F., Dhurandhar, A., 2022. Connecting algorithm ic research
+and usage contexts: a perspective of contextualized evaluation for explainable AI. In: Proceedings of the AAAI
+Conference on Hum an Com putation and Crowdsourcing. Vol. 10, pp. 147–159.
+Lipton Z.C.
+The mythos of model interpretability: In machine learning, the concept of interpretability is both
+im portant and slippery
+
+Liu R., Chen B., Chen M., Wu Y., Qiu Z., He X.
+Mappa mundi: An interactive artistic mind map generator with artificial im agination
+Crossref Google Scholar
+Google Scholar
+View PDF View article View in Scopus Google Scholar
+Google Scholar
+Google Scholar
+Crossref Google Scholar
+Google Scholar
+Google Scholar
+Google Scholar
+Google Scholar
+Crossref Google Scholar
+4/13/26, 2:55 AM From explainable to interactive AI: A literature review on current trends in human-AI interaction - ScienceDirect
+https://www.sciencedirect.com/science/article/pii/S1071581924000855?via%3Dihub 35/43
+
+
+
+
+
+
+
+
+
+(2019)
+
+Luo X., Tong S., Fang Z., Qu Z.
+Frontiers: Machines vs. hum ans: The im pact of artificial intelligence chatbot disclosure on
+custom er purchases
+
+MacGregor J.N., Ormerod T.
+Hum an perform ance on the traveling salesm an problem
+
+Maiden N., Lockerbie J., Zachos K., Wolf A., Brown A.
+Designing new digital tools to augm ent hum an creative thinking at work: An application in elite
+sports coaching
+
+Marks S.
+Finding Betty Crocker: The Secret Life of Am erica’s First Lady of Food
+U of Minnesota Press (2007)
+Marshall K.K., Grudin J., Reiterer H., Byrne R.
+Hum an–com puter integration
+(2022)
+McCarthy J., Minsky M.L., Rochester N., Shannon C.E.
+A proposal for the dartm outh sum m er research project on artificial intelligence, august 31, 1955
+
+McCormack J., Hutchings P., Giﬀord T., Yee-King M., Llano M.T., D’inverno M.
+Design considerations for real-tim e collaboration with creative artificial intelligence
+
+Meade M.O., Richardson W.S.
+Selecting and appraising studies for a system atic review
+
+Miller T., Howe P., Sonenberg L.
+Explainable AI: Beware of inm ates running the asylum or: How I learnt to stop worrying and love
+the social and behavioural sciences
+(2017)
+
+Google Scholar
+View in Scopus Google Scholar
+View in Scopus Google Scholar
+View in Scopus Google Scholar
+Google Scholar
+Google Scholar
+View in Scopus Google Scholar
+Crossref View in Scopus Google Scholar
+Crossref View in Scopus Google Scholar
+Google Scholar
+4/13/26, 2:55 AM From explainable to interactive AI: A literature review on current trends in human-AI interaction - ScienceDirect
+https://www.sciencedirect.com/science/article/pii/S1071581924000855?via%3Dihub 36/43
+
+
+
+
+
+
+
+
+
+
+
+Mishra, S., Rzeszotarski, J.M., 2021. Designing interactive transfer learning tools for ML
+non-experts. In: Proceedings of the 2021 CHI Conference on Human Factors in Com puting System s. pp. 1–15.
+Mohseni S., Zarei N., Ragan E.D.
+A multidisciplinary survey and fram ework for design and evaluation of explainable AI system s
+
+Montavon G., Samek W., Müller K.-R.
+Methods for interpreting and understanding deep neural network s
+
+Morteza M., Bayat M.M., Farhad Toosi A.
+Collective hybrid intelligence: towards a conceptual fram ework
+Collective Hybrid Intelligence: Towards a Conceptual Framework (2019)
+Mruthyunjaya V., Jankowski C.
+Hum an-Augm ented robotic intelligence (HARI) for hum an-robot interaction
+Proceedings of the Future Technologies Conference (FTC) 2019: Volume 2, Springer (2020), pp. 204-223
+Mulrow C.D.
+System atic reviews: rationale for system atic reviews
+
+Nakao Y., Stumpf S., Ahmed S., Naseer A., Strappelli L.
+Toward involving end-users in interactive hum an-in-the-loop AI fairness
+
+Newlands G.
+Lifting the curtain: Strategic visibility of hum an labour in AI-as-a-Service
+
+Nicholls, S., Cunningham , S., Picking, R., 2018. Collaborative artificial intelligence in music
+production. In: Proceedings of the Audio Mostly 2018 on Sound in Immersion and Em otion. pp. 1–4.
+Nolan B.
+AI art generators face separate copyright lawsuits from Getty Im ages and a group of artists
+(2023)
+URL https://www.businessinsider.com /ai-art-artists-getty-im ages-lawsuits-stable-diffusion-2023-1
+Ottoboni G., La Porta F., Piperno R., Chattat R., Bosco A., Fattori P., Tessari A.
+A Multifunctional Adaptive and Interactive AI system to support people living with stroke,
+acquired brain or spinal cord injuries: A study protocol
+
+Google Scholar
+Crossref Google Scholar
+View PDF View article View in Scopus Google Scholar
+Google Scholar
+Crossref View in Scopus Google Scholar
+Crossref Google Scholar
+Crossref Google Scholar
+Google Scholar
+Google Scholar
+Google Scholar
+Crossref View in Scopus Google Scholar
+4/13/26, 2:55 AM From explainable to interactive AI: A literature review on current trends in human-AI interaction - ScienceDirect
+https://www.sciencedirect.com/science/article/pii/S1071581924000855?via%3Dihub 37/43
+
+
+
+
+
+
+
+
+
+
+
+Page M.J., McKenzie J.E., Bossuyt P.M., Boutron I., Hoﬀmann T.C., Mulrow C.D., Shamseer L., Tetzlaﬀ J.M., Akl
+E.A., Brennan S.E., Chou R., Glanville J., Grimshaw J.M., Hróbjartsson A., Lalu M.M., Li T., Loder E.W., Mayo-Wilson E.,
+McDonald S., McGuinness L.A., Stewart L.A., Thomas J., Tricco A.C., Welch V.A., Whiting P., Moher D.
+The PRISMA 2020 statem ent: An updated guideline for reporting system atic reviews
+
+
+Palmatier R.W., Houston M.B., Hulland J.
+Review articles: Purpose, process, and structure
+(2018)
+Pandey A.K., Gelin R., Robot A.
+Pepper: The first machine of its kind
+
+Patel D., Bhalodiya P.
+3D holographic and interactive artificial intelligence system
+2019 International Conference on Smart Systems and Inventive Technology, ICSSIT, IEEE (2019), pp. 657-662
+Peeters M.M., van Diggelen J., Van Den Bosch K., Bronkhorst A., Neerincx M.A., Schraagen J.M.,
+Raaijmakers S.
+Hybrid collective intelligence in a hum an–AI society
+
+Plass M., Kargl M., Nitsche P., Jungwirth E., Holzinger A., Müller H.
+Understanding and explaining diagnostic paths: toward augm ented decision making
+
+Poola I.
+How artificial intelligence in im pacting real life everyday
+
+Puntoni S., Reczek R.W., Giesler M., Botti S.
+Consum ers and artificial intelligence: An experiential perspective
+
+Raaijmakers S.
+Artificial intelligence for law enforcem ent: challenges and opportunities
+
+Raees, M., Khan, V.-J., Papangelis, K., 2023. Four Challenges for IML Designers: Lessons of an
+Interactive Custom er Segm entation Prototype in a Global Manufacturing Com pany. In: Extended Abstracts of
+the 2023 CHI Conference on Hum an Factors in Com puting Systems. pp. 1–6.
+Raisch S., Krakowski S.
+View PDF View article View in Scopus Google Scholar
+Google Scholar
+Crossref View in Scopus Google Scholar
+Crossref View in Scopus Google Scholar
+Crossref View in Scopus Google Scholar
+Crossref View in Scopus Google Scholar
+Google Scholar
+Crossref View in Scopus Google Scholar
+View at publisher Crossref View in Scopus Google Scholar
+Google Scholar
+4/13/26, 2:55 AM From explainable to interactive AI: A literature review on current trends in human-AI interaction - ScienceDirect
+https://www.sciencedirect.com/science/article/pii/S1071581924000855?via%3Dihub 38/43
+
+
+
+
+
+
+
+
+
+
+Artificial intelligence and managem ent: The autom ation–augm entation paradox
+
+Ramos G., Meek C., Simard P., Suh J., Ghorashi S.
+Interactive machine teaching: a hum an-centered approach to building machine-learned models
+
+Renz A., Vladova G.
+Reinvigorating the discourse on hum an-centered artificial intelligence in educational
+technologies
+Technol. Innov. Manag. Rev., 11 (5) (2021)
+Ribeiro, M.T., Singh, S., Guestrin, C., 2016. “Why should i trust you?” Explaining the predictions of
+any classifier. In: Proceedings of the 22nd ACM SIGKDD International Conference on Knowledge Discovery
+and Data Mining. pp. 1135–1144.
+Riedl M.O.
+Hum an-centered artificial intelligence and machine learning
+
+Roll I., Wylie R.
+Evolution and revolution in artificial intelligence in education
+
+Ruttkay, Z., Reidsm a, D., Nijholt, A., 2006. Human com puting, virtual hum ans and artificial
+im perfection. In: Proceedings of the 8th International Conference on Multim odal Interfaces. pp. 179–184.
+Sandkuhl K.
+Putting AI into context-m ethod support for the introduction of artificial intelligence into
+organizations
+2019 IEEE 21st Conference on Business Informatics, Vol. 1, CBI, IEEE (2019), pp. 157-164
+Sanfeliu Cortés A., Repiso Polo E., Garrell Zulueta A.
+Collaborative-AI: Social robots accom panying and approaching people
+Proceedings of the First International Workshop on New Foundations for Human-Centered AI, NeHuAI, CEUR-WS. org
+
+Scholar A.
+Google scholar
+(2024)
+URL https://scholar.google.com /
+Scopus A.
+View at publisher Crossref View in Scopus Google Scholar
+View at publisher Crossref View in Scopus Google Scholar
+Google Scholar
+Google Scholar
+Google Scholar
+Crossref View in Scopus Google Scholar
+Google Scholar
+Crossref View in Scopus Google Scholar
+Google Scholar
+Google Scholar
+4/13/26, 2:55 AM From explainable to interactive AI: A literature review on current trends in human-AI interaction - ScienceDirect
+https://www.sciencedirect.com/science/article/pii/S1071581924000855?via%3Dihub 39/43
+Shneiderman, 2020a
+Shneiderman, 2020b
+
+
+
+
+
+
+
+
+Scopus preview
+(2024)
+URL https://www.scopus.com /
+Shneiderman B.
+Hum an-centered artificial intelligence: Reliable, safe & trustworthy
+
+Shneiderman B.
+Hum an-centered artificial intelligence: Three fresh ideas
+
+Sponheim C.
+The ELIZA effect: Why we Love AI
+(2023)
+URL https://www.nngroup.com /articles/eliza-effect-ai/
+Stable diffusion
+(2024)
+URL https://stability.ai/stablediffusion
+Steﬁk M.
+Roots and requirem ents for collaborative AI
+(2023)
+
+Strauch B.
+Ironies of autom ation: Still unresolved after all these years
+
+Suresh, H., Gom ez, S.R., Nam , K.K., Satyanarayan, A., 2021. Beyond expertise and roles: A
+fram ework to characterize the stakeholders of interpretable machine learning and their needs. In:
+Proceedings of the 2021 CHI Conference on Hum an Factors in Com puting System s. pp. 1–16.
+Teachable machine
+(2023)
+URL https://teachablemachine.withgoogle.com /
+Templier M., Paré G.
+A fram ework for guiding and evaluating literature reviews
+
+Teo K.X.
+Google Scholar
+Crossref View in Scopus Google Scholar
+Crossref View in Scopus Google Scholar
+Google Scholar
+Google Scholar
+Google Scholar
+Google Scholar
+Google Scholar
+Google Scholar
+Google Scholar
+4/13/26, 2:55 AM From explainable to interactive AI: A literature review on current trends in human-AI interaction - ScienceDirect
+https://www.sciencedirect.com/science/article/pii/S1071581924000855?via%3Dihub 40/43
+
+
+
+
+
+
+
+
+
+
+A top AI expert says most outsourced coders in India will be out of a job in 2 years thank s to the
+technology
+(2023)
+URL https://www.businessinsider.com /ai-replace-m ost-outsourced-coders-india-stability-ceo-predicts-
+
+Teso, S., Kersting, K., 2019. Explanatory interactive machine learning. In: Proceedings of the
+2019 AAAI/ACM Conference on AI, Ethics, and Society. pp. 239–245.
+Tjoa E., Guan C.
+A survey on explainable artificial intelligence (xai): Toward medical xai
+
+What-if tool
+(2023)
+URL https://pair-code.github.io/what-if-tool/
+Urban Davis J., Anderson F., Stroetzel M., Grossman T., Fitzmaurice G.
+Designing co-creative ai for virtual environm ents
+
+van der Aalst W.M.
+Hybrid Intelligence: to autom ate or not to autom ate, that is the question
+
+Vereschak O., Bailly G., Caramiaux B.
+How to evaluate trust in AI-assisted decision making? A survey of em pirical methodologies
+
+Wang, D., Yang, Q., Abdul, A., Lim , B.Y., 2019. Designing theory-driven user-centric explainable AI.
+In: Proceedings of the 2019 CHI Conference on Hum an Factors in Com puting System s. pp. 1–15.
+Weld D.S., Bansal G.
+The challenge of crafting intelligible intelligence
+
+Wellsandt S., Klein K., Hribernik K., Lewandowski M., Bousdekis A., Mentzas G., Thoben K.-D.
+Hybrid-augm ented intelligence in predictive maintenance with digital intelligent assistants
+
+Wexler J., Pushkarna M., Bolukbasi T., Wattenberg M., Viégas F., Wilson J.
+The what-if tool: Interactive probing of machine learning models
+
+Google Scholar
+Google Scholar
+Google Scholar
+Google Scholar
+Crossref Google Scholar
+Crossref View in Scopus Google Scholar
+Crossref Google Scholar
+Google Scholar
+Crossref View in Scopus Google Scholar
+View PDF View article View in Scopus Google Scholar
+Google Scholar
+4/13/26, 2:55 AM From explainable to interactive AI: A literature review on current trends in human-AI interaction - ScienceDirect
+https://www.sciencedirect.com/science/article/pii/S1071581924000855?via%3Dihub 41/43
+
+
+
+
+
+
+
+
+Wohlin, C., 2014. Guidelines for snowballing in system atic literature studies and a replication in
+software engineering. In: Proceedings of the 18th International Conference on Evaluation and Assessm ent in
+Software Engineering. pp. 1–10.
+Xie, X., Liu, H., Zhang, Z., Qiu, Y., Gao, F., Qi, S., Zhu, Y., Zhu, S.-C., 2019. Vrgym : A virtual testbed for
+physical and interactive ai. In: Proceedings of the ACM Turing Celebration Conference-China. pp. 1–6.
+Xu W.
+Toward hum an-centered AI: a perspective from hum an-com puter interaction
+
+Xu W., Dainoﬀ M.J., Ge L., Gao Z.
+Transitioning to hum an interaction with AI system s: New challenges and opportunities for HCI
+professionals to enable hum an-centered AI
+
+Xu F., Uszkoreit H., Du Y., Fan W., Zhao D., Zhu J.
+Explainable AI: A brief survey on history, research areas, approaches and challenges
+Natural Language Processing and Chinese Computing: 8th CCF International Conference, NLPCC 2019, Dunhuang,
+
+Yampolskiy R.V.
+Predicting future AI failures from historic exam ples
+
+Yang D., Oh E.-S., Wang Y.
+Hybrid physical education teaching and curriculum design based on a voice interactive artificial
+intelligence educational robot
+
+Zhong, H., Chang, J., Yang, Z., Wu, T., Mahawaga Arachchige, P.C., Pathm abandu, C., Xue, M., 2023.
+Copyright Protection and Accountability of Generative AI: Attack , Waterm arking and Attribution. In:
+Com panion Proceedings of the ACM Web Conference 2023. pp. 94–98.
+Cited by (91)
+AI Agents vs. Agentic AI: A Conceptual taxonom y, applications and challenges
+2026, Information Fusion
+Show abstract
+Model-agnostic explainable artificial intelligence methods in finance: a system atic review, recent
+developm ents, lim itations, challenges and future directions
+2025, Artiﬁcial Intelligence Review
+Google Scholar
+Google Scholar
+Crossref View in Scopus Google Scholar
+Crossref View in Scopus Google Scholar
+Crossref View in Scopus Google Scholar
+Crossref View in Scopus Google Scholar
+Crossref Google Scholar
+Google Scholar
+4/13/26, 2:55 AM From explainable to interactive AI: A literature review on current trends in human-AI interaction - ScienceDirect
+https://www.sciencedirect.com/science/article/pii/S1071581924000855?via%3Dihub 42/43
+Debiasing AI: Rethinking the Intersection of Innovation and Sustainability
+2025, Debiasing AI Rethinking the Intersection of Innovation and Sustainability
+Artificial intelligence agents and agentic system s in hospitality and tourism : challenges, opportunities
+and research agenda
+2025, International Journal of Contemporary Hospitality Management
+A Survey on Com putational Methods in Drug Discovery for Neurodegenerative Diseases
+2024, Biomolecules
+How do judges use large language models? Evidence from Shenzhen
+2024, Journal of Legal Analysis
+View all citing articles on Scopus
+Equal Contribution.
+View Abstract
+© 2024 Elsevier Ltd. All rights are reserved, including those for text and data mining, AI training, and similar technologies.
+All content on this site: Copyright © 2026 Elsevier B.V., its licensors, and contributors. All rights are reserved, including those for text and data mining, AI training, and similar technologies. For all
+open access content, the relevant licensing terms apply.
+4/13/26, 2:55 AM From explainable to interactive AI: A literature review on current trends in human-AI interaction - ScienceDirect
+https://www.sciencedirect.com/science/article/pii/S1071581924000855?via%3Dihub 43/43

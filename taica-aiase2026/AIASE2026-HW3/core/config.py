@@ -200,6 +200,41 @@ class ObsSettings(_Base):
 
 
 # ─────────────────────────────────────────────
+# Ingestion
+# ─────────────────────────────────────────────
+
+class IngestionSettings(_Base):
+    model_config = SettingsConfigDict(
+        env_prefix="INGEST_",
+        env_file=".env",
+        env_file_encoding="utf-8",
+        env_ignore_empty=True,
+        extra="ignore",
+    )
+
+    # Which source adapters are active (comma-separated)
+    sources: list[str] = Field(default=["arxiv", "pdf", "markdown", "web"])
+
+    # Chunking
+    chunk_strategy: str = "recursive"   # "recursive" | "fixed"
+    chunk_size:     int = 800
+    chunk_overlap:  int = 100
+
+    # PDF parsing mode
+    pdf_hi_res: bool = False             # True = unstructured (slow, better for scans)
+
+    # Web fetch timeout
+    web_timeout: int = 15
+
+    @field_validator("sources", mode="before")
+    @classmethod
+    def parse_sources(cls, v: str | list[str]) -> list[str]:
+        if isinstance(v, str):
+            return [s.strip() for s in v.split(",") if s.strip()]
+        return v
+
+
+# ─────────────────────────────────────────────
 # Root Settings — composes all sub-groups
 # ─────────────────────────────────────────────
 
@@ -222,10 +257,11 @@ class Settings(_Base):
         extra="ignore",
     )
 
-    brain:   BrainSettings   = Field(default_factory=BrainSettings)
-    hands:   HandsSettings   = Field(default_factory=HandsSettings)
-    session: SessionSettings = Field(default_factory=SessionSettings)
-    obs:     ObsSettings     = Field(default_factory=ObsSettings)
+    brain:     BrainSettings     = Field(default_factory=BrainSettings)
+    hands:     HandsSettings     = Field(default_factory=HandsSettings)
+    session:   SessionSettings   = Field(default_factory=SessionSettings)
+    obs:       ObsSettings       = Field(default_factory=ObsSettings)
+    ingestion: IngestionSettings = Field(default_factory=IngestionSettings)
 
     @model_validator(mode="after")
     def cross_validate(self) -> Settings:
@@ -261,7 +297,6 @@ class Settings(_Base):
             raise ValueError(f"Configuration errors:\n  • {bullet}")
 
         return self
-
 
 # ─────────────────────────────────────────────
 # Singleton accessor

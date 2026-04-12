@@ -145,3 +145,41 @@ def _instantiate_hand(name: str, hs) -> HandProtocol:
         f"Unknown hand: {name!r}. "
         f"Add it to _instantiate_hand() and HANDS_ORDER in .env."
     )
+    
+def build_sources(s: Settings | None = None) -> list:
+    s  = s or get_settings()
+    ig = s.ingestion
+    sources = []
+
+    for name in ig.sources:
+        if name == "arxiv":
+            from ingestion.adapters.arxiv_source import ArxivSource
+            sources.append(ArxivSource())
+        elif name == "pdf":
+            from ingestion.adapters.pdf_source import PDFSource
+            sources.append(PDFSource(use_hi_res=ig.pdf_hi_res))
+        elif name == "markdown":
+            from ingestion.adapters.markdown_source import MarkdownSource
+            sources.append(MarkdownSource())
+        elif name == "web":
+            from ingestion.adapters.web_source import WebSource
+            sources.append(WebSource(timeout=ig.web_timeout))
+        else:
+            raise ValueError(f"Unknown source: {name!r}. Add it to build_sources().")
+
+    return sources
+
+def build_pipeline(s: Settings | None = None):
+    from ingestion.adapters.pipeline import IngestionPipeline
+    s       = s or get_settings()
+    ig      = s.ingestion
+    hands   = build_hands(s)
+    # Pipeline uses the first non-reranker hand for indexing
+    index_hand = next(h for h in hands if h.name != "cross_encoder_reranker")
+    return IngestionPipeline(
+        sources        = build_sources(s),
+        hand           = index_hand,
+        chunk_strategy = ig.chunk_strategy,
+        chunk_size     = ig.chunk_size,
+        chunk_overlap  = ig.chunk_overlap,
+    )

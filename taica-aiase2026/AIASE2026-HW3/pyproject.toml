@@ -1,0 +1,44 @@
+[project]
+name = "aiase2026-hw3"
+version = "0.1.0"
+description = "Personal Knowledge RAG System"
+requires-python = ">=3.10"
+
+dependencies = [
+    # Settings & validation
+    "pydantic>=2.7,<3",
+    "pydantic-settings>=2.3,<3",
+
+    # LLM gateway
+    "litellm>=1.40,<2",
+
+    # Vector DB (default: ChromaDB, no server needed)
+    "chromadb>=0.5,<1",
+
+    # Embeddings + cross-encoder reranker
+    "sentence-transformers>=3.0,<4",
+
+    # Sparse retrieval
+    "rank-bm25>=0.2.2,<1",
+]
+
+[project.optional-dependencies]
+# Observability — all opt-in, not required for HW3
+obs = [
+    "langsmith>=0.1,<1",
+    "ragas>=0.2,<1",
+    "arize-phoenix>=4.0,<6",
+]
+
+[tool.uv]
+# Prefer binary wheels; avoids long compile times on macOS arm64
+link-mode = "copy"
+
+# onnxruntime >=1.21 dropped macOS 13 (Ventura) arm64 wheels.
+# This override caps it on that platform; Linux (Docker/CI) is unaffected.
+override-dependencies = [
+    "onnxruntime<1.21; sys_platform == 'darwin' and platform_machine == 'arm64'",
+]
+
+[tool.uv.sources]
+# No custom indexes — all packages from PyPI

@@ -17,8 +17,14 @@ skill_builder.py → skill.md (Agent-ready knowledge file)
 ## Setup
 
 ```bash
-cp .env.example .env   # fill in BRAIN_API_KEY and BRAIN_API_BASE
-pip install -r requirements.txt
+cp .env.example .env          # fill in BRAIN_API_KEY and BRAIN_API_BASE
+uv sync                       # creates .venv + installs from uv.lock
+uv sync --extra obs           # also install observability extras (langsmith, ragas, etc.)
+```
+
+`requirements.txt` mirrors `pyproject.toml` constraints and is kept for grading/CI. After changing `pyproject.toml` dependencies, regenerate it:
+```bash
+uv export --format requirements-txt --no-hashes > requirements.txt
 ```
 
 For pgvector (optional, not needed for HW3 default):

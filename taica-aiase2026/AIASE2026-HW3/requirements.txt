@@ -1,0 +1,18 @@
+# Generated from pyproject.toml — do not edit by hand.
+# To regenerate: uv export --format requirements-txt --no-hashes > requirements.txt
+
+# Settings & validation
+pydantic>=2.7,<3
+pydantic-settings>=2.3,<3
+
+# LLM gateway
+litellm>=1.40,<2
+
+# Vector DB
+chromadb>=0.5,<1
+
+# Embeddings + cross-encoder reranker
+sentence-transformers>=3.0,<4
+
+# Sparse retrieval
+rank-bm25>=0.2.2,<1

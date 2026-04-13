@@ -1,0 +1,96 @@
+<div id="rq" style="padding:4px 0"></div>
+<script type="module">
+import mermaid from 'https://esm.sh/mermaid@11/dist/mermaid.esm.min.mjs';
+const dark = matchMedia('(prefers-color-scheme: dark)').matches;
+await document.fonts.ready;
+mermaid.initialize({
+  startOnLoad: false,
+  theme: 'base',
+  fontFamily: '"Anthropic Sans", sans-serif',
+  themeVariables: {
+    darkMode: dark,
+    fontSize: '13px',
+    fontFamily: '"Anthropic Sans", sans-serif',
+    lineColor: dark ? '#9c9a92' : '#73726c',
+    textColor: dark ? '#c2c0b6' : '#3d3d3a',
+    primaryColor: dark ? '#3C3489' : '#EEEDFE',
+    primaryTextColor: dark ? '#CECBF6' : '#3C3489',
+    primaryBorderColor: dark ? '#7F77DD' : '#534AB7',
+    secondaryColor: dark ? '#085041' : '#E1F5EE',
+    secondaryTextColor: dark ? '#9FE1CB' : '#085041',
+    secondaryBorderColor: dark ? '#1D9E75' : '#0F6E56',
+    tertiaryColor: dark ? '#0C447C' : '#E6F1FB',
+    tertiaryTextColor: dark ? '#B5D4F4' : '#0C447C',
+    tertiaryBorderColor: dark ? '#378ADD' : '#185FA5',
+    noteBkgColor: dark ? '#501313' : '#FCEBEB',
+    noteTextColor: dark ? '#F7C1C1' : '#501313',
+    activationBkgColor: dark ? '#3C3489' : '#EEEDFE',
+  },
+});
+const diagram = `
+sequenceDiagram
+  participant User
+  participant CLI as rag_query.py
+  participant SES as Session
+  participant BRAIN as brain (primary)
+  participant FB as brain (fallback)
+  participant HANDS as hands (chroma + bm25)
+  participant RRF as RRF merge
+
+  User->>CLI: query string
+  CLI->>SES: turn(user_query)
+
+  Note over SES: Stage 1 — Plan
+  SES->>BRAIN: plan: decompose query
+  alt plan succeeds
+    BRAIN-->>SES: list of 1-3 sub-queries
+  else BrainFailure
+    BRAIN-->>SES: error
+    SES-->>SES: fallback to original query
+  end
+
+  Note over SES: Stage 2 — Retrieve (with recovery)
+  loop for each sub-query
+    SES->>HANDS: health_check()
+    alt hand healthy
+      SES->>HANDS: retrieve(sub_query, k=20)
+      HANDS-->>SES: HandResult (chunks)
+    else HandFailure
+      HANDS-->>SES: HandFailure(retryable)
+      SES->>SES: skip hand, try next in registry order
+    end
+  end
+  SES->>RRF: _rrf_merge(all_chunks, k=5)
+  RRF-->>SES: deduplicated top-k chunks
+
+  Note over SES: Stage 3 — Generate (with fallback brain)
+  SES->>BRAIN: chat(context + query + history)
+  alt primary brain ok
+    BRAIN-->>SES: BrainResponse (answer)
+  else BrainFailure (retryable)
+    BRAIN-->>SES: BrainFailure
+    SES->>FB: chat(context + query + history)
+    FB-->>SES: BrainResponse (answer)
+  end
+
+  Note over SES: Stage 4 — Critic loop (max 2 retries)
+  loop until score >= threshold or max retries
+    SES->>BRAIN: score answer groundedness 1-5
+    BRAIN-->>SES: score digit
+    alt score >= SESSION_CRITIC_THRESHOLD
+      SES-->>SES: accept answer
+    else score too low
+      SES->>HANDS: retrieve wider (k+5)
+      HANDS-->>SES: more chunks
+      SES->>BRAIN: regenerate with wider context
+      BRAIN-->>SES: new answer
+    end
+  end
+
+  SES->>SES: append turn to history
+  SES-->>CLI: final answer string
+  CLI-->>User: printed answer
+`;
+const { svg } = await mermaid.render('rq-svg', diagram);
+document.getElementById('rq').innerHTML = svg;
+</script>

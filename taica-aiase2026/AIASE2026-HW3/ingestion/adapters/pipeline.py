@@ -1,4 +1,3 @@
-# ingestion/pipeline.py
 """
 IngestionPipeline: source → clean → chunk → index.
 Never imports vendor libraries directly.
@@ -18,14 +17,14 @@ class IngestionPipeline:
     def __init__(
         self,
         sources:         list[SourceProtocol],
-        hand:            HandProtocol,
+        hand:            HandProtocol | list[HandProtocol],
         chunk_strategy:  str = "recursive",
         chunk_size:      int = 800,
         chunk_overlap:   int = 100,
         hash_store_path: str = "data/.file_hashes",
     ):
         self._sources        = sources
-        self._hand           = hand
+        self._hand           = hand if isinstance(hand, list) else [hand]
         self._chunk_strategy = chunk_strategy
         self._chunk_size     = chunk_size
         self._chunk_overlap  = chunk_overlap
@@ -34,14 +33,24 @@ class IngestionPipeline:
 
     # ── Public API ─────────────────────────────────────────────
 
-    def run(self, locators: list[str], rebuild: bool = False) -> dict:
+    def run(self, locators: list[str], rebuild: bool = False, force: bool = False) -> dict:
         """
         Process a list of locators (URLs, file paths, arXiv IDs).
-        rebuild=True clears the index and reprocesses everything.
+
+        rebuild=True — clears the entire hash cache so every locator is reprocessed.
+                       Only meaningful when re-indexing the full corpus (use with --dir
+                       or the default data/raw fallback). Raises if specific locators
+                       are also provided, because that would silently wipe other files'
+                       cache entries and trigger a full re-embed on the next run.
+        force=True  — skip the hash check for only the supplied locators, leaving all
+                       other cache entries untouched. Use this to re-index a single file.
         Returns a summary dict.
         """
         if rebuild:
             self._hashes.clear()
+            for hand in self._hand:
+                if hasattr(hand, "clear"):
+                    hand.clear()
             print("[Pipeline] Rebuild mode — all locators will be reprocessed.")
 
         summary = {"processed": 0, "skipped": 0, "failed": 0}
@@ -53,7 +62,7 @@ class IngestionPipeline:
 
             # Skip unchanged files (incremental update)
             loc_hash = self._hash_locator(locator)
-            if not rebuild and self._hashes.get(locator) == loc_hash:
+            if not rebuild and not force and self._hashes.get(locator) == loc_hash:
                 print(f"[Pipeline] SKIP (unchanged): {locator}")
                 summary["skipped"] += 1
                 continue
@@ -71,7 +80,8 @@ class IngestionPipeline:
                         chunk_overlap = self._chunk_overlap,
                     ))
 
-                self._hand.index(chunks)
+                for hand in self._hand:
+                    hand.index(chunks)
                 self._hashes[locator] = loc_hash
                 print(f"[Pipeline] OK ({source.name}): {locator} → {len(chunks)} chunks")
                 summary["processed"] += 1

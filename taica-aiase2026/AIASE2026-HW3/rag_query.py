@@ -23,7 +23,7 @@ def main():
         brain          = build_brain(),
         hands          = build_hands(),
         fallback_brain = build_fallback_brain(),
-        cfg            = SessionConfig(),
+        cfg            = SessionConfig(verbose=args.verbose),
     )
 
     if args.query:

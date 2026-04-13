@@ -174,11 +174,11 @@ def build_pipeline(s: Settings | None = None):
     s       = s or get_settings()
     ig      = s.ingestion
     hands   = build_hands(s)
-    # Pipeline uses the first non-reranker hand for indexing
-    index_hand = next(h for h in hands if h.name != "cross_encoder_reranker")
+    # Pipeline indexes into all non-reranker hands (e.g. both chroma and bm25)
+    index_hands = [h for h in hands if h.name != "cross_encoder_reranker"]
     return IngestionPipeline(
         sources        = build_sources(s),
-        hand           = index_hand,
+        hand           = index_hands,
         chunk_strategy = ig.chunk_strategy,
         chunk_size     = ig.chunk_size,
         chunk_overlap  = ig.chunk_overlap,

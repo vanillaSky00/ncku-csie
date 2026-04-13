@@ -18,6 +18,7 @@ class SessionConfig:
     top_k_retrieve:    int   = 5
     top_k_first_stage: int   = 20     # for RRF pre-fetch
     critic_threshold:  int   = 3      # retry answer if critic score < this
+    verbose:           bool  = False  # print retrieved chunks alongside the answer
 
 class Session:
     def __init__(
@@ -52,6 +53,10 @@ class Session:
         answer = self._critic_loop(user_query, answer, chunks)
 
         self._history.append({"role": "assistant", "content": answer})
+
+        if self._cfg.verbose:
+            self._print_chunks(chunks)
+
         return answer
 
     # ── Brain steps ────────────────────────────────────────────────────
@@ -166,7 +171,12 @@ class Session:
 
     @staticmethod
     def _rrf_merge(chunks: list[Chunk], k: int = 5) -> list[Chunk]:
-        """Reciprocal Rank Fusion across chunks from multiple hands."""
+        """Reciprocal Rank Fusion across chunks from multiple hands.
+
+        RRF score replaces the raw retriever score on each returned chunk so
+        callers (e.g. --verbose display) always see a meaningful positive value.
+        """
+        from dataclasses import replace as dc_replace
         seen:   dict[str, Chunk] = {}
         scores: dict[str, float] = {}
         K = 60
@@ -179,7 +189,7 @@ class Session:
             scores[key] += 1.0 / (K + rank)
 
         top = sorted(scores, key=scores.__getitem__, reverse=True)[:k]
-        return [seen[t] for t in top]
+        return [dc_replace(seen[t], score=round(scores[t], 4)) for t in top]
 
     @staticmethod
     def _format_context(chunks: list[Chunk]) -> str:
@@ -187,3 +197,11 @@ class Session:
             f"[Source {i+1} | {c.source} p.{c.page} | {c.ctype}]\n{c.text}"
             for i, c in enumerate(chunks)
         )
+
+    @staticmethod
+    def _print_chunks(chunks: list[Chunk]) -> None:
+        print("\n\n── Retrieved Chunks ──────────────────────────────────")
+        for i, c in enumerate(chunks):
+            print(f"\n[{i+1}] score={c.score:.3f} | {c.source} p.{c.page}")
+            print(c.text[:300] + ("…" if len(c.text) > 300 else ""))
+        print("──────────────────────────────────────────────────────")

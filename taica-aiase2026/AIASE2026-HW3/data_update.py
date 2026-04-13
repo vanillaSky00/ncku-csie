@@ -21,7 +21,8 @@ def main() -> None:
             "  uv run data_update.py --locator path/to/paper.pdf\n"
             "  uv run data_update.py --locator https://arxiv.org/abs/2301.00001\n"
             "  uv run data_update.py --file urls.txt\n"
-            "  uv run data_update.py --rebuild                    # ignore hash cache"
+            "  uv run data_update.py --locator paper.pdf --force  # re-index one file\n"
+            "  uv run data_update.py --rebuild                    # wipe cache, reindex all"
         ),
     )
     parser.add_argument(
@@ -48,11 +49,22 @@ def main() -> None:
     parser.add_argument(
         "--rebuild",
         action="store_true",
-        help="Clear index and reprocess everything (ignores hash cache).",
+        help=(
+            "Wipe the entire hash cache and reprocess everything. "
+            "Only valid for full-corpus runs (--dir or default data/raw). "
+            "Use --force to re-index specific files without touching other cache entries."
+        ),
+    )
+    parser.add_argument(
+        "--force",
+        action="store_true",
+        help=(
+            "Skip the hash check for the supplied locators and re-index them, "
+            "without clearing other files' cache entries. "
+            "Use this instead of --rebuild when targeting specific files."
+        ),
     )
     args = parser.parse_args()
-
-    pipeline = build_pipeline()
 
     # Collect all locators
     locators = list(args.locator)
@@ -60,8 +72,19 @@ def main() -> None:
         from pathlib import Path
         locators += Path(args.file).read_text().splitlines()
 
+    # Guard: --rebuild with specific locators would wipe the hash cache for the
+    # entire corpus, causing every other file to be re-embedded on the next run.
+    if args.rebuild and locators:
+        parser.error(
+            "--rebuild clears the entire hash cache and must not be combined with "
+            "--locator or --file. Use --force to re-index specific files without "
+            "affecting other cache entries."
+        )
+
+    pipeline = build_pipeline()
+
     if locators:
-        summary = pipeline.run(locators, rebuild=args.rebuild)
+        summary = pipeline.run(locators, force=args.force)
     elif args.dir:
         summary = pipeline.run_directory(args.dir, rebuild=args.rebuild)
     else:

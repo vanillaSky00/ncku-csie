@@ -19,6 +19,8 @@ dependencies = [
     "requests>=2.33.1",
     "trafilatura>=2.0.0",
     "pypdf>=6.10.0",
+    # Text chunking (production-grade splitters)
+    "langchain-text-splitters>=0.3,<1",
 ]
 
 [project.optional-dependencies]

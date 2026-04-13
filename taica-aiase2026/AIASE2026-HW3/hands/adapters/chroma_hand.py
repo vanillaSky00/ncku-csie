@@ -1,6 +1,11 @@
 import time
+import logging
 from hands.hand_interface import HandProtocol, HandResult, Chunk
 from session.exceptions import HandFailure
+
+# ChromaDB's telemetry capture() has a broken signature in some versions —
+# silence the resulting error noise rather than polluting every run.
+logging.getLogger("chromadb.telemetry.product.posthog").setLevel(logging.CRITICAL)
 
 class ChromaHand:
     """
@@ -14,7 +19,10 @@ class ChromaHand:
         except ImportError:
             raise RuntimeError("pip install chromadb sentence-transformers")
 
-        self._client     = chromadb.PersistentClient(path=persist_dir)
+        self._client     = chromadb.PersistentClient(
+            path=persist_dir,
+            settings=chromadb.Settings(anonymized_telemetry=False),
+        )
         self._embedder   = SentenceTransformer(embed_model)
         self._col_name   = collection
         self._collection = None  # lazy load
@@ -25,8 +33,21 @@ class ChromaHand:
 
     def _get_col(self):
         if self._collection is None:
-            self._collection = self._client.get_or_create_collection(self._col_name)
+            # cosine distance: dist ∈ [0, 1] for normalized embeddings,
+            # so score = 1 - dist is always a proper 0–1 relevance value.
+            self._collection = self._client.get_or_create_collection(
+                self._col_name,
+                metadata={"hnsw:space": "cosine"},
+            )
         return self._collection
+
+    def clear(self) -> None:
+        """Drop and recreate the collection (used by pipeline on --rebuild)."""
+        try:
+            self._client.delete_collection(self._col_name)
+        except Exception:
+            pass
+        self._collection = None   # force re-create on next _get_col()
 
     def retrieve(self, query: str, k: int = 5) -> HandResult:
         t0 = time.monotonic()

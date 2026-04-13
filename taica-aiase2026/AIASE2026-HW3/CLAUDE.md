@@ -87,7 +87,7 @@ The codebase enforces strict layer separation:
 - **[source_interface.py](ingestion/source_interface.py)** — `SourceProtocol` and `RawDocument` dataclass. All source adapters return `RawDocument`; downstream pipeline never sees source-specific types.
 - **[adapters/](ingestion/adapters/)** — `arxiv_source.py`, `pdf_source.py`, `markdown_source.py`, `web_source.py`. Same adapter pattern as `hands/`: add a new file + `elif` in `registry.build_sources()`, set `INGEST_SOURCES` in `.env`.
 - **[adapters/pipeline.py](ingestion/adapters/pipeline.py)** — `IngestionPipeline`: routes locators → source adapter → `cleaner.clean()` → `chunker.chunk()` → `hand.index()`. Implements hash-based incremental updates (skips unchanged files); `--rebuild` clears the cache. Hash store lives at `data/.file_hashes`.
-- **[chunker.py](ingestion/chunker.py)** / **[cleaner.py](ingestion/cleaner.py)** — pure text transforms, no vendor imports.
+- **[chunker.py](ingestion/chunker.py)** / **[cleaner.py](ingestion/cleaner.py)** — text transforms with an abstraction layer. Any package (vendor or custom) may be used as a chunking/cleaning backend, but it must be wrapped behind the `chunk(doc, strategy=...)` interface so the pipeline never depends on a specific library directly. This allows swapping between a third-party implementation and a custom one without touching the pipeline.
 - To add a new source: create `ingestion/adapters/<name>_source.py`, add an `elif` in `registry.build_sources()`, and set `INGEST_SOURCES` in `.env`.
 
 ### `observability/`
@@ -95,11 +95,11 @@ The codebase enforces strict layer separation:
 
 ## Key Design Rules
 
-- **No vendor imports in `session/`, `core/`, or `ingestion/pipeline.py`** — vendor code lives only in `brain/adapters/`, `hands/adapters/`, and `ingestion/adapters/`.
+- **No vendor imports in `session/`, `core/`, or `ingestion/pipeline.py`** — vendor code lives only in `brain/adapters/`, `hands/adapters/`, and `ingestion/adapters/`. In `ingestion/chunker.py` and `ingestion/cleaner.py`, any package is allowed but must be wrapped behind the public `chunk()`/`clean()` interface — the pipeline only calls the interface, never the underlying library directly.
 - **Swap hands/brain/sources via env vars** — `HANDS_ORDER=pgvector,bm25`, `BRAIN_MODEL=gpt-4o`, or `INGEST_SOURCES=pdf,web`, zero code change.
 - **`BRAIN_PROVIDER=litellm` requires `BRAIN_API_BASE`** — validated at startup by `Settings.cross_validate()`.
 - **Tracing is applied in `registry.py`**, not inside adapters — adapters stay clean.
-- **Reranker is a special hand** — always appended last by `build_hands()`; `IngestionPipeline` identifies it by `hand.name != "cross_encoder_reranker"` to pick the index hand.
+- **Reranker is a special hand** — always appended last by `build_hands()`; `IngestionPipeline` indexes into all non-reranker hands (filters by `hand.name != "cross_encoder_reranker"`), so adding bm25 or pgvector to `HANDS_ORDER` automatically makes them receive chunks at ingest time.
 - **`IngestionSettings`** is defined in [config.py](core/config.py) but must be added to the root `Settings` class as `ingestion: IngestionSettings = Field(default_factory=IngestionSettings)` to take effect.
 - All settings are read from `.env` (local) or real env vars (Docker/CI). `get_settings()` is an `lru_cache` singleton; use `override_settings()` in tests.
 

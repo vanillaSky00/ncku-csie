@@ -1,0 +1,1438 @@
+From Text to Self: Users’ Perception of AIMC Tools on 
+Interpersonal Communication and Self 
+Yue Fu Sami Foell 
+University of Washington University of Washington 
+Seattle, Washington, US Seattle, Washington, US 
+chrisfu@uw.edu sfoell@uw.edu 
+Xuhai Xu Alexis Hiniker 
+Massachusetts Institute of Technology University of Washington 
+Cambridge, Massachusetts, US Seattle, Washington, US 
+xoxu@mit.edu alexisr@uw.edu 
+ABSTRACT 
+In the rapidly evolving landscape of AI-mediated communication 
+(AIMC), tools powered by Large Language Models (LLMs) are be-
+coming integral to interpersonal communication. Employing a 
+mixed-methods approach, we conducted a one-week diary and 
+interview study to explore users’ perceptions of these tools’ ability 
+to: 1) support interpersonal communication in the short-term, and 
+2) lead to potential long-term efects. Our fndings indicate that 
+participants view AIMC support favorably, citing benefts such as 
+increased communication confdence, and fnding precise language 
+to express their thoughts, navigating linguistic and cultural barri-
+ers. However, the study also uncovers current limitations of AIMC 
+tools, including verbosity, unnatural responses, and excessive emo-
+tional intensity. These shortcomings are further exacerbated by 
+user concerns about inauthenticity and potential overreliance on 
+the technology. Furthermore, we identifed four key communica-
+tion spaces delineated by communication stakes (high or low) and 
+relationship dynamics (formal or informal) that diferentially pre-
+dict users’ attitudes toward AIMC tools. Specifcally, participants 
+found the tool is more suitable for communicating in formal rela-
+tionships than informal ones and more benefcial in high-stakes 
+than low-stakes communication. 
+CCS CONCEPTS 
+• Human-centered computing → Empirical studies in HCI. 
+KEYWORDS 
+computer mediated communication, diary study 
+ACM Reference Format: 
+Yue Fu, Sami Foell, Xuhai Xu, and Alexis Hiniker. 2024. From Text to Self: 
+Users’ Perception of AIMC Tools on Interpersonal Communication and Self. 
+In Proceedings of the CHI Conference on Human Factors in Computing Systems 
+(CHI ’24), May 11–16, 2024, Honolulu, HI, USA. ACM, New York, NY, USA, 
+
+This work is licensed under a Creative Commons Attribution International 
+4.0 License. 
+CHI ’24, May 11–16, 2024, Honolulu, HI, USA 
+© 2024 Copyright held by the owner/author(s). 
+
+
+1 INTRODUCTION 
+AI-mediated communication (AIMC) tools are rapidly gaining pop-
+ularity following the development of ChatGPT and other technolo-
+gies supported by Large Language Models (LLM). Hancock et al. 
+defne AIMC as interpersonal communication that is not simply 
+transmitted by technology, but modifed, augmented, or even gen-
+erated by a computational agent to achieve communication goals 
+[14]. These tools can support a variety of writing tasks, such as: 
+idea generation, shaping tone and voice, managing multilingual 
+translations, proofreading, and editing. Hundreds of AIMC tools, 
+supported by LLM models from OpenAI, Anthropic, and others, 
+have emerged this year (2023). Mirroring the rapid advancement 
+of AIMC, user adoption of these technologies is also escalating 
+swiftly. For instance, Grammarly, a cloud-based typing assistant 
+company, released an AI-driven writing assistant in beta version 
+in April of 2023 [40], and by the end of May, they reported a user 
+base exceeding 30 million users worldwide [2]. AIMC tools are in-
+creasingly infuential, with increasing evidence that AI can alter the 
+norms of human communication [29]. For instance, Jakesch et al. 
+show that the use of an opinionated language model can infuence 
+participants’ writing and shift their opinions on social issues [20]. 
+Interpersonal communication serves a range of functions, and 
+people’s communication patterns can have profound implications 
+for almost all aspects of their lives. For example, as social beings, 
+we rely on interactions with others to satisfy essential needs for 
+inclusion, afection, and companionship [31]. The way people speak 
+to others can determine whether and how they are able to resolve 
+conficts [4], acquire information [42], build social capital [7], or 
+make persuasive arguments [10]. Thus, the increasing adoption of 
+AIMC tools for interpersonal communication has the potential to 
+signifcantly impact both individuals and society. Prior work has 
+reported the potential for AIMC tools to have both positive efects 
+(such as improved communication speed and positivity [18]) and 
+negative ones (including eroded trust [24] and adverse perceptions 
+of others [18, 48]). 
+Despite growing research interest in AIMC tools, prior work 
+has not yet examined how people are using these tools to express 
+themselves in communication with other people, or how people 
+feel about this prospect. Here, we investigate this space, asking 
+specifcally: 
+• RQ1: What publicly available AIMC tools ofer to support 
+users’ interpersonal communication? 
+CHI ’24, May 11–16, 2024, Honolulu, HI, USA Fu et al. 
+• RQ2: How do users feel about their experiences using these 
+tools? 
+• RQ3: In what contexts (if any) do users fnd these tools 
+acceptable for interpersonal communication? 
+• RQ4: How (if at all) do users think the long-term use of these 
+tools will shape their communication? 
+To investigate these research questions, we employed a mixed-
+
+participants who we asked to use AIMC tools of their choosing 
+to modify at least three of their online interpersonal communica-
+tions each day. Participants completed 3-5 survey entries during 
+the diary study documenting their experiences and perspectives. 
+We supplemented this with semi-structured interviews before and 
+after the diary study to capture users’ attitudes towards leverag-
+ing AIMC tools for interpersonal communication, their acceptance, 
+beliefs around potential long-term use impacts, and their design 
+suggestions. 
+Participants reported an overall positive experiences using AIMC 
+tools for interpersonal communication. They found that the tools 
+increased their confdence in their communication, and at times, 
+helped them voice their thoughts and feelings with greater preci-
+sion. They described leveraging AIMC tools to brainstorm commu-
+nication ideas, refne their messages, and interpret the emotions 
+behind the messages they received from others. However, partic-
+ipants also reported common shortcomings of these tools, which 
+frequently bloated their messages with tangential and overly emo-
+tional content. These patterns made the tools more useful in some 
+contexts than others; participants found them more appropriate for 
+communicating in formal relationships than in informal ones, and 
+they found the support more helpful in high-stakes contexts where 
+they benefted from the coaching and content ideas from the tool. 
+This work contributes empirical data about users’ experiences with 
+current AIMC tools and outlines design guidance for developing 
+future ones. 
+2 RELATED WORK 
+2.1 The Importance of Interpersonal 
+Communication 
+Interpersonal communication serves as the backbone of human 
+relationships, infuencing both personal and professional relation-
+ships. As Knapp [22] and Vangelisti [47] articulate, every message 
+between two people carries two layers of information: the content 
+level and the relationship level. Studies have shown that efective in-
+terpersonal communication enhances relationship satisfaction and 
+contributes to people’s wellbeing [12, 22, 49]. Interpersonal com-
+munication shapes the quality of personal relationships, serving as 
+the main channel for emotional expression and personal disclosure 
+[5, 12, 22]. Similarly, in the realm of professional relationships, ef-
+fective communication serves as a crucial element for teamwork 
+and collaboration. It not only enhances project productivity but also 
+increases job satisfaction while reducing team conficts [32, 37]. 
+People begin to develop interpersonal communication skills from 
+infancy, and learning a frst language is a social process in which 
+caregivers scafold infants in engaging with others and expressing 
+themselves [30]. Throughout childhood, people acquire increas-
+ingly sophisticated interpersonal communication skills, for exam-
+ple, learning to negotiate, hedge, or persuade [15, 50]. People con-
+tinue to refne their interpersonal communication through both 
+formal and informal learning experiences, with school-based cur-
+ricula teaching, for example, expository communication [28] and 
+socioemotional skill [19], and peers infuencing communication 
+habits [52]. 
+2.2 Computer-Mediated Communication (CMC) 
+and AI-Mediated Communication (AIMC) 
+People’s interpersonal communication increasingly intersects 
+with their use of digital systems. In English-speaking countries, 
+more than 75% of adults under the age of 40 communicate more by 
+text than they do in-person [25]. The sociotechnical afordances 
+and culture of the system that a user engages with shape both the 
+user’s communication choices and the efect of that communication 
+on their relationships with the people they communicate with. For 
+example, the option to use emojis [39], the potential for threaded 
+replies [41], the practice of using SMS abbreviations [33], or the 
+presence of scafolding encouraging users to refect before writ-
+ing [27] all infuence the way people choose to speak to one another. 
+Thus, understanding the impact of ICT design choices on people’s 
+communication practices is of great importance. 
+Walther’s seminal work on Computer-Mediated Communication 
+(CMC) introduced the concept of “Hyperpersonal Communication,” 
+which refers to CMC’s ability to facilitate more selective and inten-
+tional self-presentation than face-to-face communication [46]. As 
+AI technology becomes more and more available, “Hyperpersonal 
+Communication” has been extended and amplifed by AI-mediated 
+communication (AIMC). Hancock et al. defne AIMC as “mediated 
+communication between people in which a computational agent op-
+erates on behalf of a communicator by modifying, augmenting, or 
+generating messages to accomplish communication or interpersonal 
+goals” [14]. Hancock et al. also ofer a research agenda that calls 
+for empirical research into the design of AIMC systems, including 
+their impact on language, self-presentation, and self-perception. 
+They suggest a need for work that examines both short-term and 
+long-term impact on individuals [14]. 
+2.3 Examining AIMC Systems 
+Early studies on how AIMC tools are used in interactions be-
+tween humans, such as the work by Hohenstein and Jung [16], 
+focused on the discrepancies between AI-assisted suggestions and 
+actual conversational content. The study highlighted the need for 
+improvements in AI-assisted messaging apps to make them more 
+aligned with human communication. Recent works, including those 
+by Liu et al. [24] and Hohenstein & Jung [17], have centered on the 
+theme of trust and agency. The former found that people’s trust 
+in email communication decreases when they perceive the sender 
+to be AI rather than a human. The latter shows that the presence 
+of AI-generated smart replies serve to increase perceived trust be-
+tween human communicators, making AI a “moral crumple zone” 
+that can absorb blame when conversations go awry. 
+From Text to Self: Users’ Perception of AIMC Tools on Interpersonal Communication and Self CHI ’24, May 11–16, 2024, Honolulu, HI, USA 
+In related research, Jakesch et al. [21] researched the impact of 
+AIMC on self-presentation and social perception. Their fndings 
+suggested a “Replicant Efect,” where participants mistrust people 
+who they believe have put up online profles that were partially 
+generated by AI. Poddar et al. also examine the impact of using an 
+AIMC tools on personal self-presentation, fnding that AIMC may 
+change the topics users talk about when introducing themselves to 
+others [38]. Moreover, through an experimental design featuring 
+suggested text responses (Google’s smart replies), Mieczkowski et 
+al. [29] fnd evidence of a positivity bias in AI-generated language 
+and while also note that AI-generated language may compromise 
+aspects of interpersonal perception like social attraction. 
+Collectively, these works show the importance of interpersonal 
+communication and the complex ways in which people acquire 
+and refne their interpersonal communication skills over their life-
+time. Prior work further shows the increasingly infuential role 
+that digital systems play in mediating people’s interpersonal com-
+munication and the potential for these tools to not only facilitate 
+communication but to alter it. As AIMC tools become widespread, it 
+is essential to examine the ways in which they alter individual and 
+societal communication patterns. We build on this foundation and 
+contribute to this space by examining users’ experiences leveraging 
+current publicly available AIMC tools to craft their interpersonal 
+communication, their perceptions of these tools ability, their beliefs 
+about the tools’ impact on their communication habits, and their 
+predictions about the long-term infuence such tools might have. 
+3 METHOD 
+To investigate people’s perspectives on leveraging AIMC tools to 
+shape their short-term and long-term communication, we con-
+ducted a one-week diary study. The study consisted of an initial 
+semi-structured interview, a week-long diary study with 15 partic-
+ipants (one participant dropped out after initial interview), and a 
+concluding interview that solicited design feedback. We piloted the 
+study with two participants from the academic institution of the 
+frst author and included this pilot data in the paper (pilotA and 
+pilotB). 
+3.1 Participants 
+We recruited 15 participants through professional and academic 
+Slack channels and email lists, where we advertised as a study on 
+the impact of AI-powered writing tools on communication. An 
+initial screening survey asked participants about their familiarity 
+with AIMC tools. To qualify, participants must have had some ex-
+perience using AIMC tools, such as ChatGPT or GrammarlyGo. 
+We ensured a diverse range of users regarding experience in us-
+ing these tools for interpersonal communication, from those who 
+use AIMC tools multiple times daily to those who only use them 
+monthly. The screening survey also asked about demographic data 
+(see Appendix A for all participant demographics). All but one 
+participant completed both the pre- and post-interview as well as 
+the diary study. Each participant who completed all components 
+of the study received a US$100 Amazon gift card as a thank-you 
+for their participation. The participant who dropped out after the 
+initial interview received a US$35 Amazon gift card. 
+3.2 Procedure and Materials 
+Initial Interview. We conducted an initial semi-structured online 
+interview with each study participant. In these interviews, we had 
+the goal of delving into the participants’ current experiences with 
+AIMC tools and probing how they felt about the use of AIMC tools 
+and their potential infuence on the participant. During the inter-
+views, we asked participants about the frequency of their AIMC 
+tool use, their specifc objectives for using such tools, and which 
+tools they regularly interact with. Special attention was given to 
+the “tone” functionalities ofered by various AIMC tools. We also 
+explored participants’ acceptance levels toward using AIMC tools 
+in their communication. Next, we asked whether they view these 
+tools as having the potential to afect their communication, and 
+if so, how they feel about this infuence. To conclude the initial 
+interview, we introduced the upcoming diary study, outlining the 
+tasks participants would be required to perform over the next week. 
+Each initial interview was designed to last 45-60 minutes. All in-
+terviews were recorded for both video and audio and subsequently 
+transcribed for analysis. 
+Diary Survey. Each participant then completed a one-week diary 
+study. We instructed them to log a minimum of three diary en-
+tries over the course of the week. For each entry, the participant 
+shared an example of a message or other text-based online inter-
+personal communication written by the participant and modifed 
+using AIMC tools before sending to the participant’s target recip-
+ient. Participants were asked to share genuine communications. 
+Participants submitted each diary entry through a Qualtrics survey 
+form 1. All participants received the same compensation regardless 
+of how many diary entries they submitted. 
+Training Participants in Using an AIMC Tool for the Dairy 
+Study. At the end of the initial interview, we gave all participants a 
+training session on using an AIMC tool for the diary study. Specif-
+ically, we displayed a visual featuring various prompts, such as 
+“make it friendly,” “make it assertive,” and “express uncertainty,” in-
+spired by the tool GrammarlyGO. Participants had the option to 
+choose between 1 to 4 prompts from the visual or create their own 
+that aligned with their specifc communication goals. Although 
+participants were encouraged to use the selected prompts, we told 
+them that that they had autonomy to adapt their prompts based 
+on the specifc communication context. They were also free to use 
+any AIMC tools of their preference. To provide a practical example, 
+we used ChatGPT (ChatGPT 3.5) 2 to demonstrate how to modify 
+a sample message and record the data in a Qualtrics survey. We 
+asked participants to input: 
+(1) Recipient: A friend, teacher, coworker, parent, etc. 
+(2) Context: Location, time, communication context, and goals. 
+(3) Original Message: Participants’ originally typed messages. 
+(4) User Prompts: Participants recorded the frst, second (op-
+tional), and last prompts (optional) given to the AI writing 
+tools. 
+(5) AIMC Output: Participants recorded the frst, second (op-
+tional), and last (optional) AIMC output . 
+1Qualtrics Service 
+2OpenAI ChatGPT 
+CHI ’24, May 11–16, 2024, Honolulu, HI, USA Fu et al. 
+(6) Final Message: The version of the message sent by partici-
+pants after their optional editing. 
+(7) Refections: Participants responded to prompts such as, “Did 
+the AI output align with your intended communication goals?, ” 
+“How do you feel about the sent message as compared to the 
+original?, ” and “Does the sent message authentically convey 
+your intended tone?” 
+(8) Satisfaction: Participants were asked to rate their experi-
+ence using AI on a scale from 1 (dissatisfed) to 10 (very 
+satisfed). 
+(9) Feelings: Participants recorded their feeling after sending 
+the message on a scale from 1 (feeling not good) to 10 (feeling 
+great). 
+(10) Other Comments: Participants were given the opportunity 
+to include additional comments to provide more context or 
+description to a specifc instance. 
+Exit Interview. Upon completion of the one-week diary study, 
+participants were invited to have a follow-up interview with the 
+researchers. The exit interview frst asked about their overall expe-
+rience of interacting with AIMC tools, following participants’ lead. 
+We presented them with a specifc survey entry from their diary 
+study entries that we found intriguing to stimulate further refec-
+tion. We invited them to share their likes, dislikes and comment on 
+the experience. We asked participants to explain their process of 
+using AIMC tools during the message modifcation process. Then, 
+we asked about their perception and attitudes surrounding the use 
+of AIMC tools in shaping their communication. Additionally, we 
+explored whether they felt their use of AIMC tools infuenced their 
+self-perception or how they present themselves to others. 
+Finally, we concluded the interview by asking the participant to 
+speculate about both the short-term and long-term potential and 
+drawbacks of using AIMC tools. We presented several prototypes 
+to elicit design feedback and design ideas (see fgure 1 and fgure 
+6). 
+The frst prototype presented an AI writing tool’s setup page to 
+participants, ofering features like understanding their current writ-
+ing style and tone, and allowed them to select from a range of styles 
+and tones for enhancement, based on their existing style. Users 
+could also defne their target audience and choose from various 
+AI support roles, such as a “writing optimizer, ” “grammar checker, ” 
+“communication coach, ” or “explorer, ” each accompanied by descrip-
+tions of their distinct functions (see fgure 6). The second prototype 
+introduced a feature enabling users to select the a renowned fgure 
+whose communication style they could emulate. The feature pre-
+sented analysis of each role model’s style and tone, informing users 
+that they could tailor these styles to their preferences. The third 
+prototype demonstrated an AIMC tool’s in-the-moment writing 
+assistance, informing participants that it could analyze their email 
+writing to detect tone and make recommendations. Additionally, it 
+enabled the user to input contextual details, such as the conversa-
+tion’s goals and the relationship between the sender and receiver 
+(see fgur e 1). We also showed specifc features to participants, in-
+cluding functions to adjust the AIMC tool’s output length and the 
+capability to incorporate emojis. 
+3.3 Ethical Considerations of Data Collection 
+During recruitment, we provided participants with comprehensive 
+details about the study’s design, duration, and compensation. We 
+recognize that our goal of collecting data on interpersonal communi-
+cation could involve sensitive communication topics. We informed 
+participants that they have the complete freedom to choose what 
+to report of their communication. Although most participants used 
+placeholders for names and other identifable details, we observed 
+several instances where names and locations were included in their 
+messages. To address this, we anonymized all daily survey entries 
+upon collection and stored the data on a secure server. This study 
+was reviewed by our institutional review board (IRB) and deemed 
+exempt. 
+3.4 Data Analysis 
+We collected two types of data from each participant: 1) daily survey 
+data, 2) interview data from two interviews. To diferentiate these 
+data sets, we employed a labeling system. Daily survey entry data 
+received a “-s” sufx added to the participant ID (e.g., “P14-s”), 
+whereas for the initial interview, we used the participant ID without 
+any sufx. Exit interview data were labeled with an “-e” sufx (e.g., 
+“P14-e”). 
+Interview Data Analysis. We coded both interview transcripts 
+and open-ended questions from daily survey entries for emergent 
+themes using a thematic analysis approach [8]. Each researcher 
+initially reviewed the diary entries and interview transcripts inde-
+pendently. Subsequent team discussions clarifed and refned these 
+initial codes. During these discussions, we shared potential codes 
+and code descriptions, examined example quotes collaboratively, 
+examined counter-examples, compared code categories against one 
+another, and refned the boundaries and defnitions of each code. 
+We used Delve3, a collaborative qualitative analysis software pro-
+gram, to assist in the coding process. We used the Delve interface to 
+asynchronously compare each researcher’s codes, which we then 
+organized and condensed into overarching themes collaboratively 
+as a team. After multiple rounds of coding and refnement, one 
+researcher revisited all data to extract representative quotes for 
+each theme. 
+Diary Entry Data Analysis. We collected a total of 274 daily 
+survey entries from 14 participants ( = 2.6=18, = 2.6=6, per 
+participant). One participant, “P14, ” misunderstood the instructions 
+regarding the fnal message and AIMC output, leading us to exclude 
+their survey data from further analysis. Additional entries lacking 
+
+entries remained for detailed analysis. 
+For the daily survey data, each researcher frst independently ex-
+amined a selection of survey entries. As we analyzed and coded the 
+interview data, we noted a consistent pattern during the interview: 
+participants’ acceptance and experience of using AIMC tool for in-
+terpersonal communication hinged on the stakes of communication 
+and nature of the relationship involved. We discussed and agreed to 
+code the diary survey entry data based on these two key attributes 
+discovered from the interview data: communication stakes (high 
+or low) and the relationship dynamics (formal or informal). We 
+3Delve 
+From Text to Self: Users’ Perception of AIMC Tools on Interpersonal Communication and Self CHI ’24, May 11–16, 2024, Honolulu, HI, USA 
+Figure 1: One of the design prototypes (prototype three) we showed to participants. It depicts an in-the-moment AIMC tool that 
+analyzes participants’ email communication, detects, and suggests potential appropriate tones to the participants. 
+provide the defnitions and examples of these codes in Table 1 and 
+Table 2, and we coded each diary entry considering its metadata (e.g. 
+recipient, context) and its communication content. One researcher 
+subsequently coded all 226 entries based on the code defnition. To 
+evaluate interrater reliability, the other researcher independently 
+coded an approximate 10% sample (23 entries). We identifed only 
+one discrepancy in a single attribute (communication stakes) of a 
+survey entry between the two researchers (Cohen’s = 0.91). 
+4 RESULTS 
+
+high-quality diary entries. Overall, participants reported a generally 
+positive experience using AIMC tools. Mean satisfaction score was 
+7.1 ( = 2.6) on a scale from 1–10 (see Figure 2). Notably, satisfac-
+tion scores increased after the frst day, suggesting users became 
+more adept with AIMC tools after an initial learning period (frst 
+day: = 5.7, = 3.1; remaining days: = 7.36, = 2.41; 
+ = −3.1, < 0.005). 
+Users’ generally positive attitudes were also refected in their an-
+swers to open-ended diary questions. For example, one participant 
+said, AIMC “accurately edited the message and generated a response 
+the way I wanted it to be” (P3-s), and another one mentioned “I feel 
+comprehended. . . It worked well for me” (P15-s). Some participants 
+who had not previously used AIMC tools for interpersonal com-
+munication changed their attitude over the course of interacting 
+with the tool for one week. For example, participants said things 
+like, “This is the frst time I used ChatGPT for this purpose and I was 
+very impressed. . . it was fun to be able to get poetic lines from the AI” 
+(P2-s). 
+Despite their overall positive experience, participants also re-
+ported common shortcomings of the AIMC tools they used, and 
+they described contexts in which they found these tools unneces-
+sary or even harmful. They also raised concerns about the potential 
+long-term negative consequences of adopting these tools. Here, 
+we describe these nuances and report on the patterns in partic-
+ipants’ diferentiation between positive and negative aspects of 
+using AIMC tools for interpersonal communication. 
+4.1 User-Perceived Benefts of Using AIMC 
+Tools for Interpersonal Communication 
+Increasing Users’ Confdence in Their Communication. Partici-
+pants reported experiencing reduced anxiety, increased confdence, 
+and a heightened willingness to communicate as a result of the 
+CHI ’24, May 11–16, 2024, Honolulu, HI, USA Fu et al. 
+Figure 2: Distribution of participants’ satisfaction score of 
+survey entries. 
+support ofered by AIMC tools. They mentioned that AIMC tools 
+ofer “peace of mind” by ensuring grammatical correctness (pilotB) 
+and “ofoad a lot of [over-]thinking ” (P9). Participants reported that 
+this peace of mind made them more willing to communicate, saying 
+things like, “Even in an emotionally distressing state of mind, I was 
+able to communicate. . . Without ChatGPT, I would probably do that 
+like two days later” (P2). Others mentioned that before using AIMC 
+tools they “used to overthink these things a lot. . . I would just delay 
+drafting emails or responding to emails” (P9). Participants said that 
+having the safety net of AIMC support reduces procrastination, 
+enabling them “to do it much faster” (P2) and to stop “putting of 
+replying” (P8-s). Participants also explained that the confdence they 
+gained from using AIMC tools spilled over into other experiences 
+expressing themselves. They said that AIMC tools have “grown my 
+confdence as a professional writer or someone aspiring to advance 
+in my career” (P10). This was particularly true for those for whom 
+English is a second language; these participants explained that they 
+had come to feel “a lot more confdent in the emails or whatever 
+writing I send out to people, especially to a large group of people” 
+(P13). 
+Helping Users Find the Right Words. In the best cases, partici-
+pants reported that AIMC tools helped them fnd the perfect words 
+to give voice to their ideas and emotions. As one participant men-
+tioned, “I think the best thing about ChatGPT is just being able to 
+express yourself in ways that you would optimally express yourself ” 
+(P1). Similarly, participant P11 explained: “Sometimes I fnd it hard to 
+fnd words for certain things. Also sometimes I feel the way I commu-
+nicate or the way I write is very one dimensional. . . sometimes I really 
+like certain sentences [that] ChatGPT gives. I wouldn’t have thought 
+of those sentences” (P11). Another participant stated, “It’d give me a 
+phrase or a way to word something that I didn’t think about before. 
+And I’d be like, ‘Oh, I totally forgot that phrase existed. This is perfect’” 
+(P10). This iteration with AIMC tools helped users to refne their 
+thoughts over time and articulate vague or blurry ideas. Participant 
+P12 mentioned that ChatGPT could “tidy up ideas” and make them 
+“easier to process,” while participant P1 found that the AIMC tool 
+was instrumental in “forming the correct words and the correct ideas.” 
+P2 described AIMC tools providing the right words when they were 
+just out of reach, saying, “I fnd it extremely useful being able to fnd 
+the right words, especially because I usually think I know the words, 
+they’re just not of the top of my head, and the ChatGPT can usually 
+help me with that.” In these and other instances, participants said 
+that AIMC tools helped them to express themselves more precisely 
+and authentically. 
+Supporting Cross-Cultural Communication. Participants noted 
+that AI can help individuals navigate the complexities of language 
+and culture and bridge communication gaps. One participant stated, 
+“People use those [AIMC tools] to help them to sound in a native way 
+or help them to express themselves correctly to other people, especially 
+with diferent cultural backgrounds ” (P6). 
+Another participant described composing a culturally appropri-
+ate birthday message, saying, “I just crafted the messages in ChatGPT 
+[telling it] I’m a Muslim I want to give it a very Muslim touch to a 
+message. . . It actually gives you information like that even it gives 
+you the information from the Holy Scripts” (P15). In these instances, 
+participants reported that AIMC tools can play a important role 
+in making communication more culturally appropriate, thereby 
+improving understanding and sensitivity. However, not all partici-
+pants agreed that AIMC tools are currently sophisticated enough to 
+perform this function well. For example, participant P10 explained, 
+“I’m personally from New Jersey, which is very close to New York and 
+the Jersey shore. We pretty much have our own language. . . So the 
+fact that everyone’s so diferent and from diferent communities and 
+as they speak and write, they are really hard for AI.” Despite this 
+skepticism, many participants saw potential for current and future 
+AIMC tools to enhance people’s ability to communicate efectively 
+across cultures. 
+Improving Users’ Grammar and Vocabulary. Participants re-
+ported that using AIMC tools broadened their vocabulary and un-
+derstanding of language. Participant P9 observed, “Most of the time 
+you are short on words, especially if you don’t really have an extensive 
+vocabulary. But when you’re using AI writing tools, it gives you a 
+sense of how you can structure your sentences and what are all the 
+words that you can commonly use. I think it extends your vocabulary” 
+(P9). Similarly, P7 stated, “It’ll defnitely enhance my vocabulary a 
+lot. It infuences my choice of words when I speak even in the real 
+world” (P7). Participants also said that AIMC tools led them to ac-
+tively learn to express themselves more clearly, saying things like, 
+“I would go ahead and fnd the meanings of those words [generated 
+by AIMC]. And that ended up in me learning the meaning of a lot of 
+words and using it in my day-to-day communication as well” (P7-e). 
+Another participant agreed, stating, “I’ve learned new words by using 
+ChatGPT, and I’ve integrated those as part of my vocabulary” (P12-e). 
+Other participants noticed improvement in their phrasing and syn-
+tax, saying things like, “I think it did really help me to improve my 
+grammar. . . I noticed that because of the repetitive usage of ChatGPT, 
+it seems like my language improved a lot” (P3). 
+Helping Users Brainstorm. Participants also said that they used 
+AIMC tools to help them generate new content and brainstorm 
+ideas for communicating with others. Participants described this 
+From Text to Self: Users’ Perception of AIMC Tools on Interpersonal Communication and Self CHI ’24, May 11–16, 2024, Honolulu, HI, USA 
+process saying things like, “The AI created something in the case 
+where I didn’t really know where to start. It was helpful, but then I 
+think it still required some iterations on my side” (P12-e). Users said 
+that AIMC tools helped them think more expansively, saying things 
+like, “Sometimes AI adds stuf, and I feel like that would push you to 
+think, ‘oh yeah, this is also a great question to ask, maybe I could add 
+this to the message as well”’ (P3-e). In these instances, participants 
+explained that they would let AIMC “brainstorm certain things” and 
+then they would “edit on top of that” (P7-e). P14 similarly described 
+that AIMC “help me come up with new ideas or a new way that I 
+could potentially respond to a specifc message ” (P14). 
+Supporting Emotionally A ware Communication. Separately, 
+participants used AIMC tools to help them build awareness of 
+others’ emotions and to workshop the emotional impact of their 
+own messages. One participant stated, “I took that text to another 
+ChatGPT and I was like, ‘Hey, if I send this to them, what would 
+they think?’” (P2). Similarly, another participant used AI to confrm 
+the appropriateness of their language, stating that AIMC provided 
+“positive reinforcement” (P12). P2 described asking an AIMC tool, 
+“this is what this person sent to me. What do you think it means?” They 
+further explained, “once I had that comfort from ChatGPT saying 
+that, ‘oh, it’s actually fne, ’ that then I felt actually good about like, 
+sending that text across” (P2). In these instances, people leaned on 
+AIMC tools to refect on and understand the emotions and tone they 
+were conveying to others and, similarly, to interpret the emotions 
+behind the messages they received from others. 
+4.2 User-Perceived Drawbacks of Using AIMC 
+Tools in Interpersonal Communication 
+Verbosity. Participants consistently brought up the problem of 
+verbosity when discussing their experiences using AIMC tools for 
+interpersonal communication. They often pointed out that the out-
+put generated by AIMC tools was longer than they had intended 
+and bloated with tangents. For example, one participant complained, 
+“I wonder why the AI tool always makes the answers very long unless 
+I prompt them to be short and concise” (P4-e). Participant P8 corrob-
+orated this sentiment by stating, “I think it also sometimes makes 
+the message too superfuous. . . So it’s like too lengthy typically” (P8) 
+and P11 noted, “it generates extra content, some sentences that are 
+not relatable” (P11-e). Participants often edited out this extraneous 
+content and explained, for example, “I think I’ve deleted most of that 
+and just kept what I felt was necessary” (P7-e), underscoring the 
+burden participants faced to refne output from AIMC tools. 
+Unnatural Output. Participants reported that they found the 
+language patterns of AIMC tools to be artifcial and formulaic. For 
+instance, participant PilotB described opening phrases generated by 
+AIMC tools by saying, “it starts with ‘I hope you’re doing well’ and 
+‘I hope this email fnds you well’ and blah blah blah. A lot of things 
+
+explicitly observed that the generated replies seemed mechanical, 
+saying, “I think it sounds like something generated by AI, it sounds 
+very templated.” In the follow-up exit interview, P13 elaborated, “I 
+think Grammarly, in general, just gives me a very chatbot feeling. . . it 
+just sounds very templated” (P13-e). Similarly, participants explained 
+that output from AIMC tools lacks “that, uh, human touch to a 
+message” (P15), and “always looks very formal and machinery kind 
+of tone” (P6). 
+User Burden. When using AIMC tools, some participants reporting 
+needing to iterate on messages multiple times. The tools’ failure 
+to produce acceptable output in the initial attempts led to frustra-
+tion and increased workload. One participant noted she had to “go 
+back and forth many times” (P12), while another reported iterating 
+“fve, six times. . . it’s never a one-time thing” (P14). They emphasized 
+the draining nature of the iterative process, stating, “I get a little 
+frustrated, I’ve been here for a while” (P12). Specifcally, participants 
+found these iterations burdensome because of the work to craft 
+careful prompts. One participant mentioned, “I feel like I have to 
+prompt it well, so if I don’t prompt it exactly what I want, they come 
+out with really either long text or something that it was not originally 
+what I expected” (P4-e). Participant P9-e advised being explicit with 
+the tool about what not to say, noting, “ChatGPT ends up doing a 
+lot more than what you ask for, so you have to be very specifc with 
+your prompts.” For many participants, this led to the work of setting 
+additional boundaries as they gave instructions to the tool, asking 
+for messages that are, “more friendly but keep it formal” (P3-s) and 
+“conversational but spartan” (P2-s). Participant P5 similarly asked 
+one tool to “Rewrite this in a clear, loving tone. Don’t add any lan-
+guage that is extremely fowery ” (P5-s). Participants said that it was 
+only with this burdensome refnement that they were able to guide 
+AIMC tools to produce output they were satisfed with. 
+Excessively Emotional Content. Many participants said that AIMC 
+tools amplify emotional language, misrepresenting users’ actual 
+emotions and making their messages sound unnatural. As one par-
+ticipant noted, “[AIMC tools] tend to go to the extreme side of the 
+emotion. . . friends who know me will know that’s not me being that 
+extreme or expressive in emotion” (P13-e). Similarly, another par-
+ticipant explained that when they request the tool use a certain 
+tone, “it’s just too exaggerated” (P12-e). Participants consistently 
+said that AIMC tools could deliver the requested tone but amplifed 
+beyond their intentions, explaining that “if I say informal, it gives 
+me something that feels too informal. . . I don’t know how to prompt 
+it to gimme some, some sort of a balance” (P11) and “it always goes 
+to these extremes when I want to make the email 3% more polite, it 
+makes it so over the top.” 
+The Guilt of Ghost Writing. Participants expressed concerns 
+about the authenticity and superfciality of interpersonal communi-
+cation when using AIMC. PilotA, for example, argued that manually 
+crafting a message provides a more genuine expression, stating, 
+“I always feel that when I’m contacting a friend or a family mem-
+ber, there’s more sincerity if I type it myself compared to having AI 
+generate or revise” (pilotA). Other participants agreed, saying they 
+want to be “[my] authentic self to give my friends and my family my 
+own genuine response” (P14) and that they “wouldn’t want to change 
+it. I would still keep my own style” (P4-e). This led participants to 
+feel conficted or guilty about using AIMC tools for interpersonal 
+communication, which participant P3 described as “cheating.” An-
+other explained that using any AI as a substitute for the user’s own 
+voice would be inauthentic, regardless of the system’s capabilities,. 
+They said, “I think it is smart enough and learning enough to know 
+how to create diferent types of speech. But it still feels weird, well, 
+CHI ’24, May 11–16, 2024, Honolulu, HI, USA Fu et al. 
+it’s not authentic. So I think no matter it’s level of ability, it couldn’t 
+make things more authentic for me” (P5). Some participants said 
+that providing sufcient direction to the tool alleviated this guilt, 
+because the AI would be “helping me, but not replacing me” (P12-e). 
+Similarly, participant P9 described their approach, saying, “I will 
+pick up the lines that I really like from the response and then I’ll add 
+it to my message just to make it sound more personalized.” After a 
+week of use, one participant changed his view and explained, “At 
+the beginning when we frst interviewed, I was like, ‘I would never 
+want to do that cause it would feel inauthentic. ’ And I realized like 
+after doing it, because I was still the one crafting the text, it actu-
+ally didn’t feel that inauthentic to use an AI” (P5-e). Despite these 
+counterexamples, many participants felt that the use of AIMC tools 
+precluded using an authentic voice. 
+4.3 Where AIMC Can (and Cannot) Support 
+Interpersonal Communication 
+Figure 3: User satisfaction scores with diferent communica-
+tion stakes and relationship dynamics. 
+After our initial analysis and discussion of the qualitative data, 
+we found that participants’ messages clustered into two categories 
+along each of two axes: frst, whether the communication stakes 
+were high or low, and second, whether their relationship with their 
+communication partner was formal or informal (see table 1 and 2). 
+We found [N=129 (56.8%)] of messages were sent in a formal, high-
+stakes context, [N=29 (12.8%)] of messages were sent in an informal, 
+high-stakes context, [16 (7.0%)] in a formal, low-stakes context, and 
+[53 (23.3%)] in an informal, low-stakes context. We found diferences 
+in participants’ satisfaction with the fnal AI output as a function 
+of both communication stakes and relationship type. 
+For “Communication Stakes, ” the high-stakes messages generally 
+reported a higher median experience satisfaction score (median =8.0, 
+
+± 2.9). Similar trends were observed for “Relationship Dynamic, ” 
+where messages sent to professional relationships reported higher 
+experience satisfaction scores (median =8.0, mean=7.6 ± 2.3) than 
+intimate relationships (median =8.0, mean=6.3 ± 2.8). Specifcally, 
+we ran a GLMM with “Communication Stakes” and “Relationship 
+Dynamic” as the main factors. Our results indicate the signifcance 
+of “Relationship Dynamic” (2 (1) = 4.4, < 0.05), but not “Com-
+munication Stakes” or their interaction. 
+4.3.1 Usefulness in Formal Contexts. Participants’ qualitative re-
+sponses refected some of the reasons for these distinctions. They 
+disproportionately expressed appreciation for AIMC tools in formal 
+contexts, saying, for example, that tone adjustments from AIMC 
+were very useful when messaging “a teacher or a recruiter” (P12-e) 
+and “for professional communication” (P14). Participants felt that 
+AIMC support was particularly helpful in formal environments 
+
+articulated that in “professional settings, we all have an understanding 
+that our relationships are diferent, and there’s more purpose, ” making 
+it possible for AIMC to do “a good job of expressing professionalism” 
+(P5). 
+Participants reported that AIMC tools are efective in supporting 
+formal interactions in both high- and low-stakes contexts. One 
+participant explained that the tools are benefcial “in the more pro-
+fessional context [when] there’s maybe higher stakes and you want 
+to make sure everything is properly structured and articulated” (P7). 
+Another described the value of using AIMC tools to message pro-
+fessional contacts “when the stakes were higher” (P12-e). Other par-
+ticipants described AIMC tools’ efectiveness in low-stakes, formal 
+interactions. They described the support they had received for low-
+stakes messages in formal contexts, saying things like, “I did like 
+the overall edit that it gave me, I felt like it did add more confdence 
+and friendliness to my text” (P5-s). Other participants said that they 
+were “pretty satisfed with the answer with the right emojis, ” (P4-s) 
+to co-workers, and that the AI made them “seem more excited and 
+approachable, which is a good habit for sending messages on text, 
+particularly since I mostly work with this person remotely” (P8-s). 
+4.3.2 Intrusiveness in Informal, Low-Stakes Contexts. In informal, 
+low-stakes contexts, participants saw little need for AIMC tools 
+and envisioned them as more disruptive than helpful. P4-e spoke 
+of their communication with close family, saying, “I wouldn’t want 
+
+emphasized the importance of spontaneity in low-stakes, informal 
+contexts, saying, “I type a message and I just send it. I don’t think 
+twice if it’s a casual message. ” Participants P5 and P13 echoed this 
+sentiment, mentioning that they “didn’t feel it [using AIMC tools] 
+was necessary” (P5) and “didn’t fnd it important to pay attention 
+to all aspects” (P13) when the communication was in a low-stakes, 
+informal context. 
+The underlying reason for this preference seems to be a desire 
+for authentic interactions, unaltered by an outside mediator. Partici-
+pants mentioned “I need to show my own identity” (P11), and “in my 
+day-to-day interactions or in my genuine connections, I don’t want 
+any flter,” highlighting the importance of genuinity for participants. 
+Participants also explained that they do not feel the need to aim 
+for perfect communication in this context, saying things like, “in 
+casual interactions, it’s just more fuid, and whatever comes to your 
+mind, it’s less important to be perfectly structured” (P7). 
+For two use cases, participants found some utility in using AIMC 
+for informal, low-stakes contexts: adding appropriate emojis (P4, 
+P14, P3), and checking mistakes during hasty communication (P9). 
+However, participants also noted that AIMC often generated an 
+From Text to Self: Users’ Perception of AIMC Tools on Interpersonal Communication and Self CHI ’24, May 11–16, 2024, Honolulu, HI, USA 
+Table 1: Communication spaces categorized by communication stakes (high, low). 
+Communication Stakes 
+The level of risk and potential outcome associated with the communication between the user and a recipient. 
+Category 
+High Stakes 
+Defnition 
+Communication involves signifcant risks and 
+potential outcomes. 
+Example 
+Expressing that I’m ashamed; trying to restore 
+trust in a friendship. 
+Low Stakes Communication involves minimal risk and 
+impact. 
+Asking parents where they are going on a trip; 
+making casual event plans. 
+Table 2: Communication spaces categorized by relationship dynamics (formal, informal). 
+Relationship Dynamics 
+The nature and closeness of the relationship between two parties. 
+Category Defnition Example 
+Formal Governed by workplace norms, roles, and 
+responsibilities, typically avoid personal sharing. 
+Messaging a potential landlord about 
+renting an apartment; cold email a 
+recruiter. 
+Informal Characterized by casual language, emotional 
+closeness, personal sharing and fewer boundaries. 
+Messaging a friend about losing a wallet. 
+excessive number of emojis and expressed concern that generic 
+emoji suggestions may not be well-received (P7, P10). 
+4.3.3 Mixed Efects in Informal, High-Stakes Contexts. Participants 
+expressed diverse opinions about the use of AIMC tools in informal, 
+high-stakes contexts. In these instances, they, for example, had 
+online conversations with family or housemates about fnancial 
+defcits, apologized to friends for inappropriate social behavior, and 
+expressed empathy in emotionally fraught scenarios (see fgure 4). 
+Participants explained that these high-stakes interactions required 
+thoughtful communication, saying things like, “If your friend is a 
+manager at some company and you are seeking help for a referral, 
+you cannot just write casually to him” (P15). Participants expressed 
+conficting attitudes regarding AIMC’s role in formal high-stakes 
+communication. P10 expressed a clear aversion: “I would literally 
+hate if someone used AI to try to reject me romantically.” On the 
+contrary, P12 suggested that in emotionally charged situations like 
+a falling-out between friends, AIMC could help craft a more careful 
+response. Participant P4 also mentioned, “If you’re in some friendship 
+difculties and you don’t know how to handle it, I think ChatGPT will 
+be a great to give you some ideas on how to give you answers to reply” 
+(P4). Other participants agreed, explaining that AIMC tools could 
+play the role of a wise friend: 
+“So previously I would just rather rely on my my closest 
+friends, I would ask them, Hey, how do I respond to this? 
+What do you think is a nice way to turn it down without 
+sounding rude, but now I just might ask ChatGPT and 
+not bug my friends that much” (P9). 
+These fndings suggest an opportunity for AIMC tools to support 
+informal, high-stakes conversations in some instances, but they 
+also demonstrate the delicate nature of these interactions, which 
+participants said require both authenticity and thoughtfulness com-
+munication. 
+4.4 Users’ Speculations about the Long-term 
+Use of AIMC 
+Impact on Communication Style. Participants speculated about 
+the potential for long-term changes to their communication style as 
+a result of using AIMC tools, as they reported noticing short-term 
+changes after just a week of use in the study. Participant P8, who 
+had never used AIMC for interpersonal communication, noticed the 
+tool “has defnitely changed my voice” in certain situations after just 
+one week of use. Participant P3 compared the process to introducing 
+“new habits and new things” to a baby and observed changes in their 
+texting style, including increased use of emojis. Another participant 
+confrmed the tool had already infuenced their writing style by 
+saying, “It’s not a hypothesis for me anymore. It already happened 
+or infuenced my writing style. I defnitely expect it will change style 
+more in the future” (P13). 
+Some participants attributed these shifts to their self-refection 
+while using AIMC tools. Participant P12-s found it helpful to “be 
+critical about things I’d change or keep” by refecting on the output 
+from ChatGPT. P8-s reported using AIMC tools to word a message 
+to their mother more kindly rather than writing in their usual 
+“passive-aggressive” style. 
+Impact on Self-Perception and Identity. Most participants also 
+predicted that long-term use of AIMC tools would infuence other 
+aspects of their self-presentation, identity, or attitudes. P14 specu-
+lated: 
+“If you’re responding to a message more supportively, 
+I think in the long run you’re actually conditioning 
+yourself somewhat to make yourself think you’re a more 
+supportive person. That defnitely doesn’t come, like, 
+with a one or once or twice type of a text. But I think in 
+the long run, if you consistently do that, then you will 
+start to alter your self-perception in a way that mirrors 
+CHI ’24, May 11–16, 2024, Honolulu, HI, USA Fu et al. 
+Figure 4: Four communication spaces: formal low-stakes, formal high-stakes, informal low-stakes, and informal high-stakes. 
+the types of responses that the AI is generating for you” 
+(P14). 
+Others were less convinced that the tools would have such a dra-
+matic efect, saying things like, “I feel like it [AIMC] won’t change 
+the personality. I wouldn’t say. I think for me, personality is something 
+that is kind of inherent” (P4-e). 
+Participants were mixed in their attitudes toward potential changes. 
+P14 was optimistic, stating the tool “brings out a lot of sides to you 
+
+felt change “might actually be happening subconsciously. I’m using 
+it every day. So I’m sure it, it, it will defnitely impact my personality” 
+(P11). Some participants expressed concerns about the potential 
+for long-term erosion of personal agency, saying things like, “[it’s] 
+kind of like we are being controlled by their [suggested] emotional 
+expressions” (P6). Thus, many participants’ short-term experiences 
+with AIMC tools left them with the impression that continuing 
+to use the tools would gradually shape how they engage with the 
+world, leading to internalized changes. Participants saw human 
+agency as critical and hoped for a world where these changes were 
+driven by human judgment. 
+Overreliance on AIMC Tools. Across participants, a common con-
+cern was the fear of becoming too dependent on AIMC, which 
+some believed could result in intellectual stagnation. Participant 
+P15’s observation encapsulated this concern: “I feel like it makes you 
+dumb. . . if you are fully dependent on ChatGPT, it makes you dumb. 
+You’re not using your brain sometimes.” (P15). Another participant 
+From Text to Self: Users’ Perception of AIMC Tools on Interpersonal Communication and Self CHI ’24, May 11–16, 2024, Honolulu, HI, USA 
+similarly acknowledged becoming “over-reliant” on AI for writing 
+tasks because, “what I did right now is I just write whatever main 
+message I want to convey in the email and I would just leave the 
+rest to AI” (P13). The concern extended to the potential for long-
+term infuence, as participant P15 explicitly worried, “After one 
+month, you’ll become dumb,” while participant P9 worried about 
+what would happen if services like ChatGPT or GrammarlyGo were 
+suddenly no longer available. 
+This concern about dependency also appeared in participants 
+worrying about transferability to the real-world face-to-face inter-
+actions. Participant P9 pointed out that while AIMC makes you 
+sound “professional on the text,” it could create a disparity in how 
+you sound in person by mentioning, “I worry about that this sounds 
+too good on paper, will you be able to deliver in person?” (P9-e). Others 
+also echoed this sentiment, worrying about a potential “disconnect” 
+(P7-e), “diference ” (P10), between online and ofine communication 
+due to reliance on AIMC. 
+However, this concern about dependency coexisted with a recog-
+nition of AIMC’s educational potential. Participant P2 noted that 
+despite initial reservations, the tool had “simultaneously been a little 
+bit educational”. Similarly, although participant P4 worried about 
+becoming “super dependent” on AIMC tools, but also appreciated 
+the opportunity for learning efcient communication. This duality 
+was echoed well by another participant by mentioning “I’m really 
+worried that I’m dependent on these tools, but I’m also happy that 
+I’m learning on my way” (P3-e). 
+4.5 Design Feedback and Suggestions from 
+Participants 
+Participants expressed diverse preferences for the roles they want 
+AIMC to adopt in their interpersonal communication and suggested 
+multiple design features. We described their feedback and sugges-
+tions below. 
+4.5.1 Global Customization and Real-Time Contextual Support. 
+They advocated for customization options that would allow AIMC 
+to serve diferent functions, such as grammar correction or com-
+munication coaching. One participant(P12-e) took this further by 
+suggesting creating multiple user profles to suit diferent communi-
+cation scenarios, like work mode or personal mode, thus advocating 
+for global customization of AIMC personas. 
+In addition real-time, in-the-moment support was a recurring 
+theme among the participants. Participants stressed the importance 
+of context, arguing that it is “necessary for that whole understand-
+ing”(P5-e). Participants suggested that AIMC could analyze the 
+previous message or email threads to predict possible responses 
+during real-time communication. 
+Participants also highlighted the need for an intuitive and sim-
+plifed user interface to minimize mental load during real-time 
+communication. Participant P7-e appreciated quick and efcient 
+suggestions, like to “proceed without having to go through all these 
+[selections],” indicating that real-time support should be straight-
+forward to use. 
+4.5.2 Preserving and Enhancing Individual Communication Style. 
+Several participants valued their unique communication styles and 
+suggested AIMC should enhance but not replace their personal 
+styles.
+ They mentioned something like, “I would like to supply it 
+[AIMC] with a bunch of my own texts, so that it could learn specifc 
+words and specifc styles that I would tend to use. It’s not like something 
+completely alien to me,” (P5-e), and “I found that I want it to sound 
+more like me but better in most contexts” (P9-e). 
+4.5.3 Control over Message Length and Intensity. As mentioned in 
+section 4.2, verbosity is a prominent problem of current AIMC tools. 
+Participant suggested they wanted to control the length of output. 
+They mentioned “the message length really mattered, which really 
+afected what I felt” (P7-e). Similarly, as As mentioned in section 4.2, 
+extreme expressions output from AIMC leads to low satisfaction. 
+Participants also called for the ability to fne-tune tone intensity of 
+messages. 
+4.5.4 Tone and Voice Analysis. Participants expressed a desire for 
+tools that analyze the tone and language from the perspective of 
+the message recipient. Participant P10 said, “I would love to hear 
+like what my tones sound like as well as the recipients. . . Well, ’cause 
+I would always like want to know how my stuf would be received.” 
+4.5.5 Tracking Progress Toward Communication Goals. Participants 
+also proposed a feature to track user progress toward specifed com-
+munication goals. Participant P4-e recommended periodic reports 
+that show improvements over time, providing users with a tangible 
+sense of their communication growth and increase user agency. 
+4.5.6 Explainability and Educational Features. Participants expressed 
+a keen interest in understanding the mechanics of AIMC tools. For 
+instance, P4-e said, “I really want to know how it worked. I have 
+this text and then how they really make it very good.” Participant 
+P13 appreciated the explanation function of an AIMC tool they 
+used by saying “And also the [AIMC tool] output will give me not 
+only the refned email, but also how they did it. ” Participant P4-e 
+also emphasized the importance of examples to help users grasp 
+how diferent parameters function, stating, “I think having exam-
+ples will be nice. I have this text and then I use all these parameters, 
+and then if you can give me an example of it, I kind of understand 
+the parameters.” P1 summed up the educational potential of these 
+explainability features by pointing out, “I think the biggest feature 
+would just be users would be able to learn from using that tool or 
+that functionality.” These comments illustrate a consensus among 
+participants for AIMC designs to be not just explainable but also 
+educational, ofering users insights into both the ’how’ and ’why’ 
+of efective communication. 
+5 DISCUSSION 
+5.1 Design Implications for AIMC in Supporting 
+Interpersonal Communication 
+Our study reveals a generally positive user experience with AIMC 
+tools for interpersonal communication. Participants, some of whom 
+were initially skeptical or unfamiliar with AIMC, expressed a shift 
+in their attitudes. They saw numerous benefts including reduced 
+communication anxiety, enhanced willingness to communicate, im-
+proved communication quality, and support in navigating cultural 
+and linguistic diferences. Despite the positive experiences, the 
+study participants expressed concerns about various drawbacks in 
+the current AIMC tool. Given these benefts and challenges, future 
+CHI ’24, May 11–16, 2024, Honolulu, HI, USA Fu et al. 
+AIMC designers should consider building intuitive and simple tools, 
+scafolding user experiences and helping users build mental models 
+in understanding AIMC’s role, for example, through providing well-
+designed constrained choices and by providing comprehensible 
+feedback to align with users’ communication goals. 
+Across participants, we found users value their unique personal 
+styles, and expressed the willingness use AIMC to align and enhance 
+these styles. Any signifcant deviation , such as extreme tonal in-
+tensity or unnatural output from AIMC, led to dissatisfaction. Most 
+were open to sharing conversational data for more personalized 
+AIMC experiences. We also noted the tension between participants’ 
+concern that AIMC representing them inauthentic by using the 
+language they never would say and their appreciation for AIMC’s 
+ability to suggest appropriate words and expressions. We recom-
+mend that designers focus on ofering user system input options to 
+help AIMC better capture users’ nuanced intentions. For instance, 
+an “explorer” mode could generate and present various alternative 
+communication output options, while a "personalized" mode could 
+align AIMC’s output with the user’s own communication style. 
+In addition, we also identifed the design dichotomy between 
+global customization and real-time support. Global customization 
+acts as a baseline, refecting users’ general communication styles 
+and goals, whereas real-time support allows fne-tuning to ft di-
+verse communication contexts and ofers specifc communication 
+instructions. Similar features have been launched by AIMC tools 
+in the market since our study commenced. For instance, ChatGPT 
+rolled out its "Custom Instruction" feature 4, and the Chrome ex-
+tension Sider.ai 5 integrated options for format (email, message, 
+twitter, etc.) and length (short, medium, long). 
+Along similar lines, we recommend designers to consider addi-
+tional parameters such as power dynamics between communication 
+parities, adjacency pairing [29], and recipient group size. Future 
+research is needed to explore 1) whether and how LLMs can inter-
+pret these parameters for desired output, 2) how their inclusion 
+could afect user experience, and 3) how to incorporate these de-
+sign elements in both global customization and real-time support 
+features. 
+5.2 Design Spaces of AIMC tools for 
+Interpersonal Communication 
+Our interpersonal communication is shaped by relationship dynam-
+ics, including factors like familiarity, trust, emotional connection, 
+and power diferentials. These elements guide our choice of words 
+and language styles, how we convey information, express feel-
+ings, and manage conficts, afecting both in-person and online 
+exchanges. Likewise, the stakes in communication also play a cru-
+cial role. For instance, high-stakes conversations, often marked by 
+intense emotions and varied opinions [34], require elevated meta-
+cognition and emotional control. Without adequate training and 
+efective communication tools, individuals may default to responses 
+driven by instinctual fght-or-fight reactions, potentially harming 
+interpersonal relationships. 
+Our study, integrating interview and diary survey data, cate-
+gorizes communication into four communication spaces based on 
+4ChatGPT release note 
+5Sider.ai 
+these dimensions: formal high-stakes, formal low-stakes, informal 
+high-stakes, and informal low-stakes. 
+Figure 5: Diferent roles of AIMC in four communication 
+spaces: secretary, optimizer, tone checker, and communica-
+tion coach. 
+5.2.1 Formal Communication Spaces: High-Stakes and Low-Stakes. 
+We fnd two formal communication spaces where AIMC tools excel 
+in supporting interpersonal communication: formal high-stakes 
+and formal low-stakes. Consistently, users reported satisfaction 
+in leveraging AIMC tools for these scenarios, aligning with prior 
+studies. The emergence of AIMC tools aimed at improving com-
+munication in these spaces is noteworthy. For instance, healthcare 
+professionals found ChatGPT valuable for communicating complex 
+and sensitive information to patients, enhancing overall patient 
+experience [23]. Similarly, numerous resume builder tools enable 
+users to build “professional-looking resumes in no time” [1]. 
+Our study shows that during formal communication, users seek 
+assistance that not only improves their writing but also aligns with 
+their personal style. They prefer to avoid the mechanical and generic 
+responses associated with AI. This preference highlights a discon-
+nect in understanding. For example, though prior research indicates 
+that AI-enhanced resumes may increase job seekers’ chances of be-
+ing hired [45], the widespread adoption of AIMC in formal writing 
+raises unanswered questions about potential biases of recruiters 
+against AI-assisted applications. These concerns may stem from 
+issues related to trust [21, 24] and lack of personalization. 
+During formal, low-stakes communication, users are more sensi-
+tive to tools’ ability (or inability) to align with their personal style, 
+often through syntactic habits like using lowercase letters or emojis. 
+In these instances, users also express a need for fast communica-
+tion, suggesting a demand for AI tools that ofer personalized quick 
+responses, auto-correction, and efcient AI-mediated voice-to-text 
+interaction. 
+Our study also reveals that, in many situations, there are no-
+table subcategories within the broader categories of “formal” and 
+“informal” relationships. This variation often depends on the na-
+ture of the relationship (e.g., a relationship with coworker vs. a 
+boss) and organizational context (e.g., a small teams vs. a large 
+From Text to Self: Users’ Perception of AIMC Tools on Interpersonal Communication and Self CHI ’24, May 11–16, 2024, Honolulu, HI, USA 
+corporate group). Current AIMC tools often lack the subtlety to 
+navigate these nuances, typically ofering generic “professional” 
+or “formal” prompt suggestions without considering the intricate 
+levels of formality. 
+Therefore, we propose that AIMC tool designers focus on 1) 
+building customization features tailored for various use-cases in 
+the formal communication space, and 2) provide nuanced controls 
+for tone and message length. To support formal, high-stakes commu-
+nication, AIMC tools can function as a “communication optimizer,” 
+enhancing clarity and expression, while in formal low-stakes scenar-
+ios, they can serve as a “communication secretary,” which provides 
+functions for personalized, quick writing assistance. 
+5.2.2 Informal Low-Stakes Communication Space: A Balance of Au-
+thenticity and Expediency. Our results indicate that users generally 
+do not perceive a need for AIMC tools in informal low-stakes com-
+munication. Writing messages with AIMC in this context is often 
+considered inappropriate and can lead to ridicule. For instance, a 
+prominent tennis player faced criticism from his Twitter audience 
+for allegedly using ChatGPT to post a congratulatory note to a 
+fellow top player [3]. Our participants expressed a desire to main-
+tain their individuality, authenticity, and unique communication 
+styles. However, they also acknowledged instances where quick, 
+pre-formatted responses could be benefcial. For example, AIMC 
+tools could ofer rapid replies based on the communication context 
+or conduct tone checks to prevent hastily sent, unintentionally 
+uncivil messages [44]. Therefore, in this space, AIMC may function 
+as both a “communication expediter” and a “communication tone 
+checker. ” 
+5.2.3 Informal High-Stakes Communication: Navigating Nuance and 
+Sensitivity. Informal, high-stakes communication is perhaps the 
+most intimate and nuanced context for interpersonal communi-
+cation. People use computer-mediated communication (CMC) for 
+this type of communication, for example, announcing breakups 
+through social media posts or changing their relationship status 
+on Facebook [13]. There is a growing trend to seek online com-
+munication support, with an enormous amount of communication 
+advice available on topics ranging from how to talk about breakups 
+to discussing fnancial issues, sending grief messages, delivering 
+layof notices, and handling rebellious teens. 
+Our research shows that participants are open to consulting 
+AIMC tools in this context, which they likened the experience to 
+consulting a friend for advice on navigating high-stakes messages, 
+but they resist the idea of AI crafting responses. Our results suggest 
+that designers will best support these communication scenarios 
+if they prioritize users’ autonomy and ofer multiple alternatives 
+and neutral commentary about each. Additionally, AIMC tools can 
+leverage the vast knowledge base of relationship science to scaf-
+fold users in better understanding their communication goals and 
+strategies. Our results also suggest AIMC tools can bolster users’ 
+confdence and willingness to engage in this challenging commu-
+nication context. Therefore, designers should focus on providing 
+validation and educational feedback, such as detailed explanations 
+and coaching, to support users in crafting their communication. 
+Finally, since informal, high-stakes communication often in-
+volves strong emotions and varied opinions [34], AIMC tools also 
+can ofer refection and support for emotional regulation, contribut-
+ing to users’ well-being. In this space, AIMC can serve as a “com-
+munication coach. ” 
+5.3 Long-Term Efects of AIMC Use 
+We are formed by the language we use. The concept of linguistic 
+relativity, or the Sapir-Whorf Hypothesis [26], argues that the lan-
+guage we speak signifcantly impacts our cognitive processes. Nu-
+merous studies support the notion that our choice of words reveals 
+essential aspects of our social and psychological states [36]. These 
+choices are often not random; patterns in language use can uncover 
+our thoughts, emotions, and even personality traits [9, 35, 43]. 
+There is good reason to believe by changing our language used 
+in interpersonal communication can change how we interact with 
+each others and infuence our self-perceptions. Theories like self-
+perception theory suggest that individuals form attitudes based on 
+observed behavior [6]. Similarly, the Proteus Efect posits that our 
+behavior can be infuenced by our digital self-representation [51]. 
+And CMC has been shown to induce identity shifts [11]. 
+Building on this, as online interpersonal communication becomes 
+increasingly supported by AIMC tools, they could act as catalysts for 
+change. These changes may extend beyond language styles to also 
+infuence individuals’ identity, self-perception, and potentially even 
+personality. Our exploratory study provides several indications that 
+these shifts are already underway due to AIMC tool usage. Partici-
+pants noted changes in their word choices, grammar, and language 
+compared to their pre-AIMC communication. While participants 
+expressed mixed feelings about long-term impacts—ranging from 
+fear of over-dependence to optimistic anticipation—there was a gen-
+eral consensus that AIMC use will likely have some efect. Based 
+on our fndings, we identify several design suggestions related to 
+the long-term AIMC efect on individuals that HCI community can 
+explore further: 
+• Balancing Learning and Dependency: Exploring how to 
+mitigate the risk of over-dependence on AIMC while maxi-
+mizing learning opportunities. 
+• Supporting and Augmenting Self-Expression: Support-
+ing and augmenting users’ personal styles and self-expression 
+rather than replacing with automation. 
+• Including Feedback and Refection Mechanisms: Imple-
+menting intentional interventions with metrics and feedback 
+to empower AIMC users be more efectively and mindfully. 
+• Considering Diferent Demographics: Addressing difer-
+ent needs of diferent populations such as children, teenagers, 
+mental health patients, and non-native speakers. 
+• Designing for Transferable Learning: Facilitating the 
+transfer of learned skills from online to ofine communica-
+tion. 
+In our study, we recognize the uncertainty surrounding AIMC’s 
+long-term infuence on users. Technologies often unintentionally 
+mold human behavior and interactions. This fact emphasizes the 
+need for in-depth research into how AIMC tools may infuence 
+people over time. The potential for AIMC tools to shape our future 
+selves warrants thorough investigation and calls for a commitment 
+to research and design practices that prioritize ethical considera-
+tions and the long-term benefts of AIMC tools. 
+CHI ’24, May 11–16, 2024, Honolulu, HI, USA Fu et al. 
+5.4 Limitations and Future Work 
+We recognize several limitations in our study. First, although some 
+participants used integrated writing companions like the Gram-
+marly desktop app, for many participants, who had to open a new 
+browser window to access AIMC services like ChatGPT and Quill-
+bot, their user experience might have been compromised. Second, 
+the study relies on self-reported data, raising concerns about selec-
+tion bias. Participants may have selectively reported specifc types 
+of communication, possibly omitting informal or brief exchanges, 
+thereby skewing the dataset. Third, the duration of our diary study 
+was limited to one week, and participants would almost certainly 
+learn more about the potential long-term efects of using AIMC 
+tools had the study continued over a longer period of time. Fourth, 
+although we collected 274 daily survey entries from participants, 
+the small number of participants is a limitation of our study. Finally, 
+while participants’ commonly used AIMC tools were collected in 
+the screening survey and detailed in Table 3, we did not specifcally 
+gather information on the tools used by participants during the 
+diary study. We noted from the exit interview that most of our par-
+ticipants used ChatGPT (both paid and unpaid versions), but we did 
+not have specifc question probing which tool they used for each 
+diary entry. We acknowledge that the majority use of ChatGPT may 
+bias our results, and diferent AI models may behave diferently. 
+Future research could employ in-situ data collection methods to 
+capture a broader range of user communications. Additionally, co-
+design sessions with users to develop AIMC tools that better align 
+with their specifc goals and needs would be a valuable complement 
+to the data presented here. 
+6 CONCLUSION 
+Using mixed-methods, we conducted a one-week diary and inter-
+view study to understand users’ experiences using AIMC tools 
+for interpersonal communication. Our research reveals that users 
+generally appreciate AIMC assistance, noting advantages such as 
+increased confdence and support for fnding the words to express 
+themselves with precision. Participants used these tools to generate 
+communication ideas, understand cross-culture communication 
+diferences, and interpret the emotions behind the messages they 
+received from others. 
+Yet, our study also highlights drawbacks of existing AIMC tools, 
+such as their tendency to generate verbose, unnatural responses 
+and overly emotional content. These problems amplify users’ con-
+cern about the authenticity of AIMC generated messages, and the 
+potential for them to become overly dependent on this technology 
+over time. 
+Additionally, we pinpointed four critical communication spaces 
+where users’ perceptions of AIMC tools diverge, categorized by 
+the level of communication stakes (high or low) and relationship 
+dynamics (formal or informal). Participants found these tools more 
+suitable for formal interactions than casual ones. They also noted 
+that this support is particularly valuable in high-stakes situations, 
+where they beneft from the tool’s coaching and content sugges-
+tions. 
+Overall, our study provides insights into how users perceive the 
+role of AIMC tools in interpersonal communication. We explore 
+users’ refections on both the short- and long-term impacts of these 
+tools and provide recommendations for designers and researchers 
+of these systems. 
+REFERENCES 
+[1] 2023. 13 Best AI Resume Builders (Updated for 2023). https://4dayweek.io/career-
+advice/best-ai-resume-builders. Accessed: 2023-12-12. 
+[2] 2023. Grammarly About Us. https://www.grammarly.com/about Accessed: 
+2023-5-28. 
+[3] 2023. Tsitsipas accused of using ChatGPT to congratulate Djokovic after RG 
+win. https://www.tennisworldusa.org/tennis/news/Novak_Djokovic/133841/ 
+tsitsipas-accused-of-using-chatgpt-to-congratulate-djokovic-after-rg-win/. Ac-
+cessed: 2023-12-12. 
+[4] Amuseghan Sunday Adejimola. 2009. Language and communication in confict 
+resolution. Journal of law and confict resolution 1, 1 (2009), 001–009. 
+[5] Irwin Altman and Dalmas A Taylor. 1973. Social penetration: The development of 
+interpersonal relationships. Holt, Rinehart & Winston. 
+[6] D J Bem. 1967. Self-perception: An alternative interpretation of cognitive disso-
+nance phenomena. Psychol. Rev. 74, 3 (May 1967), 183–200. 
+[7] Joy Chia. 2011. Communicating, connecting and developing social capital for 
+sustainable organisations and their communities. Australasian Journal of Regional 
+Studies, The 17, 3 (2011), 330–351. 
+[8] Victoria Clarke and Virginia Braun. 2021. Thematic analysis: a practical guide. 
+Thematic Analysis (2021), 1–100. 
+[9] Lisa A Fast and David C Funder. 2008. Personality as manifest in word use: 
+correlations with self-report, acquaintance report, and behavior. J. Pers. Soc. 
+Psychol. 94, 2 (Feb. 2008), 334–346. 
+[10] Pamela Gibbons, Jon Busch, and James J Bradac. 1991. Powerful versus powerless 
+language: Consequences for persuasion, impression formation, and cognitive 
+response. Journal of Language and Social Psychology 10, 2 (1991), 115–133. 
+[11] Amy L Gonzales and Jefrey T Hancock. 2008. Identity Shift in Computer-
+Mediated Environments. Media Psychol. 11, 2 (June 2008), 167–185. 
+[12] John M. Gottman, James Coan, Sybil Carrere, and Catherine Swanson. 1998. 
+Predicting Marital Happiness and Stability from Newlywed Interactions. Journal 
+of Marriage and Family 60, 1 (1998), 5–22. 
+[13] Oliver L Haimson, Nazanin Andalibi, Munmun De Choudhury, and Gillian R 
+Hayes. 2018. Relationship breakup disclosures and media ideologies on Facebook. 
+New Media & Society 20, 5 (2018), 1931–1952. 
+[14] Jefrey T Hancock, Mor Naaman, and Karen Levy. 2020. AI-Mediated Commu-
+nication: Defnition, Research Agenda, and Ethical Considerations. J. Comput. 
+Mediat. Commun. 25, 1 (Jan. 2020), 89–100. 
+[15] William T Harbaugh, Kate Krause, and Steven J Liday. 2003. Bargaining by 
+children. University of Oregon Economics Working Paper 2002-4 (2003). 
+[16] Jess Hohenstein and Malte Jung. 2018. AI-supported messaging. In Extended 
+Abstracts of the 2018 CHI Conference on Human Factors in Computing Systems. 
+ACM, New York, NY, USA. 
+[17] Jess Hohenstein and Malte Jung. 2020. AI as a moral crumple zone: The efects 
+of AI-mediated communication on attribution and trust. Computers in human 
+behavior 106, 106190 (May 2020), 106190. 
+[18] Jess Hohenstein, Rene F Kizilcec, Dominic DiFranzo, Zhila Aghajari, Hannah 
+Mieczkowski, Karen Levy, Mor Naaman, Jefrey Hancock, and Malte F Jung. 
+2023. Artifcial intelligence in communication impacts language and social 
+relationships. Sci. Rep. 13, 1 (April 2023), 5487. 
+[19] WI Is and WI Matters. 2019. Social-emotional learning. USA: Committee for 
+Children (2019). 
+[20] Maurice Jakesch, Advait Bhat, Daniel Buschek, Lior Zalmanson, and Mor Naaman. 
+2023. Co-Writing with Opinionated Language Models Afects Users’ Views. In 
+Proceedings of the 2023 CHI Conference on Human Factors in Computing Systems 
+(Hamburg, Germany) (CHI ’23, Article 111). Association for Computing Machinery, 
+New York, NY, USA, 1–15. 
+[21] Maurice Jakesch, Megan French, Xiao Ma, Jefrey T Hancock, and Mor Naaman. 
+2019. AI-Mediated Communication: How the Perception that Profle Text was 
+Written by AI Afects Trustworthiness. In Proceedings of the 2019 CHI Conference 
+on Human Factors in Computing Systems. ACM, New York, NY, USA. 
+[22] Mark L. Knapp, Anita L. Vangelisti, and John P. Caughlin. 2014. Interpersonal 
+Communication and Human Relationships (7 ed.). Pearson. 
+[23] Gina Kolata. 2023. When Doctors Use a Chatbot to Improve Their Bedside Manner. 
+The New York Times (June 2023). 
+[24] Yihe Liu, Anushk Mittal, Diyi Yang, and Amy Bruckman. 2022. Will AI Console 
+Me when I Lose my Pet? Understanding Perceptions of AI-Mediated Email Writ-
+ing. In Proceedings of the 2022 CHI Conference on Human Factors in Computing 
+Systems (New Orleans, LA, USA) (CHI ’22, Article 474). Association for Computing 
+Machinery, New York, NY, USA, 1–13. 
+[25] LivePerson. 2017. Gen Z and Millennials now more likely to communicate with 
+each other digitally than in person. 
+[26] J.A. Lucy. 2001. Sapir–Whorf Hypothesis. In International Encyclopedia of the 
+Social & Behavioral Sciences, Neil J. Smelser and Paul B. Baltes (Eds.). Pergamon, 
+From Text to Self: Users’ Perception of AIMC Tools on Interpersonal Communication and Self CHI ’24, May 11–16, 2024, Honolulu, HI, USA 
+
+[27] Carolyn Mair. 2012. Using technology for enhancing refective writing, metacog-
+nition and learning. Journal of Further and Higher Education 36 (2012), 147 – 167. 
+
+[28] Jennifer McCormick, Anne L Hafner, and Michelle Saint Germain. 2013. From 
+High School to College: Teachers and Students Assess the Impact of an Exposi-
+tory Reading and Writing Course on College Readiness. Journal of Educational 
+Research and Practice 3, 1 (2013), 30–49. 
+[29] Hannah Mieczkowski, Jefrey T Hancock, Mor Naaman, Malte Jung, and Jess 
+Hohenstein. 2021. AI-Mediated Communication: Language Use and Interpersonal 
+Efects in a Referential Communication Task. Proc. ACM Hum.-Comput. Interact. 
+5, CSCW1 (April 2021), 1–14. 
+[30] Selina LP Mushi. 2000. Parents’ role in their children’s language acquisition. 
+Educational Resources Information Center (ERIC) (2000). 
+[31] David Myers and Jean Twenge. 2021. Social Psychology (14 ed.). McGraw-Hill 
+Education, Columbus, OH. 
+[32] Meltem Paksoy, Fikret Soyer, and Fehmi Çalik. 2017. The impact of managerial 
+communication skills on the levels of job satisfaction and job commitment. journal 
+of new results in science 14 (2017), 642–652. https://api.semanticscholar.org/ 
+
+[33] Faustina Amponsah Partey, Rosemary Gifty Addo-Danquah, Lucy Korkoi Bonku, 
+and Kwasi Sarfo-Adu. 2018. Investigating Unconventional Abbreviations In Sms 
+Texts. International Journal of Applied Linguistics and English Literature 7 (2018), 
+
+[34] K. Patterson, J. Grenny, R. McMillan, and A. Switzler. 2011. Crucial Conversations 
+Tools for Talking When Stakes Are High, Second Edition. (2011). https://books. 
+google.com/books?id=SDXVHRSFVMoC 
+[35] James W Pennebaker, Ryan L Boyd, Kayla Jordan, and Kate Blackburn. 2015. The 
+development and psychometric properties of LIWC2015. Technical Report. 
+[36] James W Pennebaker, Matthias R Mehl, and Kate G Niederhofer. 2003. Psycho-
+logical aspects of natural language. use: our words, our selves. Annu. Rev. Psychol. 
+54 (2003), 547–577. 
+[37] Mary Beth Pinto and Jefrey K. Pinto. 1990. Project team communication and 
+cross-functional cooperation in new program development. Journal of Prod-
+uct Innovation Management 7, 3 (1990), 200–212. https://doi.org/10.1016/0737-
+6782(90)90004-X 
+[38] Ritika Poddar, Rashmi Sinha, Mor Naaman, and Maurice Jakesch. 2023. AI Writing 
+Assistants Infuence Topic Choice in Self-Presentation. In Extended Abstracts of 
+the 2023 CHI Conference on Human Factors in Computing Systems (CHI EA ’23, 
+Article 29). Association for Computing Machinery, New York, NY, USA, 1–6. 
+[39] Marília Prada, David L. Rodrigues, Margarida Vaz Garrido, Diniz Lopes, 
+Bernardo P. Cavalheiro, and Rui Gaspar. 2018. Motives, frequency and attitudes 
+toward emoji and emoticon use. Telematics Informatics 35 (2018), 1925–1934. 
+
+[40] Rahul Roy-Chowdhury. 2023. Ushering in a New Era of Communication Assis-
+tance With GrammarlyGO. https://www.grammarly.com/blog/grammarlygo-
+augmented-intelligence/. Accessed: 2023-5-28. 
+[41] Marc Smith, Jonathan J Cadiz, and Byron Burkhalter. 2000. Conversation trees and 
+threaded chats. In Proceedings of the 2000 ACM conference on Computer supported 
+cooperative work. 97–105. 
+[42] Adriana Solovei and Bas van den Putte. 2020. The efects of fve public information 
+
+
+[43] Yla R Tausczik and James W Pennebaker. 2010. The Psychological Meaning of 
+Words: LIWC and Computerized Text Analysis Methods. J. Lang. Soc. Psychol. 
+29, 1 (March 2010), 24–54. 
+[44] R.H. Thaler and C.R. Sunstein. 2008. Nudge: Improving Decisions about Health, 
+Wealth, and Happiness. Yale University Press. https://books.google.com/books? 
+id=dSJQn8egXvUC 
+[45] Emma van Inwegen, Zanele Munyikwa, and John J Horton. 2023. Algorithmic 
+writing assistance on jobseekers’ resumes increases hires. SSRN Electron. J. 
+(2023). 
+[46] Joseph B Walther. 1996. Computer-mediated communication: Impersonal, in-
+terpersonal, and hyperpersonal interaction. Communication research 23, 1 (Feb. 
+1996), 3–43. 
+[47] Paul Watzlawick, Janet Beavin Bavelas, and Don D Jackson. 2011. Pragmatics of 
+human communication: A study of interactional patterns, pathologies and paradoxes. 
+WW Norton & Company. 
+[48] Daphne Weiss, Sunny X Liu, Hannah Mieczkowski, and Jefrey T Hancock. 2022. 
+Efects of using artifcial intelligence on interpersonal perceptions of job appli-
+cants. Cyberpsychol. Behav. Soc. Netw. 25, 3 (March 2022), 163–168. 
+[49] Jason S Wrench, Narissra M Punyanunt-Carter, and Katherine S Thweatt. 2020. 
+Interpersonal communication: A mindful approach to relationships. (2020). 
+[50] Keith Owen Yeates, Lynn Hickey Schultz, and Robert L Selman. 1991. The 
+development of interpersonal negotiation strategies in thought and action: A 
+social-cognitive link to behavioral adjustment and social status. Merrill-Palmer 
+Quarterly (1982-) (1991), 369–405. 
+[51] Nick Yee and Jeremy Bailenson. 2007. The Proteus Efect: The Efect of Trans-
+formed Self-Representation on Behavior. Hum. Commun. Res. 33, 3 (July 2007), 
+271–290. 
+[52] Brahim Zarouali, Karolien Poels, Michel Walrave, and Koen Ponnet. 2018. ‘You 
+talking to me?’The infuence of peer communication on adolescents’ persuasion 
+knowledge and attitude towards social advertisements. Behaviour & Information 
+Technology 37, 5 (2018), 502–516. 
+* 
+A APPENDIX A: PARTICIPANT TABLE 
+CHI ’24, May 11–16, 2024, Honolulu, HI, USA Fu et al. 
+Table 3: Participant demographics, fuency in English, and experience of using AI for interpersonal expression. 
+PID Age Group Gender Familiar AIMC Tools Non-native Frequency of AIMC for Highest Education 
+Speaker Interpersonal Communi-
+cation 
+P1 18-20 Female ChatGPT, Dalle-E No Several times /month Some college 
+P2 21-29 Prefer not to ChatGPT Yes Don’t use Master’s degree 
+say 
+P3 21-29 Female Chat GPT, Canva AI, Beauti- Yes Several times /week Bachelor’s degree 
+ful AI 
+P4 21-29 Female ChatGPT, NotionAi No Several times /week Master’s degree 
+P5 21-29 Female ChatGPT No Several times /month Bachelor’s degree 
+P6 30-39 Prefer not to chatGPT Yes less than once a month Master’s degree 
+say 
+P7 21-29 Male Quilbot, ChatGPT, NotionAI Yes Several times /week Bachelor’s degree 
+P8 21-29 Female ChatGPT No Several times /week Bachelor’s degree 
+P9 21-29 Female ChatGPT, Grammarly, Yes At least once a day Master’s degree 
+GrammarlyGO, NotionAI 
+P10 18-20 Female ChatGPT No Don’t use Some college 
+P11 30-39 Male Chat GPT, Gooey.AI Yes but use At least once a day Master’s degree 
+English pri-
+marily 
+P12 21-29 Female ChatGPT, Grammarly Yes At least once a day Master’s degree 
+P13 21-29 Female GrammarlyGO > ChatGPT Yes Several times /week Master’s degree 
+> NotionAI
+P14 21-29 Female ChatGPT, Canva AI, Re- No Several times /week Master’s degree 
+sumAI, Quillbot
+P15 30-39 Male Chat GPT, Notion Yes Several times /week Master’s degree 
+From Text to Self: Users’ Perception of AIMC Tools on Interpersonal Communication and Self CHI ’24, May 11–16, 2024, Honolulu, HI, USA 
+(a) (b) 
+Figure 6: Part of one design prototype (prototype one) we showed to participants. It shows an AIMC tools’ setup page that users 
+can customize their specifc settings.

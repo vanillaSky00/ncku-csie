@@ -11,6 +11,7 @@ from pathlib import Path
 def clean(doc: RawDocument) -> RawDocument:
     """Apply all cleaning steps and save processed text to data/processed/."""
     text = doc.content
+    text = _remove_surrogates(text)
     text = _remove_null_bytes(text)
     text = _normalize_whitespace(text)
     text = _remove_repeated_newlines(text)
@@ -23,6 +24,11 @@ def clean(doc: RawDocument) -> RawDocument:
     from dataclasses import replace
     return replace(doc, content=text)
 
+
+def _remove_surrogates(text: str) -> str:
+    # pypdf sometimes produces lone UTF-16 surrogate chars (e.g. \ud835 for math fonts)
+    # which are invalid in UTF-8. Encode with 'ignore' to silently drop them.
+    return text.encode("utf-8", errors="ignore").decode("utf-8")
 
 def _remove_null_bytes(text: str) -> str:
     return text.replace("\x00", "")

@@ -1,4 +1,4 @@
-"""把 store + bm25 接起來，對外暴露 capture / retrieve（自動評分與 benchmark 會呼叫）。"""
+"""Public facade for capture, retrieve, and injection operations."""
 from __future__ import annotations
 import hashlib
 import os
@@ -6,24 +6,29 @@ import time
 from pathlib import Path
 
 from .store import JsonStore
-from .bm25 import bm25_search
+from .harness import PiMemoryHarness
+from .schema import DEFAULT_AGENT_ID, DEFAULT_APP_ID
 
 _store_path = os.environ.get("PI_MEMORY_PATH") or str(Path.home() / ".pi-memory.json")
-_store: JsonStore | None = None
+_harness: PiMemoryHarness | None = None
 
 
 def _get_store() -> JsonStore:
-    global _store
-    if _store is None:
-        _store = JsonStore(_store_path)
-    return _store
+    return _get_harness().store
+
+
+def _get_harness() -> PiMemoryHarness:
+    global _harness
+    if _harness is None:
+        _harness = PiMemoryHarness.from_path(_store_path)
+    return _harness
 
 
 def set_memory_path(path: str) -> None:
-    """測試 / bridge 用來指定記憶檔位置（會重新載入）。"""
-    global _store_path, _store
+    """Set the memory file path and reload the harness."""
+    global _store_path, _harness
     _store_path = path
-    _store = JsonStore(_store_path)
+    _harness = PiMemoryHarness.from_path(_store_path)
 
 
 def sha256(text: str) -> str:
@@ -31,7 +36,7 @@ def sha256(text: str) -> str:
 
 
 def estimate_tokens(text: str) -> int:
-    """粗估 token 數，約 = 字元數 / 4。"""
+    """Rough token estimate, approximately character count divided by four."""
     return max(1, len(text) // 4)
 
 
@@ -44,33 +49,25 @@ def make_observation(summary: str, session_id: str = "s", tool_name: str = "reme
         "toolName": tool_name,
         "summary": summary,
         "tags": tags or [],
+        "scope": {
+            "agent_id": DEFAULT_AGENT_ID,
+            "app_id": DEFAULT_APP_ID,
+            "run_id": session_id,
+            "layer": "session",
+        },
     }
 
 
-def capture(obs: dict) -> None:
-    """(a)(b) Capture + Store。"""
-    _get_store().add(obs)
+def capture(obs: dict) -> bool:
+    """Capture and store one observation."""
+    return _get_harness().capture_observation(obs)
 
 
-def retrieve(query: str, k: int) -> list[dict]:
-    """(c) Retrieve：用 BM25 找出與 query 最相關的前 K 筆 Observation。"""
-    all_obs = _get_store().all()
-    docs = [{"id": o["id"], "text": " ".join([o["summary"], *o.get("tags", [])])} for o in all_obs]
-    ranked = bm25_search(query, docs, k)
-    by_id = {o["id"]: o for o in all_obs}
-    return [by_id[r["id"]] for r in ranked if r["id"] in by_id]
+def retrieve(query: str, k: int, filters: dict | None = None) -> list[dict]:
+    """Retrieve the top K observations for a query."""
+    return [hit["observation"] for hit in _get_harness().search_memory(query, k=k, filters=filters)]
 
 
 def build_injection(query: str, token_budget: int = 2000, k: int = 8) -> str:
-    """(d) Inject：把檢索結果在 token 預算內組成一段文字。"""
-    hits = retrieve(query, k)
-    header = "[記憶 - 來自過去的 session]"
-    lines, used = [], estimate_tokens(header)
-    for h in hits:
-        line = f"- {h['summary']}"
-        cost = estimate_tokens(line)
-        if used + cost > token_budget:
-            break
-        lines.append(line)
-        used += cost
-    return "\n".join([header, *lines]) if lines else ""
+    """Format retrieved observations within the token budget."""
+    return _get_harness().build_injection(query, token_budget=token_budget, k=k)

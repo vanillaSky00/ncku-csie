@@ -1,4 +1,4 @@
-"""給 Pi bridge 呼叫的 CLI：capture / retrieve / inject。學生不需修改。"""
+"""CLI used by the PI bridge for capture, retrieve, and inject operations."""
 from __future__ import annotations
 import argparse
 import json

@@ -79,7 +79,7 @@ def test_injection_budget(tmp_store):
         capture(make_observation(f"pnpm fact number {i} about the build system"))
     out = build_injection("pnpm build", token_budget=80)
     assert len(out) < 80 * 4 + 50
-    assert "[記憶" in out
+    assert "[Memory" in out
 
 
 # ── edge cases（審查建議補強）──

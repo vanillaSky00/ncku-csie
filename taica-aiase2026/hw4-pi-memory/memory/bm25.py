@@ -1,5 +1,8 @@
-"""BM25-lite：給每筆文件對查詢打相關度分數，回傳排序後的前 K 筆。整個作業的核心。
-tokenize() 已給你；bm25_search() 的計分要你填。"""
+"""BM25-lite scoring for memory retrieval.
+
+This module assigns a relevance score to each document for a query and returns
+the top K matches. It is the deterministic core of the assignment.
+"""
 from __future__ import annotations
 import math
 import re
@@ -9,7 +12,7 @@ _TOKEN_RE = re.compile(r"[a-z0-9]+|[\u4e00-\u9fff]")
 
 
 def tokenize(text: str) -> list[str]:
-    """小寫化後，取出英數字詞與單個 CJK 字元。不做 stemming。（已提供）"""
+    """Lowercase text and extract alphanumeric words plus single CJK chars."""
     return _TOKEN_RE.findall(text.lower())
 
 
@@ -21,19 +24,59 @@ def bm25_search(
     b: float = 0.75,
 ) -> list[dict]:
     """
-    TODO（主戰場）：實作標準 BM25 排序。
-    docs = [{"id": str, "text": str}, ...]；回傳 [{"id", "score"}, ...]（高到低，前 k 筆）。
+    Standard BM25 ranking.
+
+    docs = [{"id": str, "text": str}, ...].
+    Returns [{"id", "score"}, ...] sorted by descending score, limited to k.
 
       score(q,d) = Σ_qi IDF(qi) * (tf*(k1+1)) / (tf + k1*(1 - b + b*|d|/avgdl))
       IDF(qi)    = ln( (N - n + 0.5)/(n + 0.5) + 1 )
-      tf = qi 在 d 出現次數 | |d| = d 詞數 | avgdl = 平均詞數 | N = 文件數 | n = 含 qi 的文件數
+      tf = count of qi in d | |d| = document length | avgdl = average length
+      N = number of documents | n = documents containing qi
 
-    步驟：
-      1) 用 tokenize() 斷詞，記每篇長度，算 avgdl
-      2) 算每個詞的 document frequency（df）
-      3) 對每篇文件，加總查詢每個詞的 BM25 貢獻
-      4) 依分數高到低排序（同分保持原始順序），回傳前 k 筆
+    Steps:
+      1) Tokenize each document, store document lengths, and compute avgdl.
+      2) Compute document frequency (df) for each term.
+      3) Sum each query term's BM25 contribution for every document.
+      4) Sort by descending score and preserve input order for ties.
 
-    建議先用 tests/ 裡的 pnpm 三筆範例手動驗證（D1/D3 應勝 D2），再接 Pi / 跑 benchmark。
+    The pnpm example in tests/ is a good manual sanity check before using PI or
+    running the benchmark.
     """
-    raise NotImplementedError("bm25_search not implemented yet")
+    if k <= 0 or not docs:
+        return []
+
+    query_terms = tokenize(query)
+    tokenized_docs = [tokenize(str(doc.get("text", ""))) for doc in docs]
+    doc_lengths = [len(tokens) for tokens in tokenized_docs]
+    avgdl = sum(doc_lengths) / len(doc_lengths) if doc_lengths else 0.0
+
+    df: Counter[str] = Counter()
+    for tokens in tokenized_docs:
+        df.update(set(tokens))
+
+    # BM25 normally treats the query as a set of terms; preserving the first
+    # occurrence keeps repeated words from artificially inflating a score.
+    query_vocabulary = list(dict.fromkeys(query_terms))
+    n_docs = len(docs)
+    scores: list[tuple[int, str, float]] = []
+
+    for index, (doc, tokens, doc_len) in enumerate(zip(docs, tokenized_docs, doc_lengths)):
+        tf = Counter(tokens)
+        score = 0.0
+
+        if query_vocabulary and doc_len > 0 and avgdl > 0:
+            for term in query_vocabulary:
+                term_frequency = tf.get(term, 0)
+                if term_frequency == 0:
+                    continue
+
+                doc_frequency = df[term]
+                idf = math.log(((n_docs - doc_frequency + 0.5) / (doc_frequency + 0.5)) + 1)
+                normalizer = term_frequency + k1 * (1 - b + b * doc_len / avgdl)
+                score += idf * (term_frequency * (k1 + 1)) / normalizer
+
+        scores.append((index, str(doc.get("id", "")), score))
+
+    ranked = sorted(scores, key=lambda item: (-item[2], item[0]))
+    return [{"id": doc_id, "score": score} for _, doc_id, score in ranked[:k]]

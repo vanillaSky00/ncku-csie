@@ -26,7 +26,7 @@ keeps the storage local and dependency-free for the assignment. The mapping is:
 | --- | --- |
 | `Memory.add()` / `MemoryClient.add()` | `PiMemoryHarness.add_memory()` and `capture_observation()` |
 | Information extraction | `facts_from_messages()` with explicit remember cues; replaceable by a local LLM extractor |
-| Conflict resolution | SHA-256 dedup plus optional scoped `conflict_key` replacement |
+| Conflict resolution | SHA-256 dedup plus scoped `conflict_key` / `conflict:<slot>` replacement |
 | Vector store | JSON file plus deterministic BM25 baseline |
 | Graph/entity matching | Scope, tag, and entity surface overlap in `hybrid_search()` |
 | Entity scoping | `MemoryScope(user_id, agent_id, app_id, run_id, layer)` |
@@ -40,8 +40,8 @@ Implement a small local harness around the existing homework API:
   PI bridge.
 - `memory/harness.py` owns the retrieve/add/inject loop and exposes
   `PiMemoryHarness` for direct use.
-- `memory/schema.py` owns observation normalization, secret redaction, memory
-  layers, and mem0-style scope fields.
+- `memory/schema.py` owns observation normalization, privacy filtering, memory
+  layers, scoped conflict-slot derivation, and mem0-style scope fields.
 - `memory/retrieval.py` owns retrieval document construction and optional
   deterministic fusion helpers.
 - `memory/bm25.py` stays a pure standard BM25 implementation for grading and
@@ -74,16 +74,19 @@ flowchart LR
 ```mermaid
 flowchart TD
     A[Messages or observation] --> B[Extract facts]
-    B --> C[Redact obvious secrets]
-    C --> D[Normalize observation]
-    D --> E[Attach MemoryScope]
-    E --> F{Duplicate id?}
-    F -- yes --> G[Skip write]
-    F -- no --> H{Scoped conflict_key match?}
-    H -- yes --> I[Replace older memory]
-    H -- no --> J[Append new memory]
-    I --> K[Persist JSON]
-    J --> K
+    B --> C[Privacy filter]
+    C --> D{Mostly only a secret?}
+    D -- yes --> E[Skip write]
+    D -- no --> F[Redact sensitive values]
+    F --> G[Normalize observation and scope]
+    G --> H[Attach explicit or tag-derived conflict_key]
+    H --> I{Duplicate id?}
+    I -- yes --> J[Skip write]
+    I -- no --> K{Scoped conflict_key match?}
+    K -- yes --> L[Replace older memory]
+    K -- no --> M[Append new memory]
+    L --> N[Persist JSON]
+    M --> N
 ```
 
 ### Search Pipeline
@@ -142,7 +145,10 @@ Positive:
 - A future local LLM extractor or embedding reranker can be added behind the
   harness without changing bridge or benchmark entry points.
 - Memory writes can now replace stale facts when callers supply the same
-  `conflict_key` under the same scope.
+  `conflict_key`, or a tag such as `conflict:package-manager`, under the same
+  scope.
+- Sensitive values are redacted before persistence, and secret-only captures
+  are dropped instead of stored as useless redacted memories.
 
 Tradeoffs:
 
@@ -150,8 +156,9 @@ Tradeoffs:
   observations or "remember" cues instead of inferring many implicit facts.
 - The hybrid mode does not download embedding models by default, keeping the
   baseline offline and dependency-free.
-- Conflict handling requires an explicit `conflict_key`. This avoids accidental
-  deletion of memories that merely share a tag or keyword.
+- Conflict handling requires an explicit key or conflict-slot tag. Plain tags
+  still behave as retrieval categories, which avoids accidental deletion of
+  memories that merely share `backend`, `security`, or another broad keyword.
 
 ## Operational Notes
 
@@ -161,7 +168,8 @@ The PI loop is:
    retrieves scoped memories and formats them within the token budget.
 2. `generate`: PI uses the injected context with the local model.
 3. `capture`: bridge calls `python -m memory.cli capture --summary ...`; the
-   harness normalizes, redacts, deduplicates, and persists the observation.
+   harness filters private values, normalizes, deduplicates, conflict-resolves,
+   and persists the observation.
 
 The memory file remains plain JSON so it is easy to inspect, diff, back up, or
 reset during local development.

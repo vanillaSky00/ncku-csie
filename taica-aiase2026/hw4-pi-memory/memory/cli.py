@@ -5,6 +5,7 @@ import json
 import sys
 
 from .core import capture, retrieve, build_injection, make_observation
+from .schema import redact_sensitive
 
 
 def main(argv=None):
@@ -15,6 +16,7 @@ def main(argv=None):
     c.add_argument("--summary", required=True)
     c.add_argument("--session", default="cli")
     c.add_argument("--tags", default="")
+    c.add_argument("--conflict-key", default="")
 
     r = sub.add_parser("retrieve")
     r.add_argument("--query", required=True)
@@ -27,8 +29,16 @@ def main(argv=None):
     args = p.parse_args(argv)
     if args.cmd == "capture":
         tags = [t for t in args.tags.split(",") if t]
-        capture(make_observation(args.summary, session_id=args.session, tags=tags))
-        print(f"Remembered: {args.summary}")
+        remembered = capture(make_observation(
+            args.summary,
+            session_id=args.session,
+            tags=tags,
+            conflict_key=args.conflict_key or None,
+        ))
+        if remembered:
+            print(f"Remembered: {redact_sensitive(args.summary)}")
+        else:
+            print("Skipped: duplicate or privacy-filtered memory")
     elif args.cmd == "retrieve":
         print(json.dumps(retrieve(args.query, args.k), ensure_ascii=False))
     elif args.cmd == "inject":

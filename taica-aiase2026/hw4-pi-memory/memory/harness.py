@@ -17,6 +17,7 @@ from .schema import (
     DEFAULT_APP_ID,
     DEFAULT_LAYER,
     MemoryScope,
+    PrivacyFiltered,
     facts_from_messages,
     normalize_observation,
 )
@@ -86,14 +87,20 @@ class PiMemoryHarness:
             if conflict_key:
                 obs["conflict_key"] = str(conflict_key)
 
-            normalized = normalize_observation(obs, default_scope=self.default_scope)
+            try:
+                normalized = normalize_observation(obs, default_scope=self.default_scope)
+            except PrivacyFiltered:
+                continue
             if self.store.add(normalized):
                 stored_ids.append(normalized["id"])
         return stored_ids
 
     def capture_observation(self, obs: dict[str, Any]) -> bool:
         """Store one already-extracted observation."""
-        normalized = normalize_observation(obs, default_scope=self.default_scope)
+        try:
+            normalized = normalize_observation(obs, default_scope=self.default_scope)
+        except PrivacyFiltered:
+            return False
         return self.store.add(normalized)
 
     def search_memory(

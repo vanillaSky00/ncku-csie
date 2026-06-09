@@ -115,3 +115,55 @@ def test_store_ignores_non_list_json(tmp_store):
     core.set_memory_path(tmp_store)
     from memory.core import retrieve
     assert retrieve("anything", 5) == []
+
+
+def test_privacy_redacts_credentials(tmp_store):
+    from memory.core import capture, retrieve, make_observation
+
+    capture(make_observation(
+        "Production secrets live in Vault; password=hunter2",
+        tags=["security"],
+    ))
+    hit = retrieve("where do production secrets live", 1)[0]
+
+    assert "hunter2" not in hit["summary"]
+    assert "password=[REDACTED]" in hit["summary"]
+    assert hit["privacy"]["redacted"] is True
+    assert "credential_assignment" in hit["privacy"]["reasons"]
+
+
+def test_privacy_filters_secret_only_memory(tmp_store):
+    from memory.core import capture, retrieve, make_observation
+
+    stored = capture(make_observation("sk-secretvalue1234567890"))
+
+    assert stored is False
+    assert retrieve("secretvalue", 5) == []
+
+
+def test_conflict_tag_replaces_same_scope(tmp_store):
+    from memory.core import capture, retrieve, make_observation
+
+    capture(make_observation(
+        "Package manager is npm",
+        tags=["conflict:package-manager"],
+    ))
+    capture(make_observation(
+        "Package manager is pnpm",
+        tags=["conflict:package-manager"],
+    ))
+    hits = retrieve("package manager", 10)
+
+    assert len(hits) == 1
+    assert hits[0]["summary"] == "Package manager is pnpm"
+    assert hits[0]["conflict_resolution"]["event"] == "UPDATE"
+    assert hits[0]["conflict_key"] == "tag:package-manager"
+
+
+def test_plain_tags_do_not_trigger_conflict_replacement(tmp_store):
+    from memory.core import capture, retrieve, make_observation
+
+    capture(make_observation("Backend uses Postgres", tags=["backend"]))
+    capture(make_observation("Backend logs use structured JSON", tags=["backend"]))
+
+    assert len(retrieve("backend", 10)) == 2

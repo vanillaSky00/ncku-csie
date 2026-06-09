@@ -8,6 +8,7 @@ import hashlib
 import json
 import os
 import tempfile
+import time
 
 
 class JsonStore:
@@ -59,6 +60,7 @@ class JsonStore:
 
         conflict_index = self._find_conflict_index(item)
         if conflict_index is not None:
+            self._mark_conflict_update(item, self.items[conflict_index])
             self.items[conflict_index] = item
             self._persist()
             return True
@@ -88,6 +90,15 @@ class JsonStore:
             if str(existing_key) == str(conflict_key) and existing_scope == item_scope:
                 return index
         return None
+
+    def _mark_conflict_update(self, item: dict, existing: dict) -> None:
+        conflict_key = item.get("conflict_key") or item.get("conflictKey")
+        item["supersedes"] = existing.get("id")
+        item["conflict_resolution"] = {
+            "event": "UPDATE",
+            "conflict_key": str(conflict_key),
+            "resolved_at": int(time.time() * 1000),
+        }
 
     def all(self) -> list[dict]:
         return list(self.items)

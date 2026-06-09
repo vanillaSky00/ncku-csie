@@ -17,11 +17,62 @@ DEFAULT_AGENT_ID = "pi"
 DEFAULT_APP_ID = "pi-memory"
 DEFAULT_LAYER = "session"
 
-_SECRET_PATTERNS = (
-    (re.compile(r"\bsk-[A-Za-z0-9_-]{8,}\b"), "sk-[REDACTED]"),
-    (re.compile(r"\bghp_[A-Za-z0-9_]{8,}\b"), "ghp_[REDACTED]"),
-    (re.compile(r"\bpassword\s*=\s*[^\s]+", re.IGNORECASE), "password=[REDACTED]"),
+_SECRET_PATTERNS: tuple[tuple[re.Pattern[str], str, str], ...] = (
+    (
+        re.compile(
+            r"-----BEGIN [A-Z ]*PRIVATE KEY-----.*?-----END [A-Z ]*PRIVATE KEY-----",
+            re.IGNORECASE | re.DOTALL,
+        ),
+        "[PRIVATE_KEY_REDACTED]",
+        "private_key",
+    ),
+    (re.compile(r"\bsk-[A-Za-z0-9_-]{8,}\b"), "sk-[REDACTED]", "openai_key"),
+    (re.compile(r"\bghp_[A-Za-z0-9_]{8,}\b"), "ghp_[REDACTED]", "github_token"),
+    (re.compile(r"\bgithub_pat_[A-Za-z0-9_]{8,}\b"), "github_pat_[REDACTED]", "github_token"),
+    (re.compile(r"\bxox[baprs]-[A-Za-z0-9-]{8,}\b"), "xox[REDACTED]", "slack_token"),
+    (re.compile(r"\bAKIA[0-9A-Z]{16}\b"), "AKIA[REDACTED]", "aws_access_key"),
+    (
+        re.compile(r"\bBearer\s+[A-Za-z0-9._~+/=-]{16,}\b", re.IGNORECASE),
+        "Bearer [REDACTED]",
+        "bearer_token",
+    ),
+    (
+        re.compile(
+            r"\b(?P<name>api[_-]?key|token|secret|password)\s*[:=]\s*"
+            r"(?P<quote>[\"']?)[^\s,\"']+(?P=quote)",
+            re.IGNORECASE,
+        ),
+        r"\g<name>=[REDACTED]",
+        "credential_assignment",
+    ),
+    (re.compile(r"\b(?:\d[ -]*?){13,19}\b"), "[CARD_REDACTED]", "payment_card"),
 )
+
+_REDACTED_VALUE_RE = re.compile(
+    r"sk-\[REDACTED\]|ghp_\[REDACTED\]|github_pat_\[REDACTED\]|xox\[REDACTED\]|"
+    r"AKIA\[REDACTED\]|Bearer\s+\[REDACTED\]|\[REDACTED\]|"
+    r"\[PRIVATE_KEY_REDACTED\]|\[CARD_REDACTED\]",
+    re.IGNORECASE,
+)
+_SENSITIVE_NOISE_RE = re.compile(
+    r"\b(?:remember|note|please|my|the|a|an|is|are|was|were|to|for|use|using|"
+    r"key|api|secret|token|password|credential|credentials|creds|openai|github|"
+    r"aws|slack|bearer)\b",
+    re.IGNORECASE,
+)
+_CONFLICT_TAG_PREFIXES = ("conflict:", "conflict=", "slot:", "slot=")
+
+
+class PrivacyFiltered(ValueError):
+    """Raised when an observation is mostly sensitive material and should drop."""
+
+
+@dataclass(frozen=True)
+class PrivacyDecision:
+    text: str
+    redacted: bool
+    blocked: bool
+    reasons: tuple[str, ...] = ()
 
 _REMEMBER_ZH = "\u8a18\u4f4f"
 _PLEASE_REMEMBER_ZH = "\u8acb\u8a18\u4f4f"
@@ -117,11 +168,60 @@ def summary_id(summary: str) -> str:
     return hashlib.sha256(summary.encode("utf-8")).hexdigest()
 
 
-def redact_sensitive(text: str) -> str:
+def filter_sensitive_text(text: str) -> PrivacyDecision:
+    """Redact known secrets and decide whether a memory should be skipped."""
     redacted = text
-    for pattern, replacement in _SECRET_PATTERNS:
-        redacted = pattern.sub(replacement, redacted)
-    return redacted
+    reasons: list[str] = []
+    for pattern, replacement, reason in _SECRET_PATTERNS:
+        redacted, count = pattern.subn(replacement, redacted)
+        if count:
+            reasons.append(reason)
+
+    unique_reasons = tuple(dict.fromkeys(reasons))
+    blocked = bool(unique_reasons) and _is_secret_only(redacted)
+    return PrivacyDecision(
+        text=redacted,
+        redacted=bool(unique_reasons),
+        blocked=blocked,
+        reasons=unique_reasons,
+    )
+
+
+def redact_sensitive(text: str) -> str:
+    return filter_sensitive_text(text).text
+
+
+def normalize_conflict_key(value: Any) -> str | None:
+    if value is None:
+        return None
+    text = str(value).strip().lower()
+    if not text:
+        return None
+    if ":" in text:
+        namespace, slot = text.split(":", 1)
+        namespace = re.sub(r"[^a-z0-9]+", "-", namespace).strip("-")
+        slot = re.sub(r"[^a-z0-9]+", "-", slot).strip("-")
+        if namespace and slot:
+            return f"{namespace}:{slot}"
+    normalized = re.sub(r"[^a-z0-9]+", "-", text).strip("-")
+    return normalized or None
+
+
+def derive_conflict_key(summary: str, tags: list[str]) -> str | None:
+    """Derive a deterministic update slot from explicit conflict tags.
+
+    Plain category tags like "backend" or "security" are intentionally ignored:
+    those group memories for search, but they are too broad to mean "replace the
+    older fact." A tag such as "conflict:package-manager" names a single slot.
+    """
+    for tag in tags:
+        lowered = str(tag).strip().lower()
+        for prefix in _CONFLICT_TAG_PREFIXES:
+            if lowered.startswith(prefix):
+                slot = normalize_conflict_key(lowered[len(prefix):])
+                if slot:
+                    return f"tag:{slot}"
+    return None
 
 
 def normalize_observation(
@@ -129,12 +229,19 @@ def normalize_observation(
     default_scope: MemoryScope | None = None,
 ) -> dict[str, Any]:
     item = dict(obs)
-    summary = redact_sensitive(str(item.get("summary", "")).strip())
+    privacy = filter_sensitive_text(str(item.get("summary", "")).strip())
+    if privacy.blocked:
+        raise PrivacyFiltered("memory observation contains only sensitive values")
+
+    summary = privacy.text.strip()
     if not summary:
         raise ValueError("memory observation summary cannot be empty")
 
     item["summary"] = summary
-    item.setdefault("id", summary_id(summary))
+    if privacy.redacted:
+        item["id"] = summary_id(summary)
+    else:
+        item.setdefault("id", summary_id(summary))
     item.setdefault("timestamp", int(time.time() * 1000))
 
     tags = item.get("tags") or []
@@ -142,11 +249,33 @@ def normalize_observation(
         tags = [tags]
     item["tags"] = [str(tag).strip() for tag in tags if str(tag).strip()]
 
+    conflict_key = item.get("conflict_key") or item.get("conflictKey")
+    normalized_conflict_key = normalize_conflict_key(conflict_key)
+    if normalized_conflict_key:
+        item["conflict_key"] = normalized_conflict_key
+    else:
+        derived_key = derive_conflict_key(summary, item["tags"])
+        if derived_key:
+            item["conflict_key"] = derived_key
+
     scope = MemoryScope.from_observation(item, fallback=default_scope)
     item["scope"] = scope.as_dict()
     item["layer"] = scope.layer
     if scope.run_id and not item.get("sessionId"):
         item["sessionId"] = scope.run_id
+
+    if privacy.redacted or isinstance(item.get("privacy"), dict):
+        existing_privacy = item.get("privacy") if isinstance(item.get("privacy"), dict) else {}
+        old_reasons = existing_privacy.get("reasons", [])
+        if isinstance(old_reasons, str):
+            old_reasons = [old_reasons]
+        reasons = sorted({str(reason) for reason in [*old_reasons, *privacy.reasons] if reason})
+        item["privacy"] = {
+            **existing_privacy,
+            "redacted": bool(existing_privacy.get("redacted")) or privacy.redacted,
+            "blocked": False,
+            "reasons": reasons,
+        }
 
     return item
 
@@ -164,13 +293,13 @@ def facts_from_messages(
     metadata = metadata or {}
     explicit_summary = metadata.get("summary")
     if explicit_summary:
-        return [redact_sensitive(str(explicit_summary).strip())]
+        return [str(explicit_summary).strip()]
 
     cued: list[str] = []
     transcript: list[str] = []
     for message in messages:
         role = str(message.get("role", "user")).strip() or "user"
-        content = redact_sensitive(str(message.get("content", "")).strip())
+        content = str(message.get("content", "")).strip()
         if not content:
             continue
 
@@ -202,3 +331,10 @@ def _as_optional_str(value: Any) -> str | None:
         return None
     text = str(value).strip()
     return text or None
+
+
+def _is_secret_only(text: str) -> bool:
+    reduced = _REDACTED_VALUE_RE.sub(" ", text)
+    reduced = _SENSITIVE_NOISE_RE.sub(" ", reduced)
+    reduced = re.sub(r"[^A-Za-z0-9\u4e00-\u9fff]+", " ", reduced).strip()
+    return len(reduced) < 4

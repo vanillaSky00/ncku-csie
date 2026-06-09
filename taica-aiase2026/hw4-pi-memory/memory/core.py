@@ -40,9 +40,14 @@ def estimate_tokens(text: str) -> int:
     return max(1, len(text) // 4)
 
 
-def make_observation(summary: str, session_id: str = "s", tool_name: str = "remember",
-                     tags: list[str] | None = None) -> dict:
-    return {
+def make_observation(
+    summary: str,
+    session_id: str = "s",
+    tool_name: str = "remember",
+    tags: list[str] | None = None,
+    conflict_key: str | None = None,
+) -> dict:
+    obs = {
         "id": sha256(summary),
         "sessionId": session_id,
         "timestamp": int(time.time() * 1000),
@@ -56,6 +61,9 @@ def make_observation(summary: str, session_id: str = "s", tool_name: str = "reme
             "layer": "session",
         },
     }
+    if conflict_key:
+        obs["conflict_key"] = conflict_key
+    return obs
 
 
 def capture(obs: dict) -> bool:

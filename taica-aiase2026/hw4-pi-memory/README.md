@@ -1,5 +1,12 @@
 # AIASE2026 HW4 - PI Memory Harness
 
+影片連結：
+
+https://youtu.be/v-6poL_yFmg
+
+And the report: 
+[REPORT](REPORT.md)
+
 This project implements a local, persistent memory layer for a PI coding agent.
 The goal is to let the agent remember useful project facts across sessions:
 

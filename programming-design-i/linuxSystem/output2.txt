@@ -1,0 +1,2 @@
+I need to study algorithm.I have added this line using the lskeek function with seek_set
+I have added this line using the lskeek function with seek_set

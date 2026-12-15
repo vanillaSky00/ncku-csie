@@ -1,0 +1,16 @@
+.rw-r--r--  1.4k harris  1 Dec 12:59 .dccache
+.rw-r--r--@  12k harris 16 Nov 01:14 .de_to_bi.c.swp
+.rw-r--r--@ 6.1k harris 21 Dec 10:57 .DS_Store
+drwxr-xr-x@    - harris  2 Dec 11:09 cggc
+.rw-r--r--@   25 harris 31 Dec 00:51 hi.hii.txt
+.rw-r--r--@    0 harris 31 Dec 00:51 hi.txt
+drwxr-xr-x@    - harris  3 Dec 14:13 HW8
+drwxr-xr-x@    - harris  6 Dec 23:08 HW9
+drwxr-xr-x@    - harris 11 Dec 13:50 HW10
+drwxr-xr-x@    - harris 26 Dec 16:49 HW11
+.rw-r--r--@ 512k harris 20 Dec 13:26 hw11-2023-12-14.rar
+drwxr-xr-x     - harris 16 Nov 08:22 midnote
+.rw-r--r--@    0 harris 31 Dec 00:54 result.txt
+drwxr-xr-x@    - harris 17 Dec 21:13 self_pra
+drwxr-xr-x@    - harris 30 Dec 22:02 taclass
+.rw-r--r--@    3 harris 30 Nov 11:03 test

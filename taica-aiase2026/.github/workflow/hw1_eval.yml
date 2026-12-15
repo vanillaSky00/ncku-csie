@@ -1,0 +1,72 @@
+name: HW1 Shadow Judge
+
+on:
+  push:
+    paths:
+      - "AIASE2026-HW1/**"
+      - ".github/workflows/hw1_eval.yml"   # run if you edit this workflow itself
+      - "promptfooconfig.yaml"             # run if judge config changes
+  pull_request:
+    paths:
+      - "AIASE2026-HW1/**"
+      - ".github/workflows/hw1_eval.yml"
+      - "promptfooconfig.yaml"
+  workflow_dispatch:
+
+jobs:
+  evals:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+
+    defaults:
+      run:
+        working-directory: AIASE2026-HW1
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Install dependencies
+        run: |
+          if [ -f package-lock.json ]; then
+            npm ci
+          elif [ -f package.json ]; then
+            npm install
+          else
+            npm init -y
+            npm i -D promptfoo md-to-pdf
+          fi
+
+      - name: Ensure output dir
+        run: mkdir -p output
+
+      - name: Render PDF from content.md
+        run: npx md-to-pdf content.md --output output/output.pdf
+
+      - name: Convert PDF to PNG for vision judge
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y poppler-utils
+          pdftocairo -png -singlefile output/output.pdf output/render
+          # creates output/render.png
+
+      - name: Run Promptfoo (3 evaluators)
+        env:
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+        run: |
+          npx promptfoo eval -c ../promptfooconfig.yaml --output ../promptfoo-results.json
+
+      - name: Upload judge artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: shadow-judge-artifacts
+          path: |
+            AIASE2026-HW1/output/output.pdf
+            AIASE2026-HW1/output/render.png
+            promptfoo-results.json
+          if-no-files-found: warn

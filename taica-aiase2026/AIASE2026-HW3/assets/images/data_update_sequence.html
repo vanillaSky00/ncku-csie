@@ -1,0 +1,73 @@
+<div id="du" style="padding:4px 0"></div>
+<script type="module">
+import mermaid from 'https://esm.sh/mermaid@11/dist/mermaid.esm.min.mjs';
+const dark = matchMedia('(prefers-color-scheme: dark)').matches;
+await document.fonts.ready;
+mermaid.initialize({
+  startOnLoad: false,
+  theme: 'base',
+  fontFamily: '"Anthropic Sans", sans-serif',
+  themeVariables: {
+    darkMode: dark,
+    fontSize: '13px',
+    fontFamily: '"Anthropic Sans", sans-serif',
+    lineColor: dark ? '#9c9a92' : '#73726c',
+    textColor: dark ? '#c2c0b6' : '#3d3d3a',
+    primaryColor: dark ? '#3C3489' : '#EEEDFE',
+    primaryTextColor: dark ? '#CECBF6' : '#3C3489',
+    primaryBorderColor: dark ? '#7F77DD' : '#534AB7',
+    secondaryColor: dark ? '#085041' : '#E1F5EE',
+    secondaryTextColor: dark ? '#9FE1CB' : '#085041',
+    secondaryBorderColor: dark ? '#1D9E75' : '#0F6E56',
+    noteBkgColor: dark ? '#633806' : '#FAEEDA',
+    noteTextColor: dark ? '#FAC775' : '#633806',
+    activationBkgColor: dark ? '#3C3489' : '#EEEDFE',
+  },
+});
+const diagram = `
+sequenceDiagram
+  participant CLI as data_update.py
+  participant REG as registry.py
+  participant PIP as IngestionPipeline
+  participant SRC as source adapter
+  participant CLN as cleaner.py
+  participant CHK as chunker.py
+  participant HAND as hand adapter
+
+  CLI->>REG: build_pipeline()
+  REG-->>CLI: IngestionPipeline(sources, hand)
+
+  CLI->>PIP: run(locators, rebuild)
+
+  loop for each locator
+    PIP->>PIP: hash_locator(locator)
+    alt unchanged and not rebuild
+      PIP-->>CLI: SKIP (cached hash match)
+    else new or changed
+      PIP->>SRC: can_handle(locator)?
+      SRC-->>PIP: True (routed to correct adapter)
+      PIP->>SRC: fetch(locator)
+      Note over SRC: arxiv / pdf / markdown / web
+      SRC-->>PIP: list[RawDocument]
+
+      PIP->>CLN: clean(doc)
+      Note over CLN: strip nulls, normalise whitespace,<br/>save to data/processed/
+      CLN-->>PIP: RawDocument (cleaned)
+
+      PIP->>CHK: chunk(doc, strategy, size, overlap)
+      Note over CHK: recursive split, 800 tokens, 100 overlap
+      CHK-->>PIP: list[Chunk]
+
+      PIP->>HAND: index(chunks)
+      Note over HAND: embed + upsert to ChromaDB
+      HAND-->>PIP: ok
+
+      PIP->>PIP: save hash to data/.file_hashes
+    end
+  end
+
+  PIP-->>CLI: summary {processed, skipped, failed}
+`;
+const { svg } = await mermaid.render('du-svg', diagram);
+document.getElementById('du').innerHTML = svg;
+</script>

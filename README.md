@@ -17,3 +17,4 @@ NCKU CSIE Coursework Collection — 國立成功大學 資訊工程學系
 | `academic-notes` | Academic Notes | — |
 | `microclimate-prediction` | Microclimate Data Power Generation Prediction | — |
 | `taica-aiase2026` | TAICA AIASE 2026 | 2026 |
+| `wenyang-compiler` | Wenyang Compiler | 2026 Spring |

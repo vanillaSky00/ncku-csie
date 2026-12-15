@@ -1,1 +1,3 @@
-self-practice for data structure & algorithms and class assignments
+# Data Structure
+
+2024 Fall

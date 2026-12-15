@@ -1,1 +1,3 @@
-### Basic Algorithm in C
+# Algorithm
+
+—
